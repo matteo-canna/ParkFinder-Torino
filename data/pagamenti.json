@@ -14,7 +14,7 @@
   },
   "gestori": {
     "GTT": {
-      "fonte": "Schede parcheggi GTT e regolamento GTT",
+      "fonte": "Schede e regolamento dei parcheggi GTT",
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/421-index-rotazione"
     },
     "APCOA": {
@@ -46,8 +46,8 @@
       "url": "https://www.bicoccaparcheggi.it/"
     },
     "Firenze Parcheggi": {
-      "fonte": "Open data Comune di Firenze (Firenze Parcheggi)",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "fonte": "Domande frequenti di Firenze Parcheggi",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "ANM": {
       "fonte": "Open data Comune di Napoli (ANM)",
@@ -85,7 +85,8 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/407-azegliogalilei"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/407-azegliogalilei",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "5": {
       "gestore": "APCOA",
@@ -126,7 +127,8 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/423-nizzacarducci"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/423-nizzacarducci",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "10": {
       "gestore": "GTT",
@@ -134,7 +136,8 @@
         "cassa",
         "telepass"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/424-palagiust"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/424-palagiust",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "11": {
       "gestore": "APCOA",
@@ -152,7 +155,8 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/431-santostefano"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/431-santostefano",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "13": {
       "gestore": "GTT",
@@ -160,7 +164,7 @@
         "cassa",
         "telepass"
       ],
-      "note": "Con il biglietto, validalo sempre alla cassa automatica prima di uscire.",
+      "note": "Con il biglietto si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/426-reumberto"
     },
     "14": {
@@ -168,21 +172,24 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/428-san-carlo"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/428-san-carlo",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "15": {
       "gestore": "GTT",
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/439-xxmiglia"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/439-xxmiglia",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "16": {
       "gestore": "GTT",
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/419-fontanesi"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/419-fontanesi",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "17": {
       "gestore": "GTT",
@@ -194,7 +201,8 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/436-valdofusi"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/436-valdofusi",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "19": {
       "gestore": "APCOA",
@@ -212,14 +220,15 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/1630-caio-mario"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/1630-caio-mario",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "24": {
       "gestore": "GTT",
       "metodi": [
         "cassa"
       ],
-      "note": "Biglietto alla colonnina d'ingresso, pagamento alle casse automatiche a fine sosta.",
+      "note": "Biglietto alla colonnina d'ingresso. Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/416-fermi"
     },
     "25": {
@@ -227,21 +236,24 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/422-molinette"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/422-molinette",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "27": {
       "gestore": "GTT",
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/432-sofia"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/432-sofia",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "28": {
       "gestore": "GTT",
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/434-stura"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/434-stura",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "30": {
       "gestore": "Parcheggi Italia",
@@ -282,21 +294,24 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/408-bacigalupo"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/408-bacigalupo",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "47": {
       "gestore": "GTT",
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/409-bixio"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/409-bixio",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "48": {
       "gestore": "GTT",
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/438-venchi-unica"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/438-venchi-unica",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "50": {
       "gestore": "GTT",
@@ -335,7 +350,8 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/4183-ancona"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/4183-ancona",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "54": {
       "gestore": "APCOA",
@@ -363,7 +379,8 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/4970-monti"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/4970-monti",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "57": {
       "gestore": "APCOA",
@@ -382,21 +399,24 @@
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/3139-richelmy"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/3139-richelmy",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "60": {
       "gestore": "GTT",
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/10701-lancia"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/10701-lancia",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "66": {
       "gestore": "GTT",
       "metodi": [
         "cassa"
       ],
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/12675-pal-nuoto"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/12675-pal-nuoto",
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
     },
     "mi-atm-bisceglie": {
       "gestore": "ATM",
@@ -621,7 +641,12 @@
     "mi-15": {
       "gestore": null,
       "metodi": [],
-      "note": "Parcheggio pubblico del Comune (dati AMAT): gestore e modalità di pagamento non pubblicati, da verificare."
+      "note": "Parcheggio pubblico del Comune (dati AMAT): gestore e modalità di pagamento non pubblicati, da verificare.",
+      "osm": {
+        "nome": "Parking Mascagni",
+        "gestore": "APCOA Parking",
+        "url": "https://www.openstreetmap.org/node/4741089456"
+      }
     },
     "mi-16": {
       "gestore": null,
@@ -636,7 +661,12 @@
     "mi-42": {
       "gestore": null,
       "metodi": [],
-      "note": "Parcheggio pubblico del Comune (dati AMAT): gestore e modalità di pagamento non pubblicati, da verificare."
+      "note": "Parcheggio pubblico del Comune (dati AMAT): gestore e modalità di pagamento non pubblicati, da verificare.",
+      "osm": {
+        "nome": "Autosilo San Barnaba",
+        "gestore": "Comune di Milano",
+        "url": "https://www.openstreetmap.org/way/32780256"
+      }
     },
     "mi-50": {
       "gestore": null,
@@ -661,7 +691,16 @@
     "mi-605": {
       "gestore": null,
       "metodi": [],
-      "note": "Parcheggio pubblico del Comune (dati AMAT): gestore e modalità di pagamento non pubblicati, da verificare."
+      "note": "Parcheggio pubblico del Comune (dati AMAT): gestore e modalità di pagamento non pubblicati, da verificare.",
+      "osm": {
+        "nome": "Park Piazza Piemonte",
+        "gestore": "Interparking",
+        "metodi": [
+          "carte di credito",
+          "bancomat"
+        ],
+        "url": "https://www.openstreetmap.org/way/169829225"
+      }
     },
     "mi-646": {
       "gestore": null,
@@ -690,100 +729,170 @@
     },
     "fi-1": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "Prima ora non frazionabile: € 4,00",
-      "note": "Aperto 24/24h. Piazza della Stazione, 13 50123 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Piazza della Stazione, 13 50123 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-13": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "La prima ora non frazionabile: € 1,00",
-      "note": "Aperto 24/24h. Via Virgilio 4 50127 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Via Virgilio 4 50127 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-11": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "Dalle ore 00:00 alle ore 12:30 ogni 30 minuti o frazione: € 0,50",
-      "note": "Aperto 24/24h. Viale Gaetano Pieraccini, 4 50139 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Viale Gaetano Pieraccini, 4 50139 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-2": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "Dalle ore 00:00 alle ore 12:30 ogni 30 minuti o frazione: € 0,50",
-      "note": "Aperto 24/24h. Viale Gaetano Pieraccini, 24 50139 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Viale Gaetano Pieraccini, 24 50139 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-10": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "La prima ora non frazionabile: € 3,00",
-      "note": "Aperto 24/24h. Piazza della Calza 50125 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Piazza della Calza 50125 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-9": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "La prima ora non frazionabile: € 2,00",
-      "note": "Aperto 24/24h. Via Gabbuggiani, 2/4 50126 Firenze - nei pressi del Teatro del Maggio Musicale Fiorentino. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Via Gabbuggiani, 2/4 50126 Firenze - nei pressi del Teatro del Maggio Musicale Fiorentino. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-3": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "Ogni ora non frazionabile: € 2,00",
-      "note": "Aperto 24/24h. Fortezza da Basso, Piazzale Caduti nei Lager 50129 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Fortezza da Basso, Piazzale Caduti nei Lager 50129 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-5": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "Dalle ore 8.00 alle ore 20.00 ogni ora non frazionabile: € 2,00",
-      "note": "Aperto 24/24h. Piazza Alberti, 46 50136 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Piazza Alberti, 46 50136 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-7": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "La prima ora non frazionabile: € 2,00",
-      "note": "Aperto 24/24h. Via del Ponte Rosso, 4 50129 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Via del Ponte Rosso, 4 50129 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-8": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "Ogni ora non frazionabile: € 2,00",
-      "note": "Aperto 24/24h. Viale Amendola, 7 50121 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Viale Amendola, 7 50121 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-6": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "Dalle ore 07:00 alle ore 14:00 la prima ora o frazione, non frazionabile: € 2,00",
-      "note": "Aperto 24/24h. Piazza Annigoni, 9 50122 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Piazza Annigoni, 9 50122 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-4": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "Ogni ora non frazionabile: € 2,00",
-      "note": "Aperto 24/24h. Piazzale Montelungo, 2 50129 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Piazzale Montelungo, 2 50129 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "fi-999": {
       "gestore": "Firenze Parcheggi",
-      "metodi": [],
+      "metodi": [
+        "cassa",
+        "contanti",
+        "carta",
+        "bmove"
+      ],
       "tariffa": "Dal Lun al Sab dalle ore 07:00 alle ore 14:00 la prima ora o frazione: € 2,80",
-      "note": "Aperto 24/24h. Piazza del Mercato Centrale, 1 50121 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+      "note": "Aperto 24/24h. Piazza del Mercato Centrale, 1 50121 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
     },
     "bo-fiera-manifattura": {
       "gestore": null,
       "metodi": [],
       "note": "Parcheggio a raso, a pagamento (zona Bolognina Ovest). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
+      "osm": {
+        "nome": "Manifattura Tabacchi",
+        "gestore": "Bologna & Fiera Parking",
+        "url": "https://www.openstreetmap.org/way/156670331"
+      }
     },
     "bo-quick-policlinico": {
       "gestore": null,
@@ -831,7 +940,16 @@
       "gestore": null,
       "metodi": [],
       "note": "Parcheggio in struttura, a pagamento (zona Irnerio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
+      "osm": {
+        "nome": "Parcheggio interrato Piazza VIII Agosto",
+        "gestore": "APCOA PARKING Italia",
+        "metodi": [
+          "contanti",
+          "Telepass"
+        ],
+        "url": "https://www.openstreetmap.org/way/1134004657"
+      }
     },
     "bo-certosa-nord": {
       "gestore": null,
@@ -855,7 +973,12 @@
       "gestore": null,
       "metodi": [],
       "note": "Parcheggio a raso, sosta su righe blu (zona Irnerio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
+      "osm": {
+        "nome": "Sferisterio",
+        "gestore": "APCOA Parking",
+        "url": "https://www.openstreetmap.org/way/42861976"
+      }
     },
     "bo-5c32b457-b2bd-4769-ba47-2f1eafa276ac": {
       "gestore": null,
@@ -867,7 +990,16 @@
       "gestore": null,
       "metodi": [],
       "note": "Parcheggio a raso, sosta su righe blu (zona Saffi). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
+      "osm": {
+        "nome": "Parcheggio Prati di Caprara",
+        "gestore": "TPer",
+        "metodi": [
+          "contanti",
+          "carte di credito"
+        ],
+        "url": "https://www.openstreetmap.org/way/239922687"
+      }
     },
     "bo-stadio-falchi": {
       "gestore": null,
@@ -915,7 +1047,12 @@
       "gestore": null,
       "metodi": [],
       "note": "Parcheggio in struttura, a pagamento (zona Cirenaica - Massarenti - Scandellara). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
+      "osm": {
+        "nome": "Parcheggio Sant'Orsola-Malpighi",
+        "gestore": "Saba",
+        "url": "https://www.openstreetmap.org/way/1185564975"
+      }
     },
     "bo-fiera-parco-nord": {
       "gestore": null,
@@ -927,13 +1064,23 @@
       "gestore": null,
       "metodi": [],
       "note": "Parcheggio in struttura, a pagamento (zona San Donato Vecchio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
+      "osm": {
+        "nome": "Parcheggio Costituzione",
+        "gestore": "Bologna & Fiera Parking",
+        "url": "https://www.openstreetmap.org/relation/16031320"
+      }
     },
     "bo-fiera-dozza": {
       "gestore": null,
       "metodi": [],
       "note": "Parcheggio a raso, a pagamento (zona Corticella - Dozza). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
-      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
+      "osm": {
+        "nome": "Dozza",
+        "gestore": "Bologna & Fiera Parking",
+        "url": "https://www.openstreetmap.org/way/64302269"
+      }
     },
     "bo-antistadio": {
       "gestore": null,
@@ -945,7 +1092,16 @@
       "gestore": null,
       "metodi": [],
       "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
-      "url": "https://opendatahub.com/"
+      "url": "https://opendatahub.com/",
+      "osm": {
+        "gestore": "Comune di Bressanone / Gemeinde Brixen",
+        "metodi": [
+          "contanti",
+          "monete",
+          "carte di credito"
+        ],
+        "url": "https://www.openstreetmap.org/node/8773284720"
+      }
     },
     "odh-104": {
       "gestore": null,
@@ -963,7 +1119,11 @@
       "gestore": null,
       "metodi": [],
       "note": "Dati Open Data Hub dell'Alto Adige (fonte: FAMAS). Gestore e modalità di pagamento non indicati: da verificare.",
-      "url": "https://opendatahub.com/"
+      "url": "https://opendatahub.com/",
+      "osm": {
+        "gestore": "Lauben Parking Portici",
+        "url": "https://www.openstreetmap.org/node/12310422497"
+      }
     },
     "odh-103": {
       "gestore": null,
@@ -1053,7 +1213,11 @@
       "gestore": null,
       "metodi": [],
       "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
-      "url": "https://opendatahub.com/"
+      "url": "https://opendatahub.com/",
+      "osm": {
+        "gestore": "BestParking",
+        "url": "https://www.openstreetmap.org/way/1100825891"
+      }
     },
     "odh-urn:parking:skidata:bd292e7b-166b-5f8f-89c0-fe7e841644fc": {
       "gestore": null,
@@ -1125,7 +1289,12 @@
       "gestore": null,
       "metodi": [],
       "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
-      "url": "https://opendatahub.com/"
+      "url": "https://opendatahub.com/",
+      "osm": {
+        "nome": "Funivia Renon - Rittner Seilbahn",
+        "gestore": "RIBO Parking",
+        "url": "https://www.openstreetmap.org/node/499993801"
+      }
     },
     "odh-parking-sta-marlengo": {
       "gestore": null,

@@ -21,6 +21,8 @@ jobs:
       - run: pip install pyproj
       - name: Aggiorna i parcheggi di Firenze, Bologna, Alto Adige, Napoli, Trento
         run: python3 tools/build_citta.py
+      - name: Gestore e pagamenti da OpenStreetMap dove i dati ufficiali non li dicono
+        run: python3 tools/pagamenti_osm.py
       - name: Aggiorna i servizi da OpenStreetMap (parcheggi gratuiti, disabili, ricariche, moto, camper)
         run: python3 tools/build_osm.py
       - name: Aggiorna i varchi ZTL (Torino da 5T, Area C e B di Milano)

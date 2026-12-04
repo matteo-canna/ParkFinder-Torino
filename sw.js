@@ -2,7 +2,7 @@
 // - File dell'app e dati fissi: prima la rete (aggiornamenti subito), la cache solo senza rete.
 // - Posti liberi in diretta e mappe: sempre dalla rete (mai dati vecchi spacciati per freschi).
 // - Servizi OpenStreetMap (data/*/osm.json): non precaricati (sono pesanti), salvati in cache al primo uso.
-const CACHE = 'parkfinder-v21';
+const CACHE = 'parkfinder-v22';
 const SHELL = [
   './', 'index.html', 'assets/app.css', 'assets/app.js', 'assets/logic.js', 'assets/icon.svg', 'manifest.json',
   'data/zone_blu.geojson', 'data/ztl.geojson', 'data/parcheggi_strutture.json', 'data/pagamenti.json',

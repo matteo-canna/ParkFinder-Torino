@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, tariffeTo, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel } from './logic.js?v=21';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel } from './logic.js?v=22';
 (() => {
   'use strict';
 
@@ -469,8 +469,13 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     const todo = has('cassa') && !has('contanti') && !has('carta') && !x.note ? 'Quali monete e carte accetta la cassa: il gestore non lo indica, da verificare.' : '';
     if (!x.strada && x.note) html += '<p class="' + (x.metodi.length ? 'pay-note' : 'pay-todo') + '">' + esc(x.note) + '</p>';
     if (todo) html += '<p class="pay-todo">' + todo + '</p>';
+    // Dati della comunità OpenStreetMap: utili come indizio, mai mostrati come metodi confermati.
+    const o = x.osm;
+    if (o) html += '<p class="pay-note">Secondo <a href="' + o.url + '" target="_blank" rel="noopener">OpenStreetMap</a> (mappa fatta dagli utenti, non dal gestore): '
+      + [o.nome && '«' + esc(o.nome) + '»', o.gestore && 'gestito da ' + esc(o.gestore), o.metodi && 'pagamenti indicati: ' + esc(o.metodi.join(', '))]
+        .filter(Boolean).join(', ') + '. Da verificare sul posto.</p>';
     const g = x.gestore && PAY.gestori[x.gestore];
-    html += '<p class="note">' + (x.url ? '<a href="' + x.url + '" target="_blank" rel="noopener">' + (g ? esc(g.fonte) : 'Fonte') + '</a>, verificato il '
+    html += '<p class="note">' + (x.url ? '<a href="' + x.url + '" target="_blank" rel="noopener">' + (g ? esc(g.fonte) : 'Dati aperti') + '</a>, verificato il '
       : 'Nessuna fonte ufficiale trovata nella ricerca del ') + esc(PAY.verificato) + '. Fanno fede i cartelli alla cassa.</p>';
     return html;
   }

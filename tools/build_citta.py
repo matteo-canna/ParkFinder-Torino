@@ -33,7 +33,7 @@ def save(city, parks):
 pay = json.load(open(OUT + 'pagamenti.json'))
 P = pay['parcheggi']
 pay['gestori'].update({
-    'Firenze Parcheggi': {'fonte': 'Open data Comune di Firenze (Firenze Parcheggi)', 'url': 'https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze'},
+    'Firenze Parcheggi': {'fonte': 'Domande frequenti di Firenze Parcheggi', 'url': 'https://www.fipark.com/f-a-q-domande-frequenti/'},
     'ANM': {'fonte': 'Open data Comune di Napoli (ANM)', 'url': 'https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita'},
     'Comune di Trento': {'fonte': 'Open data Comune di Trento', 'url': 'https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data'},
 })
@@ -47,8 +47,12 @@ for f in fi['features']:
     pid = 'fi-%s' % p['id']
     parks.append({'id': pid, 'nome': p['nome'], 'posti': int(p.get('posti_disponibili') or 0), 'lat': round(lat, 6), 'lng': round(lng, 6)})
     lines = [l.strip(' -') for l in (p.get('tariffe') or '').split('\n') if l.strip().startswith('-')]
-    P[pid] = {'gestore': 'Firenze Parcheggi', 'metodi': [], 'tariffa': lines[0] if lines else None,
-              'note': 'Aperto ' + (p.get('orario_apertura') or '?') + '. ' + (p.get('indirizzo') or '') + '. Modalità di pagamento non indicate nei dati aperti: da verificare.',
+    # Pagamenti: FAQ di Firenze Parcheggi (fipark.com, "Metodi di pagamento e accesso"), uguali in tutte le strutture;
+    # ogni scheda del sito ha la colonna della tariffa Bmove.
+    P[pid] = {'gestore': 'Firenze Parcheggi', 'metodi': ['cassa', 'contanti', 'carta', 'bmove'], 'tariffa': lines[0] if lines else None,
+              'note': 'Aperto ' + (p.get('orario_apertura') or '?') + '. ' + (p.get('indirizzo') or '') + '. '
+                      'Alla cassa automatica contanti o carte; all\'uscita anche carta direttamente alla colonnina. '
+                      'Telepass, UnipolMove e Bmove funzionano dove l\'ingresso legge la targa; con Bmove la tariffa è un po\' più bassa.',
               'url': pay['gestori']['Firenze Parcheggi']['url']}
 save('firenze', parks)
 

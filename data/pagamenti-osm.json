@@ -1,0 +1,99 @@
+{
+ "bo-896ad2cd-1b1c-489d-a1f4-18497f196ba0": {
+  "gestore": "APCOA PARKING Italia",
+  "metodi": [
+   "contanti",
+   "Telepass"
+  ],
+  "nome": "Parcheggio interrato Piazza VIII Agosto",
+  "url": "https://www.openstreetmap.org/way/1134004657"
+ },
+ "bo-costituzione": {
+  "gestore": "Bologna & Fiera Parking",
+  "metodi": [],
+  "nome": "Parcheggio Costituzione",
+  "url": "https://www.openstreetmap.org/relation/16031320"
+ },
+ "bo-fiera-dozza": {
+  "gestore": "Bologna & Fiera Parking",
+  "metodi": [],
+  "nome": "Dozza",
+  "url": "https://www.openstreetmap.org/way/64302269"
+ },
+ "bo-fiera-manifattura": {
+  "gestore": "Bologna & Fiera Parking",
+  "metodi": [],
+  "nome": "Manifattura Tabacchi",
+  "url": "https://www.openstreetmap.org/way/156670331"
+ },
+ "bo-prati-di-caprara": {
+  "gestore": "TPer",
+  "metodi": [
+   "contanti",
+   "carte di credito"
+  ],
+  "nome": "Parcheggio Prati di Caprara",
+  "url": "https://www.openstreetmap.org/way/239922687"
+ },
+ "bo-santorsola": {
+  "gestore": "Saba",
+  "metodi": [],
+  "nome": "Parcheggio Sant'Orsola-Malpighi",
+  "url": "https://www.openstreetmap.org/way/1185564975"
+ },
+ "bo-sferisterio": {
+  "gestore": "APCOA Parking",
+  "metodi": [],
+  "nome": "Sferisterio",
+  "url": "https://www.openstreetmap.org/way/42861976"
+ },
+ "mi-15": {
+  "gestore": "APCOA Parking",
+  "metodi": [],
+  "nome": "Parking Mascagni",
+  "url": "https://www.openstreetmap.org/node/4741089456"
+ },
+ "mi-42": {
+  "gestore": "Comune di Milano",
+  "metodi": [],
+  "nome": "Autosilo San Barnaba",
+  "url": "https://www.openstreetmap.org/way/32780256"
+ },
+ "mi-605": {
+  "gestore": "Interparking",
+  "metodi": [
+   "carte di credito",
+   "bancomat"
+  ],
+  "nome": "Park Piazza Piemonte",
+  "url": "https://www.openstreetmap.org/way/169829225"
+ },
+ "odh-106": {
+  "gestore": "Lauben Parking Portici",
+  "metodi": [],
+  "nome": null,
+  "url": "https://www.openstreetmap.org/node/12310422497"
+ },
+ "odh-urn:parking:skidata:1aad1eaf-4854-5048-8c71-f1a1751e1a34": {
+  "gestore": "RIBO Parking",
+  "metodi": [],
+  "nome": "Funivia Renon - Rittner Seilbahn",
+  "url": "https://www.openstreetmap.org/node/499993801"
+ },
+ "odh-urn:parking:skidata:67e21073-e04e-5316-8d5e-c3d5028da811": {
+  "gestore": "Comune di Bressanone / Gemeinde Brixen",
+  "metodi": [
+   "contanti",
+   "monete",
+   "carte di credito"
+  ],
+  "nome": null,
+  "url": "https://www.openstreetmap.org/node/8773284720"
+ },
+ "odh-urn:parking:skidata:ccae26b2-9148-540f-9d5c-0fb0921ac596": {
+  "gestore": "BestParking",
+  "metodi": [],
+  "nome": null,
+  "url": "https://www.openstreetmap.org/way/1100825891"
+ }
+}
