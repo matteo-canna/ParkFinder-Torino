@@ -93,6 +93,7 @@
     check: '<path d="M20 6 9 17l-5-5"/>',
     car: '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>',
     walk: '<circle cx="13" cy="4" r="2"/><path d="m10 21 2-6 3 3v3M9 12l2-4 4 2 2 3M11 8l-2 5"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>',
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
   };
   const icon = (n, s = 20) => '<svg class="i" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" aria-hidden="true">' + P[n] + '</svg>';
@@ -396,14 +397,34 @@
   }
 
   // refresh = aggiornamento automatico (nuovi posti liberi): non torna in cima e non cambia l'altezza del pannello.
+  // Preferiti e filtri della lista, salvati sul telefono.
+  const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* privata */ } };
+  const recall = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  let FAV = new Set(recall('pf-fav', []));
+  let FILT = recall('pf-filt', { free: false, fav: false });
+  const isFav = p => FAV.has(p.id);
+  function toggleFav(p) {
+    FAV.has(p.id) ? FAV.delete(p.id) : FAV.add(p.id);
+    store('pf-fav', [...FAV]);
+    toast(FAV.has(p.id) ? p.nome + ' tra i preferiti.' : p.nome + ' tolto dai preferiti.');
+  }
+
   function renderList(refresh) {
     view = 'list'; select(-1);
     const vc = visibleCenter();
     const o = origin || { lat: vc.lat, lng: vc.lng, kind: 'center' };
     const c = cityAt(o);
-    const items = PARKS.map((p, i) => ({ p, i, d: distance(o, p) })).filter(x => x.p.city === c)
-      .sort((a, b) => (a.p.liberi === 0) - (b.p.liberi === 0) || a.d - b.d)
-      .slice(0, 12);
+    const live = !!CITIES[c].live;
+    const inCity = PARKS.map((p, i) => ({ p, i, d: distance(o, p) })).filter(x => x.p.city === c);
+    const favN = inCity.filter(x => isFav(x.p)).length;
+    // Preferiti in cima, poi i parcheggi pieni in fondo, poi la distanza.
+    const items = inCity
+      .filter(x => !(FILT.fav && !isFav(x.p)) && !(FILT.free && live && !(x.p.liberi > 0)))
+      .sort((a, b) => isFav(b.p) - isFav(a.p) || (a.p.liberi === 0) - (b.p.liberi === 0) || a.d - b.d)
+      .slice(0, FILT.fav ? 50 : 12);
+    const filt = (k, on, lab) => '<button type="button" class="filt" data-filt="' + k + '" aria-pressed="' + on + '">' + lab + '</button>';
+    const filters = '<div class="filters" role="group" aria-label="Filtri della lista">' +
+      (live ? filt('free', FILT.free, 'Con posti liberi') : '') + filt('fav', FILT.fav, icon('star', 14) + 'Preferiti' + (favN ? ' · ' + favN : '')) + '</div>';
     const title = o.kind === 'search' ? 'Vicino a ' + esc(o.label) : o.kind === 'me' ? 'Vicino a te' : 'Parcheggi in zona';
     // Menu delle città (oltre al cambio automatico spostando la mappa): un <select> nativo, accessibile e comodo sul telefono.
     const sw = '<label class="sr-only" for="city-select">Città</label><select id="city-select" class="city-btn" data-act="city">' +
@@ -412,7 +433,8 @@
     $('sheet-head').innerHTML = headHtml(title, liveSummary(), false, sw);
     if (!PARKS.length) { $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<p class="empty">Carico i parcheggi…</p>'; return; }
     const keep = refresh ? $('sheet-body').scrollTop : 0;
-    $('sheet-body').innerHTML = '<ul class="list">' + items.map(x => {
+    const none = !items.length ? '<p class="empty">' + (FILT.fav ? 'Nessun preferito qui. Apri un parcheggio e tocca la stella.' : 'Nessun parcheggio con posti liberi qui.') + '</p>' : '';
+    $('sheet-body').innerHTML = filters + none + '<ul class="list">' + items.map(x => {
       const lv = level(x.p);
       const pct = x.p.liberi == null ? 0 : Math.min(100, Math.round(100 * x.p.liberi / Math.max(1, x.p.posti)));
       const badge = x.p.liberi == null ? 'P<small>' + x.p.posti + '</small>' : (lv === 'vecchio' ? x.p.liberi + '<small>vecchio</small>' : x.p.liberi + '<small>' + (x.p.liberi === 1 ? 'libero' : 'liberi') + '</small>');
@@ -420,7 +442,7 @@
       const meta = fmtDist(x.d) + walk + (x.p.liberi == null ? ' · ' + x.p.posti + ' posti' : ' · su ' + x.p.posti);
       return '<li><button type="button" class="card" data-park="' + x.i + '">' +
         '<span class="badge ' + lv + '">' + badge + '</span>' +
-        '<span class="txt"><span class="name">' + esc(x.p.nome) + '</span><span class="meta">' + meta + '</span>' +
+        '<span class="txt"><span class="name">' + (isFav(x.p) ? '<span class="fav-mark" aria-label="Preferito">' + icon('star', 14) + '</span>' : '') + esc(x.p.nome) + '</span><span class="meta">' + meta + '</span>' +
         (x.p.liberi == null ? '' : '<span class="bar"><i style="width:' + pct + '%;background:' + LV_COLOR[lv] + '"></i></span>') +
         '</span><span class="chev">' + icon('chev') + '</span></button></li>';
     }).join('') + '</ul>';
@@ -429,7 +451,7 @@
 
   function renderPark(i, refresh) {
     const p = PARKS[i]; if (!p) return;
-    view = 'park'; select(i);
+    view = 'park'; select(i); if (!refresh) clusterize();
     const lv = level(p);
     const tag = p.liberi == null ? '<span class="tag inf">Informativo · capienza</span>'
       : lv === 'vecchio' ? '<span class="tag inf">Dato non aggiornato</span>'
@@ -445,7 +467,9 @@
     const pay = PAY && PAY.parcheggi[p.id];
     facts.push(['Gestore', pay && pay.gestore ? esc(pay.gestore) : 'Da verificare']);
     if (pay && pay.tariffa) facts.push(['Tariffe', esc(pay.tariffa)]);
-    $('sheet-head').innerHTML = headHtml(esc(p.nome), '', true);
+    const fav = isFav(p);
+    $('sheet-head').innerHTML = headHtml(esc(p.nome), '', true,
+      '<button type="button" class="icon-btn star-btn" data-act="fav" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Togli dai preferiti' : 'Aggiungi ai preferiti') + '">' + icon('star', 22) + '</button>');
     const keep = refresh ? $('sheet-body').scrollTop : 0;
     $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big +
       '<dl class="facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
@@ -756,6 +780,46 @@
       el.setAttribute('aria-label', p.nome + ': ' + (p.liberi == null ? p.posti + ' posti, nessun dato in diretta' : posti(p.liberi) + (lv === 'vecchio' ? ', dato non aggiornato' : '')));
     });
   }
+  // Raggruppamento: i segnaposto a meno di 60 px uno dall'altro diventano una bolla con il numero di parcheggi.
+  // Toccandola la mappa si avvicina. Sopra lo zoom 15 si vedono sempre tutti.
+  let parksOn = true, CLUSTERS = [];
+  function clusterize() {
+    CLUSTERS.forEach(m => m.remove()); CLUSTERS = [];
+    const show = new Array(PARKS.length).fill(parksOn);
+    if (parksOn && map.getZoom() < 15) {
+      const pts = PARKS.map(p => map.project([p.lng, p.lat]));
+      const used = new Array(PARKS.length).fill(false);
+      const w = map.getContainer().clientWidth, h = map.getContainer().clientHeight;
+      for (let i = 0; i < PARKS.length; i++) {
+        if (used[i] || i === selected) continue;
+        const a = pts[i];
+        if (a.x < -50 || a.y < -50 || a.x > w + 50 || a.y > h + 50) continue;
+        const g = [i];
+        for (let j = i + 1; j < PARKS.length; j++) {
+          if (used[j] || j === selected) continue;
+          if (Math.abs(pts[j].x - a.x) < 60 && Math.abs(pts[j].y - a.y) < 60) g.push(j);
+        }
+        if (g.length < 2) continue;
+        g.forEach(k => { used[k] = true; show[k] = false; });
+        const lng = g.reduce((s0, k) => s0 + PARKS[k].lng, 0) / g.length, lat = g.reduce((s0, k) => s0 + PARKS[k].lat, 0) / g.length;
+        const live = g.filter(k => PARKS[k].liberi != null);
+        const free = live.reduce((s0, k) => s0 + PARKS[k].liberi, 0);
+        const el = document.createElement('button');
+        el.type = 'button'; el.className = 'pk-cluster'; el.tabIndex = -1;
+        el.innerHTML = '<b>' + g.length + '</b>' + (live.length ? '<small>' + (free > 9999 ? Math.round(free / 1000) + 'k' : free) + ' liberi</small>' : '<small>parcheggi</small>');
+        el.setAttribute('aria-label', g.length + ' parcheggi' + (live.length ? ', ' + free + ' posti liberi in diretta' : '') + ': tocca per avvicinarti');
+        el.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const b = new maplibregl.LngLatBounds([PARKS[g[0]].lng, PARKS[g[0]].lat], [PARKS[g[0]].lng, PARKS[g[0]].lat]);
+          g.forEach(k => b.extend([PARKS[k].lng, PARKS[k].lat]));
+          map.fitBounds(b, { padding: padding(), maxZoom: Math.max(map.getZoom() + 2, 15), duration: dur(600), bearing: map.getBearing() });
+        });
+        CLUSTERS.push(new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).addTo(map));
+      }
+    }
+    MARKERS.forEach((m, i) => { m.getElement().style.display = show[i] ? '' : 'none'; });
+  }
+
   function select(i) {
     selected = i;
     MARKERS.forEach((m, j) => {
@@ -861,7 +925,7 @@
         LIVE[src] = { at: null, state: 'error' };
       }
     }));
-    setLiveChip(); renderMarkers();
+    setLiveChip(); renderMarkers(); clusterize();
     if (view === 'list') renderList(true);
     else if (view === 'park') renderPark(selected, true);
   }
@@ -958,7 +1022,7 @@
     const on = btn.getAttribute('aria-pressed') !== 'true';
     btn.setAttribute('aria-pressed', String(on));
     const layer = btn.dataset.layer;
-    if (layer === 'parks') MARKERS.forEach(m => { m.getElement().style.display = on ? '' : 'none'; });
+    if (layer === 'parks') { parksOn = on; clusterize(); }
     else [layer + '-fill', layer + '-line', layer + '-mi-fill', layer + '-mi-line', layer + '-mi-bline'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
   }));
 
@@ -985,6 +1049,8 @@
   });
   // Clic nel pannello
   sheet.addEventListener('click', e => {
+    const f = e.target.closest('[data-filt]');
+    if (f) { FILT[f.dataset.filt] = !FILT[f.dataset.filt]; store('pf-filt', FILT); renderList(); return; }
     const card = e.target.closest('[data-park]');
     if (card) { const i = +card.dataset.park; renderPark(i); focus([[PARKS[i].lng, PARKS[i].lat]]); return; }
     const act = e.target.closest('[data-act]');
@@ -997,6 +1063,7 @@
         () => toast('GPS non disponibile qui: sposta la mappa sul punto e usa il centro della mappa.'), { enableHighAccuracy: true, timeout: 10000 });
     }
     if (act.dataset.act === 'car-ics') carIcs();
+    if (act.dataset.act === 'fav' && selected >= 0) { toggleFav(PARKS[selected]); renderPark(selected, true); }
     if (act.dataset.act === 'car-clear' && confirm('Cancello la posizione salvata dell\'auto?')) { saveCar(null); backToList(); }
     if (act.dataset.act === 'near') showNear({ lat: +act.dataset.lat, lng: +act.dataset.lng, label: 'questo punto', kind: 'search' });
   });
@@ -1026,6 +1093,7 @@
     renderList();
   }
   map.on('moveend', () => {
+    clusterize();
     const c = map.getCenter();
     setCity(cityAt({ lat: c.lat, lng: c.lng }));
     if (view === 'list' && !origin) { clearTimeout(moveTimer); moveTimer = setTimeout(renderList, 150); }
@@ -1059,7 +1127,7 @@
       PARKS = lists.flat();
       // Pagamenti: se il file manca, le schede funzionano lo stesso senza la sezione.
       fetch('data/pagamenti.json').then(r => r.json()).then(j => { PAY = j; if (view === 'park') renderPark(selected, true); }).catch(() => {});
-      renderMarkers(); renderList();
+      renderMarkers(); clusterize(); renderList();
       await loadLive();
       setInterval(loadLive, LIVE_REFRESH_MS);
       loadEstimates(); setInterval(loadEstimates, 10 * 60 * 1000);

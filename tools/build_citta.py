@@ -1,12 +1,14 @@
 """Genera i dati delle città aggiunte il 4/12/2026 (Firenze, Bologna, Alto Adige, Napoli, Trento).
 
-Uso: python3 tools/build_citta.py <cartella con trento/parcheggi_attestamento.geojson e napoli.csv>
-Richiede pyproj solo per Trento (coordinate UTM 32N). Scarica il resto dalle fonti ufficiali.
+Uso: python3 tools/build_citta.py
+Scarica tutto dalle fonti ufficiali. Richiede pyproj per Trento (coordinate UTM 32N).
+Lo esegue ogni lunedì la GitHub Action "Aggiorna dati" (.github/workflows/aggiorna-dati.yml).
 """
-import csv, io, json, math, sys, urllib.request, datetime
+import csv, io, json, math, sys, urllib.request, datetime, zipfile
 
-SRC = sys.argv[1]
 OUT = 'data/'
+NAPOLI_CSV = 'https://dati.comune.napoli.it/dataset/b9b21365-c509-4f4d-92a5-981091447ae8/resource/2e1586f6-5cb8-40ac-9047-2e1ff56d8ee8/download/parcheggi_anm_2025.csv'
+TRENTO_ZIP = 'https://gis.comune.trento.it/dbexport?db=base&sc=mobilita&ly=parcheggi_attestamento&fr=geojson'
 
 
 def get(url):
@@ -23,6 +25,7 @@ def dist(a, b):
 def save(city, parks):
     import os
     os.makedirs(OUT + city, exist_ok=True)
+    parks = sorted(parks, key=lambda p: (p['nome'].lower(), p['id']))  # ordine stabile: niente modifiche inutili ogni settimana
     json.dump(parks, open(OUT + city + '/parcheggi.json', 'w'), ensure_ascii=False, indent=0)
     print(city, len(parks))
 
@@ -92,10 +95,14 @@ for x in odh:
     P[pid] = {'gestore': None, 'metodi': [], 'note': 'Dati Open Data Hub dell\'Alto Adige (fonte: ' + x['sorigin'] + '). Gestore e modalità di pagamento non indicati: da verificare.',
               'url': 'https://opendatahub.com/'}
 for k, v in bycity.items():
-    save(k, v)
+    # Se una città risulta vuota (fonte momentaneamente ferma) tengo la lista precedente.
+    if v:
+        save(k, v)
+    else:
+        print(k, 'nessun dato fresco: lascio la lista precedente')
 
 # --- Napoli: parcheggi ANM (solo capienza), con orari, tariffe e pagamento ---
-t = open(SRC + '/napoli.csv', 'rb').read().decode('cp1252')
+t = get(NAPOLI_CSV).decode('cp1252')
 parks = []
 for i, r in enumerate(csv.DictReader(io.StringIO(t), delimiter=';')):
     num = lambda s: float(s.replace("'", ',').replace(',', '.', 1).replace(',', ''))
@@ -110,7 +117,8 @@ save('napoli', parks)
 # --- Trento: parcheggi di attestamento e scambio (EPSG:25832) ---
 from pyproj import Transformer
 tr = Transformer.from_crs('EPSG:25832', 'EPSG:4326', always_xy=True)
-d = json.load(open(SRC + '/trento/parcheggi_attestamento.geojson'))
+zf = zipfile.ZipFile(io.BytesIO(get(TRENTO_ZIP)))
+d = json.loads(zf.read([n for n in zf.namelist() if n.endswith('json')][0]))
 parks = []
 for f in d['features']:
     p = f['properties']; ring = f['geometry']['coordinates'][0]

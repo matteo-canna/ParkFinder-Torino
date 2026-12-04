@@ -1,17 +1,17 @@
 [
 {
-"id": "fi-1",
-"nome": "Stazione Santa Maria Novella",
-"posti": 880,
-"lat": 43.775593,
-"lng": 11.244902
+"id": "fi-5",
+"nome": "Alberti",
+"posti": 313,
+"lat": 43.7696,
+"lng": 11.281491
 },
 {
-"id": "fi-13",
-"nome": "Palazzo di Giustizia – Novoli",
-"posti": 242,
-"lat": 43.795398,
-"lng": 11.222394
+"id": "fi-8",
+"nome": "Beccaria",
+"posti": 202,
+"lat": 43.769659,
+"lng": 11.270752
 },
 {
 "id": "fi-11",
@@ -21,13 +21,6 @@
 "lng": 11.248675
 },
 {
-"id": "fi-2",
-"nome": "Pieraccini Meyer",
-"posti": 872,
-"lat": 43.807954,
-"lng": 11.250734
-},
-{
 "id": "fi-10",
 "nome": "Oltrarno – Calza",
 "posti": 218,
@@ -35,25 +28,11 @@
 "lng": 11.241679
 },
 {
-"id": "fi-9",
-"nome": "Porta al Prato - Leopolda",
-"posti": 371,
-"lat": 43.778273,
-"lng": 11.238617
-},
-{
-"id": "fi-3",
-"nome": "Stazione Fortezza Fiera",
-"posti": 521,
-"lat": 43.782655,
-"lng": 11.245823
-},
-{
-"id": "fi-5",
-"nome": "Alberti",
-"posti": 313,
-"lat": 43.7696,
-"lng": 11.281491
+"id": "fi-13",
+"nome": "Palazzo di Giustizia – Novoli",
+"posti": 242,
+"lat": 43.795398,
+"lng": 11.222394
 },
 {
 "id": "fi-7",
@@ -63,11 +42,25 @@
 "lng": 11.262496
 },
 {
-"id": "fi-8",
-"nome": "Beccaria",
-"posti": 202,
-"lat": 43.769659,
-"lng": 11.270752
+"id": "fi-2",
+"nome": "Pieraccini Meyer",
+"posti": 872,
+"lat": 43.807954,
+"lng": 11.250734
+},
+{
+"id": "fi-9",
+"nome": "Porta al Prato - Leopolda",
+"posti": 371,
+"lat": 43.778273,
+"lng": 11.238617
+},
+{
+"id": "fi-999",
+"nome": "San Lorenzo - Mercato Centrale",
+"posti": 175,
+"lat": 43.776504,
+"lng": 11.251666
 },
 {
 "id": "fi-6",
@@ -84,10 +77,17 @@
 "lng": 11.246613
 },
 {
-"id": "fi-999",
-"nome": "San Lorenzo - Mercato Centrale",
-"posti": 175,
-"lat": 43.776504,
-"lng": 11.251666
+"id": "fi-3",
+"nome": "Stazione Fortezza Fiera",
+"posti": 521,
+"lat": 43.782655,
+"lng": 11.245823
+},
+{
+"id": "fi-1",
+"nome": "Stazione Santa Maria Novella",
+"posti": 880,
+"lat": 43.775593,
+"lng": 11.244902
 }
 ]

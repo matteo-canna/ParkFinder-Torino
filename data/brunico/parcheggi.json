@@ -1,19 +1,5 @@
 [
 {
-"id": "odh-608612_0",
-"nome": "Parcheggio Stazione Brunico Mobilitätszentrum",
-"posti": 240,
-"lat": 46.792815,
-"lng": 11.927622
-},
-{
-"id": "odh-urn:parking:skidata:416a76f5-fa00-5fad-bbf3-c2b1cfda21b8",
-"nome": "Parcheggio Ospedale di Brunico",
-"posti": 209,
-"lat": 46.799739,
-"lng": 11.938246
-},
-{
 "id": "odh-urn:parking:skidata:878bf2bc-8a82-50e4-8b7c-61d0575fda71",
 "nome": "Parcheggio Centro Città",
 "posti": 361,
@@ -26,5 +12,19 @@
 "posti": 378,
 "lat": 46.797215,
 "lng": 11.933859
+},
+{
+"id": "odh-urn:parking:skidata:416a76f5-fa00-5fad-bbf3-c2b1cfda21b8",
+"nome": "Parcheggio Ospedale di Brunico",
+"posti": 209,
+"lat": 46.799739,
+"lng": 11.938246
+},
+{
+"id": "odh-608612_0",
+"nome": "Parcheggio Stazione Brunico Mobilitätszentrum",
+"posti": 240,
+"lat": 46.792815,
+"lng": 11.927622
 }
 ]

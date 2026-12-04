@@ -1,5 +1,12 @@
 [
 {
+"id": "na-8",
+"nome": "CDN-G1",
+"posti": 270,
+"lat": 40.857301,
+"lng": 14.279119
+},
+{
 "id": "na-1",
 "nome": "CDN-L1",
 "posti": 389,
@@ -21,6 +28,20 @@
 "lng": 14.283427
 },
 {
+"id": "na-7",
+"nome": "CDN-P5 Lato Tribunale",
+"posti": 792,
+"lat": 40.858321,
+"lng": 14.282276
+},
+{
+"id": "na-6",
+"nome": "CDN-P5 Via Ausilio",
+"posti": 792,
+"lat": 40.858589,
+"lng": 14.28491
+},
+{
 "id": "na-4",
 "nome": "CDN-T1",
 "posti": 120,
@@ -35,53 +56,11 @@
 "lng": 14.279323
 },
 {
-"id": "na-6",
-"nome": "CDN-P5 Via Ausilio",
-"posti": 792,
-"lat": 40.858589,
-"lng": 14.28491
-},
-{
-"id": "na-7",
-"nome": "CDN-P5 Lato Tribunale",
-"posti": 792,
-"lat": 40.858321,
-"lng": 14.282276
-},
-{
-"id": "na-8",
-"nome": "CDN-G1",
-"posti": 270,
-"lat": 40.857301,
-"lng": 14.279119
-},
-{
-"id": "na-9",
-"nome": "Parcheggio Policlinico",
-"posti": 210,
-"lat": 40.865638,
-"lng": 14.221618
-},
-{
-"id": "na-10",
-"nome": "Parcheggio Dell'Erba",
-"posti": 250,
-"lat": 40.854105,
-"lng": 14.225969
-},
-{
-"id": "na-11",
-"nome": "Parcheggio Ponticelli",
-"posti": 160,
-"lat": 40.858037,
-"lng": 14.32898
-},
-{
-"id": "na-12",
-"nome": "Parcheggio Frullone",
-"posti": 668,
-"lat": 40.88095,
-"lng": 14.231537
+"id": "na-17",
+"nome": "Parcheggio Bagnoli",
+"posti": 330,
+"lat": 40.819914,
+"lng": 14.166711
 },
 {
 "id": "na-13",
@@ -91,53 +70,11 @@
 "lng": 14.280877
 },
 {
-"id": "na-14",
-"nome": "Parcheggio Colli Aminei Via Saverio Gatto",
-"posti": 240,
-"lat": 40.869023,
-"lng": 14.22768
-},
-{
-"id": "na-15",
-"nome": "Parcheggio Colli Aminei Lato Tangenziale",
-"posti": 240,
-"lat": 40.868778,
-"lng": 14.228028
-},
-{
-"id": "na-16",
-"nome": "Parcheggio Pianura",
-"posti": 220,
-"lat": 40.856826,
-"lng": 14.163319
-},
-{
-"id": "na-17",
-"nome": "Parcheggio Bagnoli",
-"posti": 330,
-"lat": 40.819914,
-"lng": 14.166711
-},
-{
-"id": "na-18",
-"nome": "Parcheggio Spalti del Maschio Angioino",
-"posti": 120,
-"lat": 40.837902,
-"lng": 14.252355
-},
-{
-"id": "na-19",
-"nome": "Parcheggio Monaldi",
-"posti": 90,
-"lat": 40.868764,
-"lng": 14.212572
-},
-{
-"id": "na-20",
-"nome": "Parcheggio Mancini",
-"posti": 60,
-"lat": 40.852167,
-"lng": 14.267296
+"id": "na-22",
+"nome": "Parcheggio Chiaiano 1",
+"posti": 270,
+"lat": 40.890382,
+"lng": 14.223018
 },
 {
 "id": "na-21",
@@ -147,11 +84,67 @@
 "lng": 14.223968
 },
 {
-"id": "na-22",
-"nome": "Parcheggio Chiaiano 1",
-"posti": 270,
-"lat": 40.890382,
-"lng": 14.223018
+"id": "na-15",
+"nome": "Parcheggio Colli Aminei Lato Tangenziale",
+"posti": 240,
+"lat": 40.868778,
+"lng": 14.228028
+},
+{
+"id": "na-14",
+"nome": "Parcheggio Colli Aminei Via Saverio Gatto",
+"posti": 240,
+"lat": 40.869023,
+"lng": 14.22768
+},
+{
+"id": "na-10",
+"nome": "Parcheggio Dell'Erba",
+"posti": 250,
+"lat": 40.854105,
+"lng": 14.225969
+},
+{
+"id": "na-12",
+"nome": "Parcheggio Frullone",
+"posti": 668,
+"lat": 40.88095,
+"lng": 14.231537
+},
+{
+"id": "na-20",
+"nome": "Parcheggio Mancini",
+"posti": 60,
+"lat": 40.852167,
+"lng": 14.267296
+},
+{
+"id": "na-19",
+"nome": "Parcheggio Monaldi",
+"posti": 90,
+"lat": 40.868764,
+"lng": 14.212572
+},
+{
+"id": "na-16",
+"nome": "Parcheggio Pianura",
+"posti": 220,
+"lat": 40.856826,
+"lng": 14.163319
+},
+{
+"id": "na-9",
+"nome": "Parcheggio Policlinico",
+"posti": 210,
+"lat": 40.865638,
+"lng": 14.221618
+},
+{
+"id": "na-11",
+"nome": "Parcheggio Ponticelli",
+"posti": 160,
+"lat": 40.858037,
+"lng": 14.32898
 },
 {
 "id": "na-23",
@@ -159,5 +152,12 @@
 "posti": 204,
 "lat": 40.895403,
 "lng": 14.235209
+},
+{
+"id": "na-18",
+"nome": "Parcheggio Spalti del Maschio Angioino",
+"posti": 120,
+"lat": 40.837902,
+"lng": 14.252355
 }
 ]

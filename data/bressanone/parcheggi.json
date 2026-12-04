@@ -1,12 +1,5 @@
 [
 {
-"id": "odh-urn:parking:skidata:67e21073-e04e-5316-8d5e-c3d5028da811",
-"nome": "Parcheggio Rosslauf",
-"posti": 90,
-"lat": 46.721929,
-"lng": 11.650897
-},
-{
 "id": "odh-urn:parking:skidata:47aefd8c-2f2f-503d-ade9-a5717c95536f",
 "nome": "Parcheggio Centro Mobilità Bressanone",
 "posti": 191,
@@ -19,6 +12,13 @@
 "posti": 199,
 "lat": 46.720568,
 "lng": 11.65709
+},
+{
+"id": "odh-urn:parking:skidata:67e21073-e04e-5316-8d5e-c3d5028da811",
+"nome": "Parcheggio Rosslauf",
+"posti": 90,
+"lat": 46.721929,
+"lng": 11.650897
 },
 {
 "id": "odh-urn:parking:skidata:06f2ea6f-5b91-57f8-a41c-bf5c2d0ad175",

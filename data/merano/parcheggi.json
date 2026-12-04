@@ -7,6 +7,34 @@
 "lng": 11.162716
 },
 {
+"id": "odh-urn:parking:skidata:bd292e7b-166b-5f8f-89c0-fe7e841644fc",
+"nome": "Parcheggio Casa riposo S.Josef Merano",
+"posti": 132,
+"lat": 46.667614,
+"lng": 11.164018
+},
+{
+"id": "odh-urn:parking:skidata:e2b593f2-6e24-5682-8710-8e2878498554",
+"nome": "Parcheggio Meranarena Ippodromo",
+"posti": 350,
+"lat": 46.659506,
+"lng": 11.153742
+},
+{
+"id": "odh-urn:parking:skidata:1c822dd3-ef03-599a-9180-7dfa60ae4e07",
+"nome": "Parcheggio Meranarena Tennis Camping",
+"posti": 80,
+"lat": 46.663917,
+"lng": 11.158432
+},
+{
+"id": "odh-parking-sta-marlengo",
+"nome": "Parcheggio stazione Marlengo",
+"posti": 37,
+"lat": 46.664894,
+"lng": 11.138229
+},
+{
 "id": "odh-me:parkhuber",
 "nome": "Park Huber",
 "posti": 51,
@@ -14,18 +42,18 @@
 "lng": 11.156807
 },
 {
-"id": "odh-me:parkkellereialgund",
-"nome": "Park Kellerei Algund",
-"posti": 255,
-"lat": 46.673369,
-"lng": 11.16139
-},
-{
 "id": "odh-me:parkkarlwolf",
 "nome": "Park Karl Wolf",
 "posti": 206,
 "lat": 46.675253,
 "lng": 11.15884
+},
+{
+"id": "odh-me:parkkellereialgund",
+"nome": "Park Kellerei Algund",
+"posti": 255,
+"lat": 46.673369,
+"lng": 11.16139
 },
 {
 "id": "odh-me:parkplaza",
@@ -42,38 +70,10 @@
 "lng": 11.161318
 },
 {
-"id": "odh-urn:parking:skidata:bd292e7b-166b-5f8f-89c0-fe7e841644fc",
-"nome": "Parcheggio Casa riposo S.Josef Merano",
-"posti": 132,
-"lat": 46.667614,
-"lng": 11.164018
-},
-{
 "id": "odh-urn:parking:skidata:41ab52a2-e591-5311-9212-63378cd0ca29",
 "nome": "Parking Merano Centrum",
 "posti": 593,
 "lat": 46.673205,
 "lng": 11.162716
-},
-{
-"id": "odh-urn:parking:skidata:1c822dd3-ef03-599a-9180-7dfa60ae4e07",
-"nome": "Parcheggio Meranarena Tennis Camping",
-"posti": 80,
-"lat": 46.663917,
-"lng": 11.158432
-},
-{
-"id": "odh-urn:parking:skidata:e2b593f2-6e24-5682-8710-8e2878498554",
-"nome": "Parcheggio Meranarena Ippodromo",
-"posti": 350,
-"lat": 46.659506,
-"lng": 11.153742
-},
-{
-"id": "odh-parking-sta-marlengo",
-"nome": "Parcheggio stazione Marlengo",
-"posti": 37,
-"lat": 46.664894,
-"lng": 11.138229
 }
 ]
