@@ -90,7 +90,10 @@
     card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    check: '<path d="M20 6 9 17l-5-5"/>'
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    car: '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>',
+    walk: '<circle cx="13" cy="4" r="2"/><path d="m10 21 2-6 3 3v3M9 12l2-4 4 2 2 3M11 8l-2 5"/>',
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
   };
   const icon = (n, s = 20) => '<svg class="i" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" aria-hidden="true">' + P[n] + '</svg>';
 
@@ -121,13 +124,37 @@
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(h));
   }
-  // Giorno (0 = domenica) e minuti dalla mezzanotte, ora di Torino.
-  function romeNow() {
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short', month: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
+  // Giorno (0 = domenica), data e minuti dalla mezzanotte, ora italiana.
+  // Nei festivi d vale 0: tutte le regole li trattano come la domenica.
+  function romeNow(c) {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
       .formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
-    const d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
-    return { d, mo: parseInt(parts.month, 10), m: (parseInt(parts.hour, 10) % 24) * 60 + parseInt(parts.minute, 10) };
+    const y = +parts.year, mo = +parts.month, day = +parts.day;
+    const hol = holidayName(y, mo, day, c);
+    const d = hol ? 0 : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
+    return { d, y, mo, day, hol, m: (parseInt(parts.hour, 10) % 24) * 60 + parseInt(parts.minute, 10) };
   }
+  // Festivi nazionali, Pasquetta (calcolata ogni anno) e patrono della città.
+  const PATRONI = { torino: [6, 24, 'San Giovanni, patrono'], milano: [12, 7, 'Sant\'Ambrogio, patrono'], firenze: [6, 24, 'San Giovanni, patrono'],
+    bologna: [10, 4, 'San Petronio, patrono'], napoli: [9, 19, 'San Gennaro, patrono'], trento: [6, 26, 'San Vigilio, patrono'] };
+  const FESTIVI = { '1-1': 'Capodanno', '1-6': 'Epifania', '4-25': 'Festa della Liberazione', '5-1': 'Festa del lavoro', '6-2': 'Festa della Repubblica',
+    '8-15': 'Ferragosto', '11-1': 'Ognissanti', '12-8': 'Immacolata', '12-25': 'Natale', '12-26': 'Santo Stefano' };
+  function easter(y) { // algoritmo di Gauss (calendario gregoriano)
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const mo = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(Date.UTC(y, mo - 1, day));
+  }
+  function holidayName(y, mo, day, c) {
+    if (FESTIVI[mo + '-' + day]) return FESTIVI[mo + '-' + day];
+    const pm = new Date(easter(y).getTime() + 86400000);
+    if (pm.getUTCMonth() + 1 === mo && pm.getUTCDate() === day) return 'Lunedì dell\'Angelo';
+    const pt = c && PATRONI[c];
+    return pt && pt[0] === mo && pt[1] === day ? pt[2] : null;
+  }
+  // Torino: GTT rende a pagamento le strisce blu dell'area centrale (sottozone A) in alcuni festivi di dicembre.
+  const TO_FESTIVI_PAGAMENTO = ['2026-12-8', '2026-12-13', '2026-12-20'];
+  const holNote = n => n.hol ? ' Oggi è festivo (' + n.hol + '): valgono le regole della domenica.' : '';
   const navUrls = (lat, lng) => ({
     waze: 'https://waze.com/ul?ll=' + lat.toFixed(6) + ',' + lng.toFixed(6) + '&navigate=yes',
     gmaps: 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + lat.toFixed(6) + ',' + lng.toFixed(6),
@@ -430,12 +457,14 @@
   }
   // "Di solito a quest'ora": media storica dei posti liberi (solo Torino), separata dal dato in diretta.
   function estimateHtml(p) {
-    if (p.city !== 'torino' || !EST) return '';
+    const src = CITIES[p.city].live;
+    if (!src || !EST || (src === 'bologna' && !p.live)) return '';
     const e = EST.parks[p.id] || {};
     const ok = x => x && x.n >= EST_MIN_N;
-    const head = '<h3 class="sec-title">' + icon('clock', 18) + 'Di solito</h3><div class="tagrow"><span class="tag est">Stimato · storico 5T</span></div>';
+    const head = '<h3 class="sec-title">' + icon('clock', 18) + 'Di solito</h3><div class="tagrow"><span class="tag est">Stimato · storico ' + LIVE_LABEL[src] + '</span></div>';
     if (!ok(e.now) && !ok(e.later)) {
-      const since = EST.since ? 'dal ' + new Date(EST.since).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'Europe/Rome' }) : 'da oggi';
+      const s0 = (EST.sinceBy || {})[src] || (src === '5t' ? EST.since : null);
+      const since = s0 ? 'dal ' + new Date(s0).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'Europe/Rome' }) : 'da oggi';
       return head + '<p class="pay-note">Sto raccogliendo i posti liberi ' + since + ': la stima per questo giorno e questa ora compare dopo circa 2 settimane di dati.</p>';
     }
     const row = (lab, x) => ok(x) ? '<div><dt>' + lab + '</dt><dd>circa ' + posti(x.avg) + '</dd></div>' : '';
@@ -498,7 +527,7 @@
   function renderZone(feats, lngLat) {
     if (feats.some(f => /-mi-/.test(f.layer.id))) return renderZoneMilano(feats, lngLat);
     view = 'zone'; select(-1);
-    const { d, m } = romeNow();
+    const now = romeNow('torino'), { d, m } = now;
     const z = feats.find(f => f.layer.id === 'ztl-fill');
     const b = feats.find(f => f.layer.id === 'blu-fill');
     let html = '', title = '';
@@ -511,13 +540,15 @@
       html += '<div class="tagrow">' + st + '<span class="tag inf">Informativo</span></div>' +
         '<dl class="facts"><div><dt>Divieto</dt><dd>' + esc(info.quando) + '</dd></div>' +
         '<div><dt>Accesso libero</dt><dd>' + esc(info.libera) + '</dd></div></dl>' +
-        '<p class="note">"Ora" non tiene conto dei festivi. Perimetro: ' + esc(SRC_ZTL) + '. <a href="' + ZTL_INFO + '" target="_blank" rel="noopener">Regole sul sito del Comune</a>.</p>';
+        '<p class="note">"Ora" considera festivi nazionali e patrono.' + holNote(now) + ' Perimetro: ' + esc(SRC_ZTL) + '. <a href="' + ZTL_INFO + '" target="_blank" rel="noopener">Regole sul sito del Comune</a>.</p>';
     }
     if (b) {
       const p = b.properties;
       if (!title) title = 'Zona blu · ' + esc(String(p.ZONA).toLowerCase().replace(/(^|\s|-)\S/g, c => c.toUpperCase()));
       const hl = z && String(z.properties.DENOMINAZI).toLowerCase() === 'centrale';
-      const st = paidNow(d, m) ? '<span class="tag on">A pagamento ora</span>' : '<span class="tag off">Sosta gratuita ora</span>';
+      // Festivo straordinario a pagamento (solo sottozone A, in orario).
+      const extra = /^A/.test(String(p.SOTTOZONA)) && TO_FESTIVI_PAGAMENTO.includes(now.y + '-' + now.mo + '-' + now.day) && m >= 480 && m < 1170;
+      const st = paidNow(d, m) || extra ? '<span class="tag on">A pagamento ora</span>' : '<span class="tag off">Sosta gratuita ora</span>';
       html += (z ? '<h3 class="sec-title">Zona blu · sottozona ' + esc(p.SOTTOZONA) + '</h3>' : '') +
         '<div class="tagrow">' + st + '<span class="tag inf">Informativo</span></div>' +
         '<dl class="facts">' + (z ? '' : '<div><dt>Sottozona</dt><dd>' + esc(p.SOTTOZONA) + '</dd></div>') +
@@ -525,7 +556,8 @@
         '<div><dt>Tariffe all\'ora</dt><dd><ul class="tariffe">' + TARIFFE.map(t => '<li class="' + (hl && t[0] === 'ZTL centrale' ? 'hl' : '') + '"><span>' + t[0] + '</span>&nbsp;<span>' + t[1] + '</span></li>').join('') + '</ul></dd></div></dl>' +
         '<h3 class="sec-title">' + icon('card', 18) + 'Come pagare</h3>' + streetPayHtml('torino') +
         '<div class="actions"><a class="btn wide" href="' + GTT_SOSTA + '" target="_blank" rel="noopener">' + icon('card') + 'Paga con SostAPP</a></div>' +
-        '<p class="note">"Ora" non tiene conto dei festivi. La tariffa della via è sul cartello e sul parcometro. <a href="' + GTT_TARIFFE + '" target="_blank" rel="noopener">Tariffe e pagamenti GTT</a>, verificati il 4/12/2026. Zone: ' + esc(SRC_BLU) + '.</p>';
+        (extra ? '<p class="pay-note">Oggi è festivo ma in centro (sottozone A) la sosta è a pagamento per l\'apertura dei negozi (avviso GTT).</p>' : '') +
+        '<p class="note">"Ora" considera festivi nazionali e patrono.' + (extra ? '' : holNote(now)) + ' La tariffa della via è sul cartello e sul parcometro. <a href="' + GTT_TARIFFE + '" target="_blank" rel="noopener">Tariffe e pagamenti GTT</a>, verificati il 4/12/2026. Zone: ' + esc(SRC_BLU) + '.</p>';
     }
     html += '<div class="actions"><button type="button" class="btn sec wide" data-act="near" data-lat="' + lngLat.lat + '" data-lng="' + lngLat.lng + '">' + icon('list') + 'Parcheggi vicino a questo punto</button></div>';
     $('sheet-head').innerHTML = headHtml(title, '', true);
@@ -536,7 +568,7 @@
   // Scheda di un punto a Milano: Area C, Area B, ZTL e aree pedonali, poi la sosta su strada dell'ambito.
   function renderZoneMilano(feats, lngLat) {
     view = 'zone'; select(-1);
-    const { d, m, mo } = romeNow();
+    const now = romeNow('milano'), { d, m, mo } = now;
     const order = { AREA_C: 0, ZTL: 1, AP: 2, AREA_B: 3 };
     const areas = feats.filter(f => f.layer.id === 'ztl-mi-fill').map(f => f.properties)
       .filter((p, i, a) => a.findIndex(q => q.nome === p.nome && q.tipo === p.tipo) === i)
@@ -565,7 +597,7 @@
           (a.deroghe ? '<div><dt>Possono entrare</dt><dd>' + esc(a.deroghe) + '</dd></div>' : '') + '</dl>';
       }
     });
-    if (areas.length) html += '<p class="note">"Ora" non tiene conto dei festivi. Perimetri: ' + esc(SRC_ZTL_MI) + '. <a href="' + AREAC_INFO + '" target="_blank" rel="noopener">Area B e Area C su ATM</a>.</p>';
+    if (areas.length) html += '<p class="note">"Ora" considera festivi nazionali e patrono.' + holNote(now) + ' Perimetri: ' + esc(SRC_ZTL_MI) + '. <a href="' + AREAC_INFO + '" target="_blank" rel="noopener">Area B e Area C su ATM</a>.</p>';
     if (amb) {
       const codes = String(amb.codici || '').split(',').filter(Boolean);
       const paid = codes.map(c => MI_RULES[c.slice(2)]).filter(Boolean).map(r => r.paid(d, m, mo));
@@ -579,7 +611,7 @@
         (codes.length ? '<ul class="pay-list">' + codes.map(c => '<li><b>Codice ' + c + '</b><span>' + esc((MI_RULES[c.slice(2)] || { txt: 'Da verificare' }).txt) + '</span></li>').join('') + '</ul>'
           : '<p class="pay-todo">Nessun codice nella tabella ATM per questo ambito: guarda il cartello.</p>') +
         '<h3 class="sec-title">' + icon('card', 18) + 'Come pagare</h3>' + streetPayHtml('milano') +
-        '<p class="note">Il codice della via è sul cartello: tariffa e orari dipendono da quello. Nella Cerchia dei Bastioni si sosta al massimo 2 ore di fila; dalle 24 alle 8 non si paga. "Ora" non tiene conto dei festivi. <a href="' + ATM_TARIFFE + '" target="_blank" rel="noopener">Tariffe ATM</a> (in vigore dal 1/11/2023), verificate il 4/12/2026. Zone: ' + esc(SRC_SOSTA_MI) + '.</p>';
+        '<p class="note">Il codice della via è sul cartello: tariffa e orari dipendono da quello. Nella Cerchia dei Bastioni si sosta al massimo 2 ore di fila; dalle 24 alle 8 non si paga. "Ora" considera festivi nazionali e patrono.' + holNote(now) + ' <a href="' + ATM_TARIFFE + '" target="_blank" rel="noopener">Tariffe ATM</a> (in vigore dal 1/11/2023), verificate il 4/12/2026. Zone: ' + esc(SRC_SOSTA_MI) + '.</p>';
     }
     html += '<div class="actions"><button type="button" class="btn sec wide" data-act="near" data-lat="' + lngLat.lat + '" data-lng="' + lngLat.lng + '">' + icon('list') + 'Parcheggi vicino a questo punto</button></div>';
     $('sheet-head').innerHTML = headHtml(title, '', true);
@@ -602,7 +634,7 @@
       '<li><span class="area" style="border:2px dotted var(--ztl)"></span>Area B (Milano): quasi tutta la città</li>' +
       '</ul><h3 class="sec-title">Quanto fidarsi dei dati</h3>' +
       '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi in diretta: Torino (5T), Firenze (Firenze Parcheggi), Bologna (3 parcheggi del Comune), Bolzano, Merano, Bressanone e Brunico (Open Data Hub)</dd></div>' +
-      '<div><dt><span class="tag est">Stimato</span></dt><dd>Torino, "Di solito": media dei posti liberi nello stesso giorno e alla stessa ora, dallo storico 5T salvato ogni 5 minuti</dd></div>' +
+      '<div><dt><span class="tag est">Stimato</span></dt><dd>"Di solito": media dei posti liberi nello stesso giorno e alla stessa ora, dallo storico salvato ogni 5 minuti (città con diretta)</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Torino: zone blu e ZTL del Comune (2019), orari e tariffe GTT verificati il 4/12/2026</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Milano: ambiti della sosta, ZTL, Area B e Area C del Comune (2026), tariffe ATM verificate il 4/12/2026. Posti liberi in diretta non disponibili come dati aperti</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Pagamenti: dai siti dei gestori, verificati il 4/12/2026. "Da verificare" dove il gestore non li pubblica</dd></div></dl>' +
@@ -611,6 +643,93 @@
   }
 
   function backToList() { renderList(); if (isMobile()) setSnap(origin ? 'half' : 'peek'); }
+
+  // ---------- La mia auto ("Ho parcheggiato qui") ----------
+  // Salvata solo su questo telefono (localStorage): posizione, ora, nota (piano, posto) e scadenza della sosta.
+  const CAR_KEY = 'pf-car';
+  const loadCar = () => { try { return JSON.parse(localStorage.getItem(CAR_KEY)); } catch (e) { return null; } };
+  function saveCar(c) {
+    try { c ? localStorage.setItem(CAR_KEY, JSON.stringify(c)) : localStorage.removeItem(CAR_KEY); } catch (e) { toast('Non riesco a salvare sul telefono (navigazione privata?).'); }
+    drawCar();
+  }
+  let carMarker = null;
+  function drawCar() {
+    const c = loadCar();
+    if (carMarker) { carMarker.remove(); carMarker = null; }
+    $('car').classList.toggle('active', !!c);
+    $('car').setAttribute('aria-label', c ? 'La mia auto: dove l\'ho lasciata' : 'Ho parcheggiato qui: salva dove lasci l\'auto');
+    if (!c) return;
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'car-pin'; el.tabIndex = -1; el.innerHTML = icon('car', 18);
+    el.setAttribute('aria-label', 'La mia auto');
+    el.addEventListener('click', ev => { ev.stopPropagation(); renderCar(); });
+    carMarker = new maplibregl.Marker({ element: el }).setLngLat([c.lng, c.lat]).addTo(map);
+  }
+  const fmtLeft = ms => { const min = Math.round(ms / 60000); return min < 60 ? min + ' min' : Math.floor(min / 60) + ' h ' + (min % 60 ? (min % 60) + ' min' : ''); };
+  function renderCar() {
+    view = 'car'; select(-1);
+    const c = loadCar();
+    $('sheet-head').innerHTML = headHtml('La mia auto', '', true);
+    let html;
+    if (!c) {
+      html = '<p class="pay-note">Salva dove lasci l\'auto: la trovi sulla mappa e l\'app ti riporta lì a piedi. Resta solo su questo telefono.</p>' +
+        '<div class="actions"><button type="button" class="btn wide" data-act="car-gps">' + icon('locate') + 'Ho parcheggiato qui</button>' +
+        '<button type="button" class="btn sec wide" data-act="car-center">' + icon('car') + 'Usa il centro della mappa</button></div>' +
+        '<p class="note">"Usa il centro della mappa" serve quando il GPS non prende, per esempio in un garage sotterraneo: sposta la mappa sul punto giusto.</p>';
+    } else {
+      const at = new Date(c.at);
+      const left = c.until ? c.until - Date.now() : null;
+      const until = c.until ? fmtTime(new Date(c.until)) + (left > 0 ? ' · tra ' + fmtLeft(left) : ' · scaduta') : 'Nessuna';
+      const u = navUrls(c.lat, c.lng);
+      const walk = isIOS ? u.apple.replace('dirflg=d', 'dirflg=w') : u.gmaps.replace('travelmode=driving', 'travelmode=walking');
+      html = (left !== null && left <= 10 * 60000 ? '<p class="pay-todo">' + (left > 0 ? 'La sosta scade tra ' + fmtLeft(left) + '.' : 'La sosta è scaduta alle ' + fmtTime(new Date(c.until)) + '.') + '</p>' : '') +
+        '<dl class="facts"><div><dt>Parcheggiata</dt><dd>' + ago(at) + ' · ' + fmtTime(at) + '</dd></div>' +
+        '<div><dt>Scadenza sosta</dt><dd id="car-until-txt">' + until + '</dd></div></dl>' +
+        '<label class="field"><span>Nota (piano, posto, colonna)</span><input id="car-note" type="text" maxlength="80" value="' + esc(c.note || '') + '" placeholder="Es. piano -2, posto 48"></label>' +
+        '<label class="field"><span>La sosta scade</span><select id="car-until">' +
+        [['', c.until ? 'Cambia la scadenza…' : 'Scegli…'], ['30', 'Tra 30 minuti'], ['60', 'Tra 1 ora'], ['90', 'Tra 1 ora e mezza'], ['120', 'Tra 2 ore'], ['180', 'Tra 3 ore'], ['240', 'Tra 4 ore'], ['time', 'A un orario…']].concat(c.until ? [['none', 'Togli la scadenza']] : [])
+          .map(o => '<option value="' + o[0] + '">' + o[1] + '</option>').join('') + '</select></label>' +
+        '<label class="field" id="car-time-wrap" hidden><span>Orario di scadenza</span><input id="car-time" type="time"></label>' +
+        '<div class="actions"><a class="btn wide" href="' + walk + '" target="_blank" rel="noopener">' + icon('walk') + 'Portami all\'auto a piedi</a>' +
+        (c.until && left > 0 ? '<button type="button" class="btn sec wide" data-act="car-ics">' + icon('cal') + 'Promemoria nel calendario</button>' : '') +
+        '<button type="button" class="btn sec wide" data-act="car-clear">' + icon('check') + 'Ho ripreso l\'auto</button></div>' +
+        '<p class="note">Il promemoria nel calendario suona 10 minuti prima della scadenza anche con l\'app chiusa. Con l\'app aperta ti avviso anche qui.</p>';
+    }
+    $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<div class="detail">' + html + '</div>';
+    if (c) map.easeTo({ center: [c.lng, c.lat], zoom: Math.max(map.getZoom(), 16), offset: [(padding().left - padding().right) / 2, (padding().top - padding().bottom) / 2], duration: dur(600) });
+    if (isMobile()) setSnap('half');
+  }
+  function carSave(lat, lng) {
+    saveCar({ lat, lng, at: Date.now(), note: '', until: null, warned: false });
+    toast('Posizione dell\'auto salvata.'); renderCar();
+  }
+  function setCarUntil(ms) {
+    const c = loadCar(); if (!c) return;
+    c.until = ms; c.warned = false; saveCar(c); renderCar();
+  }
+  // File .ics con allarme 10 minuti prima: l'iPhone lo apre nel Calendario.
+  function carIcs() {
+    const c = loadCar(); if (!c || !c.until) return;
+    const z = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ParkFinder//IT', 'BEGIN:VEVENT', 'UID:pf-' + c.at + '@parkfinder', 'DTSTAMP:' + z(Date.now()),
+      'DTSTART:' + z(c.until - 10 * 60000), 'DTEND:' + z(c.until), 'SUMMARY:Scade la sosta', 'LOCATION:' + c.lat.toFixed(6) + '\\,' + c.lng.toFixed(6),
+      'DESCRIPTION:' + (c.note ? 'Auto: ' + c.note.replace(/[,;\\]/g, ' ') + '. ' : '') + 'https://maps.apple.com/?ll=' + c.lat.toFixed(6) + '\\,' + c.lng.toFixed(6),
+      'BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:La sosta scade tra 10 minuti', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'scadenza-sosta.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  // Avviso nell'app 10 minuti prima della scadenza (e alla scadenza), controllato ogni 30 secondi.
+  function checkCarExpiry() {
+    const c = loadCar(); if (!c || !c.until) return;
+    const left = c.until - Date.now();
+    if (left <= 10 * 60000 && !c.warned) {
+      c.warned = true; saveCar(c);
+      toast(left > 0 ? 'La sosta scade tra ' + fmtLeft(left) + '.' : 'La sosta è scaduta.');
+      try { if ('Notification' in window && Notification.permission === 'granted') new Notification('ParkFinder', { body: left > 0 ? 'La sosta scade tra ' + fmtLeft(left) + '.' : 'La sosta è scaduta.' }); } catch (e) { /* niente notifiche */ }
+    }
+    if (view === 'car' && $('car-until-txt')) $('car-until-txt').textContent = fmtTime(new Date(c.until)) + (left > 0 ? ' · tra ' + fmtLeft(left) : ' · scaduta');
+  }
 
   // ---------- Segnaposto ----------
   function renderMarkers() {
@@ -832,6 +951,7 @@
     );
   });
   $('info').addEventListener('click', renderInfo);
+  $('car').addEventListener('click', renderCar);
 
   // Livelli on/off
   document.querySelectorAll('.chip[data-layer]').forEach(btn => btn.addEventListener('click', () => {
@@ -843,7 +963,26 @@
   }));
 
   // Scelta della città dal menu
-  sheet.addEventListener('change', e => { if (e.target.id === 'city-select') goCity(e.target.value); });
+  sheet.addEventListener('change', e => {
+    if (e.target.id === 'city-select') goCity(e.target.value);
+    if (e.target.id === 'car-until') {
+      const v = e.target.value;
+      if (!v) return;
+      if (v === 'time') { $('car-time-wrap').hidden = false; $('car-time').focus(); return; }
+      setCarUntil(v === 'none' ? null : Date.now() + v * 60000);
+      // Il permesso per le notifiche si chiede solo qui, dopo un gesto dell'utente.
+      if (v !== 'none' && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+    }
+    if (e.target.id === 'car-time' && e.target.value) {
+      const [h, mi] = e.target.value.split(':').map(Number);
+      const n = romeNow(); let t = fromRome(n.y, n.mo, n.day, h, mi).getTime();
+      if (t < Date.now()) t += 86400000; // orario già passato: domani
+      setCarUntil(t);
+    }
+  });
+  sheet.addEventListener('input', e => {
+    if (e.target.id === 'car-note') { const c = loadCar(); if (c) { c.note = e.target.value; try { localStorage.setItem(CAR_KEY, JSON.stringify(c)); } catch (er) { /* */ } } }
+  });
   // Clic nel pannello
   sheet.addEventListener('click', e => {
     const card = e.target.closest('[data-park]');
@@ -851,6 +990,14 @@
     const act = e.target.closest('[data-act]');
     if (!act) return;
     if (act.dataset.act === 'back') backToList();
+    if (act.dataset.act === 'car-center') { const c = visibleCenter(); carSave(c.lat, c.lng); }
+    if (act.dataset.act === 'car-gps') {
+      if (!navigator.geolocation) { toast('Posizione non disponibile: usa il centro della mappa.'); return; }
+      navigator.geolocation.getCurrentPosition(pos => carSave(pos.coords.latitude, pos.coords.longitude),
+        () => toast('GPS non disponibile qui: sposta la mappa sul punto e usa il centro della mappa.'), { enableHighAccuracy: true, timeout: 10000 });
+    }
+    if (act.dataset.act === 'car-ics') carIcs();
+    if (act.dataset.act === 'car-clear' && confirm('Cancello la posizione salvata dell\'auto?')) { saveCar(null); backToList(); }
     if (act.dataset.act === 'near') showNear({ lat: +act.dataset.lat, lng: +act.dataset.lng, label: 'questo punto', kind: 'search' });
   });
 
@@ -888,6 +1035,8 @@
   $('clear').innerHTML = icon('x');
   $('info').innerHTML = icon('info', 22);
   $('locate').innerHTML = icon('locate', 22);
+  $('car').innerHTML = icon('car', 22);
+  setInterval(checkCarExpiry, 30000);
   setLiveChip();
   setSnap('peek');
   // Su PC il centro della città va a destra del pannello laterale.
@@ -902,6 +1051,7 @@
   renderList();
 
   map.on('load', async () => {
+    drawCar(); checkCarExpiry();
     try { await loadLayers(); } catch (err) { toast('Zone blu e ZTL non caricate.'); }
     try {
       const lists = await Promise.all(Object.keys(CITIES).map(c =>

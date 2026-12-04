@@ -27,3 +27,10 @@ it("calcola giorno e mezz'ora nell'ora di Torino", () => {
 	// 1/7/2026 22:10 UTC = 2/7 alle 00:10 a Torino (ora legale), giovedì → mezz'ora 0
 	expect(romeSlot(new Date("2026-07-01T22:10:00Z"))).toEqual({ dow: 4, slot: 0 });
 });
+
+import { fromRome } from "../src/index.ts";
+
+it("converte l'ora italiana in UTC con ora solare e legale", () => {
+	expect(new Date(fromRome(2026, 12, 4, 16, 55)).toISOString()).toBe("2026-12-04T15:55:00.000Z");
+	expect(new Date(fromRome(2026, 7, 1, 9, 0)).toISOString()).toBe("2026-07-01T07:00:00.000Z");
+});

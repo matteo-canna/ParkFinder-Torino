@@ -40,14 +40,71 @@ async function ensureSchema(db: D1Database) {
 	await db.batch(SCHEMA.map((s) => db.prepare(s)));
 }
 
-// Salva una rilevazione: niente doppioni se 5T non ha ancora aggiornato.
+// Ora "di muro" italiana → istante UTC (ora solare e legale).
+export function fromRome(y: number, mo: number, d: number, h: number, mi: number): number {
+	const guess = Date.UTC(y, mo - 1, d, h, mi);
+	const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+		.formatToParts(new Date(guess)).reduce<Record<string, number>>((o, x) => ((o[x.type] = Number(x.value)), o), {});
+	return guess - (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - guess);
+}
+
+type Reading = { time: number; parks: { id: string; free: number }[] };
+
+// Altre città con posti liberi in diretta (stessi identificativi dell'app).
+const ODH_CENTRI = [[11.3548, 46.4983], [11.1594, 46.6713], [11.6566, 46.7155], [11.9362, 46.7963]]; // Bolzano, Merano, Bressanone, Brunico
+const near = (x: number, y: number) => ODH_CENTRI.some(([cx, cy]) => Math.hypot((x - cx) * 77, (y - cy) * 111) < 4);
+export const SOURCES: Record<string, () => Promise<Reading>> = {
+	"5t": async () => {
+		const res = await fetch(UPSTREAM);
+		if (!res.ok) throw new Error("5T " + res.status);
+		return parseFeed(await res.text());
+	},
+	firenze: async () => {
+		const j = await (await fetch("https://datigis.comune.fi.it/resources/open-data/dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze-posti-liberi/fipark_posti_liberi.geojson")).json<any>();
+		let time = 0;
+		const parks = j.features.filter((f: any) => Number.isFinite(f.properties.posti_liberi)).map((f: any) => {
+			const m = /(\d+)-(\d+)-(\d+) (\d+):(\d+)/.exec(f.properties.aggiornamento || "");
+			if (m) time = Math.max(time, fromRome(+m[3], +m[2], +m[1], +m[4], +m[5]));
+			return { id: "fi-" + f.properties.id, free: f.properties.posti_liberi };
+		});
+		return { time, parks };
+	},
+	bologna: async () => {
+		const j = await (await fetch("https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/disponibilita-parcheggi-vigente/records?limit=20")).json<any>();
+		let time = 0;
+		// Il campo "data" porta l'ora italiana anche se dichiara +00:00.
+		const parks = j.results.filter((x: any) => Number.isFinite(x.posti_liberi)).map((x: any) => {
+			const m = /(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(x.data || "");
+			if (m) time = Math.max(time, fromRome(+m[1], +m[2], +m[3], +m[4], +m[5]));
+			return { id: "bo-" + x.guid, free: x.posti_liberi };
+		});
+		return { time, parks };
+	},
+	odh: async () => {
+		const j = await (await fetch("https://mobility.api.opendatahub.com/v2/flat/ParkingStation/free/latest?limit=-1&select=scode,mvalue,mvalidtime,scoordinate&where=sactive.eq.true")).json<any>();
+		let time = 0;
+		const parks = j.data.filter((x: any) => {
+			const t = Date.parse(x.mvalidtime.replace(" ", "T").replace(/\.\d+/, "").replace("+0000", "Z"));
+			const ok = Date.now() - t < 3600000 && x.scoordinate && near(x.scoordinate.x, x.scoordinate.y);
+			if (ok) time = Math.max(time, t);
+			return ok;
+		}).map((x: any) => ({ id: "odh-" + x.scode, free: x.mvalue }));
+		return { time, parks };
+	},
+};
+
+// Salva una rilevazione per ogni fonte: niente doppioni se la fonte non ha ancora aggiornato.
 async function record(env: Env) {
-	const res = await fetch(UPSTREAM);
-	if (!res.ok) return;
-	const { time, parks } = parseFeed(await res.text());
-	if (!Number.isFinite(time) || !parks.length) return;
 	await ensureSchema(env.DB);
-	const last = await env.DB.prepare("SELECT v FROM meta WHERE k = 'last'").first<{ v: string }>();
+	await Promise.all(Object.entries(SOURCES).map(async ([src, read]) => {
+		try { await recordReading(env, src, await read()); } catch { /* una fonte ferma non blocca le altre */ }
+	}));
+}
+
+async function recordReading(env: Env, src: string, { time, parks }: Reading) {
+	if (!Number.isFinite(time) || !time || !parks.length) return;
+	const key = src === "5t" ? "last" : "last_" + src;
+	const last = await env.DB.prepare("SELECT v FROM meta WHERE k = ?").bind(key).first<{ v: string }>();
 	if (last && Number(last.v) >= time) return;
 	const { dow, slot } = romeSlot(new Date(time));
 	const st = [
@@ -55,12 +112,12 @@ async function record(env: Env) {
 		...parks.map((p) => env.DB.prepare(
 			"INSERT INTO stats (id, dow, slot, n, sum) VALUES (?, ?, ?, 1, ?) ON CONFLICT (id, dow, slot) DO UPDATE SET n = n + 1, sum = sum + excluded.sum",
 		).bind(p.id, dow, slot, p.free)),
-		env.DB.prepare("INSERT INTO meta (k, v) VALUES ('last', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v").bind(String(time)),
-		env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('since', ?)").bind(String(time)),
+		env.DB.prepare("INSERT INTO meta (k, v) VALUES (?, ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v").bind(key, String(time)),
+		env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES (?, ?)").bind(src === "5t" ? "since" : "since_" + src, String(time)),
 	];
 	await env.DB.batch(st);
 	// Le rilevazioni grezze servono solo per analisi future: tengo gli ultimi 120 giorni.
-	if (slot === 6 && new Date(time).getUTCMinutes() < 5) {
+	if (src === "5t" && slot === 6 && new Date(time).getUTCMinutes() < 5) {
 		await env.DB.prepare("DELETE FROM samples WHERE ts < ?").bind(time - 120 * 86400000).run();
 	}
 }
@@ -78,9 +135,11 @@ async function estimates(env: Env): Promise<Response> {
 		const key = r.dow === now.dow && r.slot === now.slot ? "now" : "later";
 		(parks[r.id] ??= {})[key] = { avg: Math.round(r.sum / r.n), n: r.n };
 	}
-	const since = await env.DB.prepare("SELECT v FROM meta WHERE k = 'since'").first<{ v: string }>();
+	const { results: m } = await env.DB.prepare("SELECT k, v FROM meta WHERE k LIKE 'since%'").all<{ k: string; v: string }>();
+	const sinceBy: Record<string, number> = {};
+	for (const r of m) sinceBy[r.k === "since" ? "5t" : r.k.slice(6)] = Number(r.v);
 	return Response.json(
-		{ since: since ? Number(since.v) : null, now, later, parks },
+		{ since: sinceBy["5t"] ?? null, sinceBy, now, later, parks },
 		{ headers: { ...CORS, "Cache-Control": "public, max-age=600" } },
 	);
 }

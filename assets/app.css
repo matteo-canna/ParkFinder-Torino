@@ -316,3 +316,19 @@ select.city-btn {
   background-position: right 14px center, right 9px center; background-size: 5px 5px; background-repeat: no-repeat;
   background-color: var(--brand-soft);
 }
+
+/* La mia auto */
+.car-pin {
+  width: 36px; height: 36px; border-radius: 12px; border: 2.5px solid #fff; background: var(--brand); color: #fff;
+  display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); cursor: pointer; position: relative;
+}
+.car-pin::after { content: ""; position: absolute; inset: -5px; }
+.fab.active { color: #fff; background: var(--brand); }
+#locate.active { color: var(--brand); background: var(--bg); }
+.field { display: block; margin-top: 14px; }
+.field span { display: block; font-size: 14px; color: var(--ink-2); margin-bottom: 6px; }
+.field input, .field select {
+  width: 100%; height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg-2); color: var(--ink); font-size: 16px;
+}
+.field[hidden] { display: none; }
