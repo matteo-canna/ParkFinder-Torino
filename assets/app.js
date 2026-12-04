@@ -48,6 +48,14 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtTime = d => d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
   const fmtDist = m => m < 1000 ? (Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km';
+  // "adesso", "3 min fa", "2 h fa": quanto è vecchio un dato.
+  function ago(d) {
+    const min = Math.floor((Date.now() - d.getTime()) / 60000);
+    if (min < 1) return 'adesso';
+    if (min < 60) return min + ' min fa';
+    const h = Math.floor(min / 60);
+    return h + (h === 1 ? ' ora fa' : ' ore fa');
+  }
   const isMobile = () => !window.matchMedia('(min-width: 900px)').matches;
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   function distance(a, b) {
@@ -290,7 +298,7 @@
       : '<div class="big"><b style="color:var(--' + (lv === 'vecchio' ? 'nd' : lv) + '-text)">' + p.liberi + '</b><span>posti liberi su ' + p.posti + '</span></div>' +
         '<div class="bar"><i style="width:' + Math.round(100 * p.liberi / p.posti) + '%;background:' + LV_COLOR[lv] + '"></i></div>';
     const facts = [['Tipo', 'Parcheggio in struttura']];
-    if (LIVE_AT && p.liberi != null) facts.push(['Rilevato alle', fmtTime(LIVE_AT)]);
+    if (LIVE_AT && p.liberi != null) facts.push(['Rilevato', '<span id="rilevato">' + ago(LIVE_AT) + ' · ' + fmtTime(LIVE_AT) + '</span>']);
     if (origin) facts.push([origin.kind === 'me' ? 'Distanza da te' : 'Distanza', fmtDist(distance(origin, p))]);
     $('sheet-head').innerHTML = headHtml(esc(p.nome), '', true);
     $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big +
@@ -298,6 +306,11 @@
       navButtons(p.lat, p.lng) +
       '<p class="note">Fonte: ' + esc(SRC_PK) + '. Distanze in linea d\'aria.</p></div>';
     if (isMobile() && snap === 'peek') setSnap('half');
+  }
+  // Aggiorna solo la riga "Rilevato", senza ridisegnare la scheda (non perde lo scorrimento).
+  function renderParkFacts() {
+    const el = $('rilevato');
+    if (el && LIVE_AT) el.textContent = ago(LIVE_AT) + ' · ' + fmtTime(LIVE_AT);
   }
 
   function renderZone(feats, lngLat) {
@@ -533,6 +546,8 @@
       renderMarkers(); renderList();
       await loadLive();
       setInterval(loadLive, LIVE_REFRESH_MS);
+      // Aggiorna "x min fa" nella scheda aperta senza aspettare il prossimo dato.
+      setInterval(() => { if (view === 'park' && document.visibilityState === 'visible') renderParkFacts(); }, 30000);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadLive(); });
     } catch (err) { toast('Parcheggi non caricati. Controlla la connessione.'); }
   });
