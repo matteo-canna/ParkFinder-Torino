@@ -55,6 +55,7 @@
   }
   .tag.ver, .tag.off { background: #14532d; color: #dcfce7; }
   .tag.on { background: #7f1d1d; color: #fee2e2; }
+  .tag.est { background: #3b2f6b; color: #ede9fe; }
   .pk { border-color: #f8fafc; }
 }
 
@@ -219,6 +220,7 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 8px; }
 .tag.ver { background: #dcfce7; color: #14532d; }
 .tag.inf { background: var(--bg-2); color: var(--ink-2); }
+.tag.est { background: #ede9fe; color: #4c1d95; } /* Stimato: viola, distinto da Verificato (verde) e Informativo (grigio) */
 .tag.on { background: #fee2e2; color: #7f1d1d; }
 .tag.off { background: #dcfce7; color: #14532d; }
 .big { display: flex; align-items: baseline; gap: 8px; }

@@ -6,6 +6,9 @@
   // Ponte Cloudflare che legge i posti liberi da 5T (vedi worker-5t/).
   const LIVE_URL = 'https://parkfinder-5t.matteo-parkfinder.workers.dev';
   const LIVE_REFRESH_MS = 2 * 60 * 1000;
+  // Storico 5T salvato dal ponte ogni 5 minuti: medie per giorno della settimana e mezz'ora.
+  const EST_URL = LIVE_URL + '/stime';
+  const EST_MIN_N = 12;   // almeno 12 rilevazioni (circa 2 settimane) prima di mostrare una stima
   const STALE_MS = 15 * 60 * 1000;
   const TORINO = [7.6869, 45.0703];
 
@@ -131,7 +134,8 @@
 
   // ---------- Stato ----------
   let PARKS = [];
-  let PAY = null;              // data/pagamenti.json: come si paga in ogni parcheggio e in strada
+  let PAY = null;
+  let EST = null;              // risposta di /stime: { since, parks: { id: { now: {avg, n}, later: {avg, n} } } }              // data/pagamenti.json: come si paga in ogni parcheggio e in strada
   let LIVE_AT = null;
   let liveState = 'loading';   // loading | on | stale | error
   let origin = null;           // { lat, lng, label, kind: 'center' | 'search' | 'me' }
@@ -398,12 +402,36 @@
     const keep = refresh ? $('sheet-body').scrollTop : 0;
     $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big +
       '<dl class="facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
-      navButtons(p.lat, p.lng) + atmAppHtml(p, pay) + parkPayHtml(p) +
+      estimateHtml(p) + navButtons(p.lat, p.lng) + atmAppHtml(p, pay) + parkPayHtml(p) +
       '<p class="note">Posti: ' + esc(p.city === 'milano' ? SRC_PK_MI : SRC_PK) + '. Distanze in linea d\'aria.</p></div>';
     $('sheet-body').scrollTop = keep;
     // Aperta dall'utente: a metà schermo, così il parcheggio resta visibile sulla mappa.
     if (!refresh && isMobile()) setSnap('half');
   }
+  // "Di solito a quest'ora": media storica dei posti liberi (solo Torino), separata dal dato in diretta.
+  function estimateHtml(p) {
+    if (p.city !== 'torino' || !EST) return '';
+    const e = EST.parks[p.id] || {};
+    const ok = x => x && x.n >= EST_MIN_N;
+    const head = '<h3 class="sec-title">' + icon('clock', 18) + 'Di solito</h3><div class="tagrow"><span class="tag est">Stimato · storico 5T</span></div>';
+    if (!ok(e.now) && !ok(e.later)) {
+      const since = EST.since ? 'dal ' + new Date(EST.since).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'Europe/Rome' }) : 'da oggi';
+      return head + '<p class="pay-note">Sto raccogliendo i posti liberi ' + since + ': la stima per questo giorno e questa ora compare dopo circa 2 settimane di dati.</p>';
+    }
+    const row = (lab, x) => ok(x) ? '<div><dt>' + lab + '</dt><dd>circa ' + posti(x.avg) + '</dd></div>' : '';
+    return head + '<dl class="facts">' + row('A quest\'ora', e.now) + row('Tra un\'ora', e.later) + '</dl>' +
+      '<p class="note">Media dei posti liberi nello stesso giorno della settimana e alla stessa mezz\'ora, su ' + (ok(e.now) ? e.now.n : e.later.n) +
+      ' rilevazioni. È una stima, non un dato in diretta; non distingue i festivi.</p>';
+  }
+  async function loadEstimates() {
+    try {
+      const r = await fetch(EST_URL);
+      if (!r.ok) return;
+      EST = await r.json();
+      if (view === 'park') renderPark(selected, true);
+    } catch (e) { /* senza stime la scheda funziona lo stesso */ }
+  }
+
   // Parcheggi ATM di Milano: niente posti liberi come dato aperto, quindi un tocco per controllarli nell'app ATM.
   // Su telefono si apre la scheda dello store (con "Apri" se l'app c'è già), su PC la pagina ATM del parcheggio.
   const isAndroid = /Android/i.test(navigator.userAgent);
@@ -553,6 +581,7 @@
       '<li><span class="area" style="border:2px dotted var(--ztl)"></span>Area B (Milano): quasi tutta la città</li>' +
       '</ul><h3 class="sec-title">Quanto fidarsi dei dati</h3>' +
       '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi misurati dai sensori 5T, ogni 5 minuti</dd></div>' +
+      '<div><dt><span class="tag est">Stimato</span></dt><dd>Torino, "Di solito": media dei posti liberi nello stesso giorno e alla stessa ora, dallo storico 5T salvato ogni 5 minuti</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Torino: zone blu e ZTL del Comune (2019), orari e tariffe GTT verificati il 4/12/2026</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Milano: ambiti della sosta, ZTL, Area B e Area C del Comune (2026), tariffe ATM verificate il 4/12/2026. Posti liberi in diretta non disponibili come dati aperti</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Pagamenti: dai siti dei gestori, verificati il 4/12/2026. "Da verificare" dove il gestore non li pubblica</dd></div></dl>' +
@@ -809,6 +838,7 @@
       renderMarkers(); renderList();
       await loadLive();
       setInterval(loadLive, LIVE_REFRESH_MS);
+      loadEstimates(); setInterval(loadEstimates, 10 * 60 * 1000);
       // Aggiorna "x min fa" nella scheda aperta senza aspettare il prossimo dato.
       setInterval(() => { if (view === 'park' && document.visibilityState === 'visible') renderParkFacts(); }, 30000);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadLive(); });
