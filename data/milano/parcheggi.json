@@ -1,0 +1,275 @@
+[
+{
+"id": "mi-11",
+"nome": "Giulio Cesare",
+"posti": 116,
+"lat": 45.47377,
+"lng": 9.155568
+},
+{
+"id": "mi-14",
+"nome": "Puccini",
+"posti": 184,
+"lat": 45.467191,
+"lng": 9.179751
+},
+{
+"id": "mi-15",
+"nome": "Mascagni",
+"posti": 222,
+"lat": 45.466111,
+"lng": 9.20261
+},
+{
+"id": "mi-16",
+"nome": "Majno",
+"posti": 163,
+"lat": 45.472517,
+"lng": 9.205406
+},
+{
+"id": "mi-17",
+"nome": "Gramsci",
+"posti": 122,
+"lat": 45.481545,
+"lng": 9.168613
+},
+{
+"id": "mi-42",
+"nome": "San Barnaba",
+"posti": 750,
+"lat": 45.459441,
+"lng": 9.197576
+},
+{
+"id": "mi-45",
+"nome": "Bicocca P7",
+"posti": 712,
+"lat": 45.516022,
+"lng": 9.213437
+},
+{
+"id": "mi-50",
+"nome": "Dateo nord",
+"posti": 183,
+"lat": 45.468368,
+"lng": 9.216345
+},
+{
+"id": "mi-52",
+"nome": "Vittadini",
+"posti": 200,
+"lat": 45.449742,
+"lng": 9.194178
+},
+{
+"id": "mi-54",
+"nome": "Sabotino",
+"posti": 162,
+"lat": 45.45115,
+"lng": 9.201572
+},
+{
+"id": "mi-571",
+"nome": "Cardinal Ferrari",
+"posti": 200,
+"lat": 45.455825,
+"lng": 9.192546
+},
+{
+"id": "mi-605",
+"nome": "Washington/Piemonte",
+"posti": 177,
+"lat": 45.466602,
+"lng": 9.154614
+},
+{
+"id": "mi-646",
+"nome": "Sant'Ambrogio",
+"posti": 234,
+"lat": 45.463336,
+"lng": 9.175125
+},
+{
+"id": "mi-649",
+"nome": "Meda",
+"posti": 522,
+"lat": 45.467017,
+"lng": 9.193234
+},
+{
+"id": "mi-651",
+"nome": "Risorgimento nord",
+"posti": 178,
+"lat": 45.468361,
+"lng": 9.210683
+},
+{
+"id": "mi-652",
+"nome": "Manuzio",
+"posti": 150,
+"lat": 45.478776,
+"lng": 9.200585
+},
+{
+"id": "mi-661",
+"nome": "Quinto Alpini",
+"posti": 238,
+"lat": 45.471894,
+"lng": 9.1669
+},
+{
+"id": "mi-670",
+"nome": "XXV Aprile",
+"posti": 333,
+"lat": 45.480801,
+"lng": 9.187002
+},
+{
+"id": "mi-797",
+"nome": "Savona Tolstoj",
+"posti": 77,
+"lat": 45.449064,
+"lng": 9.152048
+},
+{
+"id": "mi-8000",
+"nome": "Bicocca P8",
+"posti": 420,
+"lat": 45.517375,
+"lng": 9.212085
+},
+{
+"id": "mi-atm-bisceglie",
+"nome": "Bisceglie",
+"posti": 1810,
+"lat": 45.453623,
+"lng": 9.113842
+},
+{
+"id": "mi-atm-caterina",
+"nome": "Caterina da Forlì",
+"posti": 399,
+"lat": 45.461132,
+"lng": 9.138655
+},
+{
+"id": "mi-atm-lampugnano",
+"nome": "Lampugnano",
+"posti": 1830,
+"lat": 45.488763,
+"lng": 9.127822
+},
+{
+"id": "mi-atm-molinodorino",
+"nome": "Molino Dorino",
+"posti": 1656,
+"lat": 45.505861,
+"lng": 9.094665
+},
+{
+"id": "mi-atm-sanleonardo",
+"nome": "San Leonardo",
+"posti": 324,
+"lat": 45.50024,
+"lng": 9.102238
+},
+{
+"id": "mi-atm-abbiategrasso",
+"nome": "Abbiategrasso",
+"posti": 150,
+"lat": 45.43,
+"lng": 9.179
+},
+{
+"id": "mi-atm-gobba",
+"nome": "Cascina Gobba",
+"posti": 1384,
+"lat": 45.509736,
+"lng": 9.260524
+},
+{
+"id": "mi-atm-cologno",
+"nome": "Cologno Nord",
+"posti": 651,
+"lat": 45.533303,
+"lng": 9.291314
+},
+{
+"id": "mi-atm-famagosta",
+"nome": "Famagosta",
+"posti": 2196,
+"lat": 45.436621,
+"lng": 9.169529
+},
+{
+"id": "mi-atm-gessate",
+"nome": "Gessate",
+"posti": 442,
+"lat": 45.546276,
+"lng": 9.439227
+},
+{
+"id": "mi-atm-vittorpisani",
+"nome": "Vittor Pisani",
+"posti": 943,
+"lat": 45.483221,
+"lng": 9.201388
+},
+{
+"id": "mi-atm-bovio",
+"nome": "Bovio",
+"posti": 222,
+"lat": 45.5027,
+"lng": 9.1827
+},
+{
+"id": "mi-atm-maciachini",
+"nome": "Maciachini",
+"posti": 426,
+"lat": 45.49771,
+"lng": 9.188499
+},
+{
+"id": "mi-atm-rogoredo",
+"nome": "Rogoredo",
+"posti": 669,
+"lat": 45.4352,
+"lng": 9.2412
+},
+{
+"id": "mi-atm-sandonato",
+"nome": "San Donato",
+"posti": 1941,
+"lat": 45.429706,
+"lng": 9.257988
+},
+{
+"id": "mi-atm-cassiodoro",
+"nome": "Cassiodoro",
+"posti": 331,
+"lat": 45.4742,
+"lng": 9.16
+},
+{
+"id": "mi-atm-quartooggiaro",
+"nome": "Quarto Oggiaro",
+"posti": 24,
+"lat": 45.519672,
+"lng": 9.14679
+},
+{
+"id": "mi-atm-forlanini",
+"nome": "Forlanini",
+"posti": 237,
+"lat": 45.463141,
+"lng": 9.239325
+},
+{
+"id": "mi-atm-molinetto",
+"nome": "Molinetto di Lorenteggio",
+"posti": 134,
+"lat": 45.442794,
+"lng": 9.116997
+}
+]

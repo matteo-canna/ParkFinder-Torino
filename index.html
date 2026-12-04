@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ParkFinder Torino</title>
-  <meta name="description" content="Parcheggi liberi in diretta, zone blu e ZTL di Torino.">
+  <title>ParkFinder · Torino e Milano</title>
+  <meta name="description" content="Parcheggi, sosta su strada e ZTL di Torino e Milano.">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#2563eb">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,16 +15,16 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-  <link href="assets/app.css?v=7" rel="stylesheet">
+  <link href="assets/app.css?v=8" rel="stylesheet">
 </head>
 <body>
-  <h1 class="sr-only">ParkFinder Torino: parcheggi liberi, zone blu e ZTL</h1>
-  <div id="map" role="application" aria-label="Mappa dei parcheggi di Torino"></div>
+  <h1 class="sr-only">ParkFinder: parcheggi, sosta e ZTL di Torino e Milano</h1>
+  <div id="map" role="application" aria-label="Mappa dei parcheggi di Torino e Milano"></div>
 
   <header class="top">
     <form id="search" class="search" role="search">
       <img class="logo" src="assets/icon.svg" alt="ParkFinder">
-      <label class="sr-only" for="q">Cerca un indirizzo a Torino</label>
+      <label class="sr-only" for="q">Cerca un indirizzo a Torino o Milano</label>
       <input id="q" type="search" placeholder="Dove vai a Torino?" autocomplete="off" enterkeyhint="search">
       <button type="button" id="clear" class="icon-btn" aria-label="Cancella ricerca" hidden></button>
       <button type="button" id="info" class="icon-btn" aria-label="Legenda e fonti dei dati"></button>
@@ -51,6 +51,6 @@
   </section>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>

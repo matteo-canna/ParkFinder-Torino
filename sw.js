@@ -1,10 +1,11 @@
 // Service worker: rende l'app installabile e usabile anche con rete scarsa.
 // - File dell'app e dati fissi: prima la rete (aggiornamenti subito), la cache solo senza rete.
 // - Posti liberi in diretta e mappe: sempre dalla rete (mai dati vecchi spacciati per freschi).
-const CACHE = 'parkfinder-v7';
+const CACHE = 'parkfinder-v8';
 const SHELL = [
   './', 'index.html', 'assets/app.css', 'assets/app.js', 'assets/icon.svg', 'manifest.json',
   'data/zone_blu.geojson', 'data/ztl.geojson', 'data/parcheggi_strutture.json', 'data/pagamenti.json',
+  'data/milano/zone_sosta.geojson', 'data/milano/ztl.geojson', 'data/milano/parcheggi.json',
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'
 ];

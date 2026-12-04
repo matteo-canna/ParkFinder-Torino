@@ -1,4 +1,4 @@
-/* ParkFinder Torino – logica dell'app (uso personale, non commerciale). */
+/* ParkFinder (Torino e Milano) – logica dell'app (uso personale, non commerciale). */
 (() => {
   'use strict';
 
@@ -8,6 +8,36 @@
   const LIVE_REFRESH_MS = 2 * 60 * 1000;
   const STALE_MS = 15 * 60 * 1000;
   const TORINO = [7.6869, 45.0703];
+
+  // Città gestite. La città "attiva" è quella più vicina al centro della mappa: cambia da sola spostandosi.
+  const CITIES = {
+    torino: { nome: 'Torino', center: TORINO, viewbox: '7.57,45.15,7.78,44.99', live: true },
+    milano: { nome: 'Milano', center: [9.1900, 45.4642], viewbox: '9.04,45.54,9.30,45.38', live: false }
+  };
+  const SRC_PK_MI = 'Comune di Milano (AMAT) e ATM · Parcheggi · CC BY · solo capienza';
+  const SRC_SOSTA_MI = 'Comune di Milano · Ambiti della sosta · CC BY';
+  const SRC_ZTL_MI = 'Comune di Milano · Aree pedonali, ZTL, Area B e Area C · CC BY';
+  const ATM_TARIFFE = 'https://www.atm.it/it/AltriServizi/Auto/Documents/tariffe%20e%20aree%20sosta.pdf';
+  const AREAC_INFO = 'https://www.atm.it/it/AltriServizi/Auto/Pagine/AreaC.aspx';
+  // Sosta su strada a Milano (tabella ATM in vigore dal 1/11/2023, verificata il 4/12/2026).
+  // Il codice sul cartello = numero dell'ambito (2 cifre) + classe di tariffa (2 cifre).
+  // paid(d, m, mese) dice se si paga adesso; "feriali" = lunedì–sabato.
+  const fer = d => d >= 1 && d <= 6;
+  const MI_RULES = {
+    '23': { txt: 'Tutti i giorni 8–19: 3 € l\'ora, max 2 ore al giorno · 19–24: 3 € l\'ora le prime 2 ore, poi gratis', paid: (d, m) => m >= 480 },
+    '11': { txt: 'Lun–sab 8–19: 2 € l\'ora', paid: (d, m) => fer(d) && m >= 480 && m < 1140 },
+    '15': { txt: 'Tutti i giorni 8–24: 2 € l\'ora', paid: (d, m) => m >= 480 },
+    '27': { txt: 'Lun–sab e festivi di dicembre 8–19: 2 € l\'ora', paid: (d, m, mo) => (fer(d) || mo === 12) && m >= 480 && m < 1140 },
+    '12': { txt: 'Lun–sab e festivi di dicembre 10:30–19: 2 €, max 1 ora', paid: (d, m, mo) => (fer(d) || mo === 12) && m >= 630 && m < 1140 },
+    '13': { txt: 'Lun–sab 8–24: 2 € l\'ora', paid: (d, m) => fer(d) && m >= 480 },
+    '19': { txt: 'Lun–sab 8–19: 1,20 € l\'ora', paid: (d, m) => fer(d) && m >= 480 && m < 1140 },
+    '18': { txt: 'Tutti i giorni 8–19: 1,20 € l\'ora', paid: (d, m) => m >= 480 && m < 1140 },
+    '31': { txt: 'Lun–sab 8–19: 1,20 € l\'ora · con eventi a Stadio e Ippodromo fino alle 24, o 10 € al giorno', paid: (d, m) => fer(d) && m >= 480 && m < 1140 },
+    '17': { txt: 'Tutti i giorni 8–19: 1,20 € l\'ora · con eventi a Stadio e Ippodromo fino alle 24, o 10 € al giorno', paid: (d, m) => m >= 480 && m < 1140 },
+    '07': { txt: 'Tutti i giorni 6–1: 1,50 € fino a 5 ore, 2 € fino a 10, 2,50 € fino a 15, 4 € fino a 19', paid: (d, m) => m >= 360 || m < 60 }
+  };
+  // Area C e Area B: lunedì–venerdì 7:30–19:30, non nei festivi (ATM, verificato il 4/12/2026).
+  const areaActive = (d, m) => d >= 1 && d <= 5 && m >= 450 && m < 1170;
 
   const SRC_BLU = 'Città di Torino · Parcheggi zone blu · CC BY · dato del 2019';
   const SRC_ZTL = 'Città di Torino · Zone a traffico limitato · CC BY · dato del 2019';
@@ -74,10 +104,10 @@
   }
   // Giorno (0 = domenica) e minuti dalla mezzanotte, ora di Torino.
   function romeNow() {
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short', month: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
       .formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
     const d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
-    return { d, m: (parseInt(parts.hour, 10) % 24) * 60 + parseInt(parts.minute, 10) };
+    return { d, mo: parseInt(parts.month, 10), m: (parseInt(parts.hour, 10) % 24) * 60 + parseInt(parts.minute, 10) };
   }
   const navUrls = (lat, lng) => ({
     waze: 'https://waze.com/ul?ll=' + lat.toFixed(6) + ',' + lng.toFixed(6) + '&navigate=yes',
@@ -109,6 +139,13 @@
   let selected = -1;
   let destMarker = null;
   const MARKERS = [];
+  // Città attiva: l'ultima vista (salvata sul telefono) o Torino.
+  let city = (() => { try { return CITIES[localStorage.getItem('pf-city')] ? localStorage.getItem('pf-city') : 'torino'; } catch (e) { return 'torino'; } })();
+  // Città più vicina a un punto (per la mappa, la ricerca e la posizione).
+  function cityAt(pt) {
+    return Object.keys(CITIES).reduce((a, k) => distance(pt, { lng: CITIES[k].center[0], lat: CITIES[k].center[1] }) <
+      distance(pt, { lng: CITIES[a].center[0], lat: CITIES[a].center[1] }) ? k : a, 'torino');
+  }
 
   const isStale = () => !LIVE_AT || Date.now() - LIVE_AT.getTime() > STALE_MS;
   function level(p) {
@@ -124,14 +161,14 @@
   // Mappa vettoriale OpenFreeMap: gratuita, senza chiave, dati OpenStreetMap. Tema scuro se il telefono è in modalità scura.
   const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const map = new maplibregl.Map({
-    container: 'map', center: TORINO, zoom: 13.2, minZoom: 10, maxZoom: 19,
+    container: 'map', center: CITIES[city].center, zoom: 13.2, minZoom: 10, maxZoom: 19,
     // Rotazione libera a 360°: due dita su telefono, tasto destro o Ctrl+trascina su PC. Niente inclinazione 3D.
     attributionControl: false, pitchWithRotate: false, dragRotate: true, maxPitch: 0,
     style: 'https://tiles.openfreemap.org/styles/' + (dark ? 'dark' : 'positron')
   });
   map.addControl(new maplibregl.AttributionControl({
     compact: true,
-    customAttribution: '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · Zone blu e ZTL: Città di Torino · Parcheggi: 5T'
+    customAttribution: '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · Torino: Città di Torino, 5T · Milano: Comune di Milano, ATM'
   }), 'bottom-right');
   // Nomi di vie e luoghi in italiano quando disponibili ("Torino", non "Turin").
   map.on('style.load', () => {
@@ -294,14 +331,15 @@
   SIDE_MQ.addEventListener('change', () => { setSnap(snap); setTimeout(() => map.resize(), 50); });
 
   // ---------- Viste del pannello ----------
-  function headHtml(title, sub, withBack) {
+  function headHtml(title, sub, withBack, extra) {
     return '<div class="row">' +
       (withBack ? '<button type="button" class="icon-btn" data-act="back" aria-label="Torna alla lista">' + icon('back') + '</button>' : '') +
-      '<h2>' + title + '</h2>' +
+      '<h2>' + title + '</h2>' + (extra || '') +
       (withBack ? '<button type="button" class="icon-btn" data-act="back" aria-label="Chiudi">' + icon('x') + '</button>' : '') +
       '</div>' + (sub ? '<p>' + sub + '</p>' : '');
   }
   function liveSummary() {
+    if (!CITIES[city].live) return CITIES[city].nome + ': posti liberi in diretta non disponibili, mostro la capienza';
     if (liveState === 'on') return 'Posti liberi aggiornati alle ' + fmtTime(LIVE_AT);
     if (liveState === 'stale') return 'Ultimo dato alle ' + fmtTime(LIVE_AT) + ', forse non aggiornato';
     if (liveState === 'loading') return 'Carico i posti liberi…';
@@ -313,11 +351,15 @@
     view = 'list'; select(-1);
     const vc = visibleCenter();
     const o = origin || { lat: vc.lat, lng: vc.lng, kind: 'center' };
-    const items = PARKS.map((p, i) => ({ p, i, d: distance(o, p) }))
+    const c = cityAt(o);
+    const items = PARKS.map((p, i) => ({ p, i, d: distance(o, p) })).filter(x => x.p.city === c)
       .sort((a, b) => (a.p.liberi === 0) - (b.p.liberi === 0) || a.d - b.d)
       .slice(0, 12);
     const title = o.kind === 'search' ? 'Vicino a ' + esc(o.label) : o.kind === 'me' ? 'Vicino a te' : 'Parcheggi in zona';
-    $('sheet-head').innerHTML = headHtml(title, liveSummary(), false);
+    // Pulsante per passare all'altra città (oltre al cambio automatico spostando la mappa).
+    const other = Object.keys(CITIES).find(k => k !== city);
+    const sw = '<button type="button" class="city-btn" data-act="city" data-city="' + other + '">Vai a ' + CITIES[other].nome + '</button>';
+    $('sheet-head').innerHTML = headHtml(title, liveSummary(), false, sw);
     if (!PARKS.length) { $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<p class="empty">Carico i parcheggi…</p>'; return; }
     const keep = refresh ? $('sheet-body').scrollTop : 0;
     $('sheet-body').innerHTML = '<ul class="list">' + items.map(x => {
@@ -346,26 +388,27 @@
       ? '<div class="big"><b>' + p.posti + '</b><span>posti totali</span></div>'
       : '<div class="big"><b style="color:var(--' + (lv === 'vecchio' ? 'nd' : lv) + '-text)">' + p.liberi + '</b><span>' + (p.liberi === 1 ? 'posto libero' : 'posti liberi') + ' su ' + p.posti + '</span></div>' +
         '<div class="bar"><i style="width:' + Math.round(100 * p.liberi / p.posti) + '%;background:' + LV_COLOR[lv] + '"></i></div>';
-    const facts = [['Tipo', 'Parcheggio in struttura']];
+    const facts = [['Città', CITIES[p.city].nome], ['Tipo', 'Parcheggio in struttura']];
     if (LIVE_AT && p.liberi != null) facts.push(['Rilevato', '<span id="rilevato">' + ago(LIVE_AT) + ' · ' + fmtTime(LIVE_AT) + '</span>']);
     if (origin) facts.push([origin.kind === 'me' ? 'Distanza da te' : 'Distanza', fmtDist(distance(origin, p))]);
     const pay = PAY && PAY.parcheggi[p.id];
     facts.push(['Gestore', pay && pay.gestore ? esc(pay.gestore) : 'Da verificare']);
+    if (pay && pay.tariffa) facts.push(['Tariffe', esc(pay.tariffa)]);
     $('sheet-head').innerHTML = headHtml(esc(p.nome), '', true);
     const keep = refresh ? $('sheet-body').scrollTop : 0;
     $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big +
       '<dl class="facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
       navButtons(p.lat, p.lng) + parkPayHtml(p) +
-      '<p class="note">Posti: ' + esc(SRC_PK) + '. Distanze in linea d\'aria.</p></div>';
+      '<p class="note">Posti: ' + esc(p.city === 'milano' ? SRC_PK_MI : SRC_PK) + '. Distanze in linea d\'aria.</p></div>';
     $('sheet-body').scrollTop = keep;
     // Aperta dall'utente: a metà schermo, così il parcheggio resta visibile sulla mappa.
     if (!refresh && isMobile()) setSnap('half');
   }
   // ---------- Modalità di pagamento ----------
   // Elenco "come pagare" della sosta in strada (zone blu GTT).
-  function streetPayHtml() {
+  function streetPayHtml(c) {
     if (!PAY) return '';
-    return '<ul class="pay-list">' + PAY.strada.map(s => '<li><b>' + esc(s.titolo) + '</b><span>' + esc(s.dettaglio) + '</span></li>').join('') + '</ul>';
+    return '<ul class="pay-list">' + PAY.strada[c || 'torino'].map(s => '<li><b>' + esc(s.titolo) + '</b><span>' + esc(s.dettaglio) + '</span></li>').join('') + '</ul>';
   }
   // Sezione "Come pagare" di un parcheggio in struttura: metodi confermati dal gestore, poi cosa resta da verificare.
   function parkPayHtml(p) {
@@ -373,7 +416,7 @@
     const x = PAY.parcheggi[p.id];
     let html = '<h3 class="sec-title">' + icon('card', 18) + 'Come pagare</h3>';
     if (!x) return html + '<p class="pay-todo">Da verificare: nessuna fonte trovata.</p>';
-    if (x.strada) html += '<p class="pay-note">' + esc(x.note) + '</p>' + streetPayHtml();
+    if (x.strada) html += '<p class="pay-note">' + esc(x.note) + '</p>' + streetPayHtml(p.city);
     else if (x.metodi.length) html += '<ul class="pay-chips">' + x.metodi.map(k => '<li>' + icon('check', 16) + esc(PAY.metodi[k] || k) + '</li>').join('') + '</ul>';
     const has = k => x.metodi.includes(k);
     const todo = has('cassa') && !has('contanti') && !has('carta') && !x.note ? 'Quali monete e carte accetta la cassa: il gestore non lo indica, da verificare.' : '';
@@ -392,6 +435,7 @@
   }
 
   function renderZone(feats, lngLat) {
+    if (feats.some(f => /-mi-/.test(f.layer.id))) return renderZoneMilano(feats, lngLat);
     view = 'zone'; select(-1);
     const { d, m } = romeNow();
     const z = feats.find(f => f.layer.id === 'ztl-fill');
@@ -418,9 +462,63 @@
         '<dl class="facts">' + (z ? '' : '<div><dt>Sottozona</dt><dd>' + esc(p.SOTTOZONA) + '</dd></div>') +
         '<div><dt>A pagamento</dt><dd>Lun–sab 8:00–19:30<br><small style="font-weight:400;color:var(--ink-3)">vicino agli ospedali fino alle 18:30</small></dd></div>' +
         '<div><dt>Tariffe all\'ora</dt><dd><ul class="tariffe">' + TARIFFE.map(t => '<li class="' + (hl && t[0] === 'ZTL centrale' ? 'hl' : '') + '"><span>' + t[0] + '</span>&nbsp;<span>' + t[1] + '</span></li>').join('') + '</ul></dd></div></dl>' +
-        '<h3 class="sec-title">' + icon('card', 18) + 'Come pagare</h3>' + streetPayHtml() +
+        '<h3 class="sec-title">' + icon('card', 18) + 'Come pagare</h3>' + streetPayHtml('torino') +
         '<div class="actions"><a class="btn wide" href="' + GTT_SOSTA + '" target="_blank" rel="noopener">' + icon('card') + 'Paga con SostAPP</a></div>' +
         '<p class="note">"Ora" non tiene conto dei festivi. La tariffa della via è sul cartello e sul parcometro. <a href="' + GTT_TARIFFE + '" target="_blank" rel="noopener">Tariffe e pagamenti GTT</a>, verificati il 4/12/2026. Zone: ' + esc(SRC_BLU) + '.</p>';
+    }
+    html += '<div class="actions"><button type="button" class="btn sec wide" data-act="near" data-lat="' + lngLat.lat + '" data-lng="' + lngLat.lng + '">' + icon('list') + 'Parcheggi vicino a questo punto</button></div>';
+    $('sheet-head').innerHTML = headHtml(title, '', true);
+    $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<div class="detail">' + html + '</div>';
+    if (isMobile()) setSnap('half');
+  }
+
+  // Scheda di un punto a Milano: Area C, Area B, ZTL e aree pedonali, poi la sosta su strada dell'ambito.
+  function renderZoneMilano(feats, lngLat) {
+    view = 'zone'; select(-1);
+    const { d, m, mo } = romeNow();
+    const order = { AREA_C: 0, ZTL: 1, AP: 2, AREA_B: 3 };
+    const areas = feats.filter(f => f.layer.id === 'ztl-mi-fill').map(f => f.properties)
+      .filter((p, i, a) => a.findIndex(q => q.nome === p.nome && q.tipo === p.tipo) === i)
+      .sort((a, b) => order[a.tipo] - order[b.tipo]);
+    const amb = (feats.find(f => f.layer.id === 'blu-mi-fill') || {}).properties;
+    const tags = (st, inf) => '<div class="tagrow">' + st + '<span class="tag inf">' + (inf || 'Informativo') + '</span></div>';
+    const onOff = (on, a, b) => on ? '<span class="tag on">' + a + '</span>' : '<span class="tag off">' + b + '</span>';
+    let html = '', title = '';
+    areas.forEach((a, i) => {
+      const h = n => (i === 0 ? '' : '<h3 class="sec-title">' + n + '</h3>');
+      if (a.tipo === 'AREA_C') {
+        if (!title) title = 'Area C';
+        html += h('Area C') + tags(onOff(areaActive(d, m), 'Attiva ora: serve il ticket', 'Non attiva ora')) +
+          '<dl class="facts"><div><dt>Attiva</dt><dd>Lun–ven 7:30–19:30<br><small style="font-weight:400;color:var(--ink-3)">non sabato e festivi</small></dd></div>' +
+          '<div><dt>Ticket</dt><dd>7,50 € al giorno, su MyAreaC</dd></div></dl>';
+      } else if (a.tipo === 'AREA_B') {
+        if (!title) title = 'Area B';
+        html += h('Area B') + tags(onOff(areaActive(d, m), 'Attiva ora', 'Non attiva ora')) +
+          '<dl class="facts"><div><dt>Attiva</dt><dd>Lun–ven 7:30–19:30<br><small style="font-weight:400;color:var(--ink-3)">esclusi festivi</small></dd></div>' +
+          '<div><dt>Regola</dt><dd>Vietata ai veicoli più inquinanti; non si paga</dd></div></dl>';
+      } else {
+        const n = (a.tipo === 'AP' ? 'Area pedonale · ' : 'ZTL · ') + esc(a.nome);
+        if (!title) title = n;
+        html += h(n) + tags('<span class="tag inf">Orario da verificare sul cartello</span>') +
+          '<dl class="facts stack">' + (a.note ? '<div><dt>Orario e note</dt><dd>' + esc(a.note) + '</dd></div>' : '') +
+          (a.deroghe ? '<div><dt>Possono entrare</dt><dd>' + esc(a.deroghe) + '</dd></div>' : '') + '</dl>';
+      }
+    });
+    if (areas.length) html += '<p class="note">"Ora" non tiene conto dei festivi. Perimetri: ' + esc(SRC_ZTL_MI) + '. <a href="' + AREAC_INFO + '" target="_blank" rel="noopener">Area B e Area C su ATM</a>.</p>';
+    if (amb) {
+      const codes = String(amb.codici || '').split(',').filter(Boolean);
+      const paid = codes.map(c => MI_RULES[c.slice(2)]).filter(Boolean).map(r => r.paid(d, m, mo));
+      const st = !paid.length ? '<span class="tag inf">Tariffa da verificare</span>'
+        : paid.every(Boolean) ? '<span class="tag on">A pagamento ora</span>'
+        : paid.some(Boolean) ? '<span class="tag inf">Ora dipende dal codice sul cartello</span>' : '<span class="tag off">Sosta gratuita ora</span>';
+      const n = 'Sosta · ' + esc(amb.nome);
+      if (!title) title = n;
+      html += (areas.length ? '<h3 class="sec-title">' + n + '</h3>' : '') + tags(st) +
+        '<dl class="facts"><div><dt>Ambito</dt><dd>' + esc(amb.ambito) + '</dd></div></dl>' +
+        (codes.length ? '<ul class="pay-list">' + codes.map(c => '<li><b>Codice ' + c + '</b><span>' + esc((MI_RULES[c.slice(2)] || { txt: 'Da verificare' }).txt) + '</span></li>').join('') + '</ul>'
+          : '<p class="pay-todo">Nessun codice nella tabella ATM per questo ambito: guarda il cartello.</p>') +
+        '<h3 class="sec-title">' + icon('card', 18) + 'Come pagare</h3>' + streetPayHtml('milano') +
+        '<p class="note">Il codice della via è sul cartello: tariffa e orari dipendono da quello. Nella Cerchia dei Bastioni si sosta al massimo 2 ore di fila; dalle 24 alle 8 non si paga. "Ora" non tiene conto dei festivi. <a href="' + ATM_TARIFFE + '" target="_blank" rel="noopener">Tariffe ATM</a> (in vigore dal 1/11/2023), verificate il 4/12/2026. Zone: ' + esc(SRC_SOSTA_MI) + '.</p>';
     }
     html += '<div class="actions"><button type="button" class="btn sec wide" data-act="near" data-lat="' + lngLat.lat + '" data-lng="' + lngLat.lng + '">' + icon('list') + 'Parcheggi vicino a questo punto</button></div>';
     $('sheet-head').innerHTML = headHtml(title, '', true);
@@ -437,14 +535,16 @@
       '<li>' + pin('quasi', '6') + 'Quasi pieno</li>' +
       '<li>' + pin('pieno', '0') + 'Pieno</li>' +
       '<li>' + pin('vecchio', icon('clock', 16)) + 'Dato più vecchio di 15 minuti</li>' +
-      '<li>' + pin('nd', 'P') + 'Nessun dato in diretta: solo capienza</li>' +
-      '<li><span class="area" style="background:rgba(37,99,235,.12);border:2px solid var(--blu)"></span>Zona blu, sosta a pagamento</li>' +
-      '<li><span class="area" style="background:rgba(220,38,38,.08);border:2px dashed var(--ztl)"></span>Zona a traffico limitato</li>' +
+      '<li>' + pin('nd', 'P') + 'Nessun dato in diretta: solo capienza (tutti i parcheggi di Milano)</li>' +
+      '<li><span class="area" style="background:rgba(37,99,235,.12);border:2px solid var(--blu)"></span>Zona blu (Torino) o ambito della sosta (Milano)</li>' +
+      '<li><span class="area" style="background:rgba(220,38,38,.08);border:2px dashed var(--ztl)"></span>ZTL, Area C e aree pedonali</li>' +
+      '<li><span class="area" style="border:2px dotted var(--ztl)"></span>Area B (Milano): quasi tutta la città</li>' +
       '</ul><h3 class="sec-title">Quanto fidarsi dei dati</h3>' +
       '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi misurati dai sensori 5T, ogni 5 minuti</dd></div>' +
-      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Zone blu e ZTL: perimetri del Comune (2019), orari e tariffe verificati il 4/12/2026</dd></div>' +
+      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Torino: zone blu e ZTL del Comune (2019), orari e tariffe GTT verificati il 4/12/2026</dd></div>' +
+      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Milano: ambiti della sosta, ZTL, Area B e Area C del Comune (2026), tariffe ATM verificate il 4/12/2026. Posti liberi in diretta non disponibili come dati aperti</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Pagamenti: dai siti dei gestori, verificati il 4/12/2026. "Da verificare" dove il gestore non li pubblica</dd></div></dl>' +
-      '<p class="note">Fonti: 5T Torino e Città di Torino (open data, CC BY), GTT, mappa OpenFreeMap © OpenStreetMap. App personale e non commerciale. Fanno sempre fede i cartelli in strada.</p></div>';
+      '<p class="note">Fonti: 5T Torino e Città di Torino (open data, CC BY), GTT, Comune di Milano e AMAT (open data, CC BY), ATM, mappa OpenFreeMap © OpenStreetMap. App personale e non commerciale. Fanno sempre fede i cartelli in strada.</p></div>';
     if (isMobile()) setSnap('full');
   }
 
@@ -490,18 +590,22 @@
     c.classList.toggle('stale', liveState === 'stale');
     const t = LIVE_AT ? fmtTime(LIVE_AT) : '';
     // Testo lungo su PC, corto sul telefono (così i quattro filtri stanno in una riga).
-    const long = liveState === 'on' ? 'In diretta · ' + t : liveState === 'stale' ? 'Dato delle ' + t
+    const mi = !CITIES[city].live;
+    c.classList.toggle('on', !mi && liveState === 'on');
+    c.classList.toggle('stale', !mi && liveState === 'stale');
+    const long = mi ? CITIES[city].nome + ' · capienza' : liveState === 'on' ? 'In diretta · ' + t : liveState === 'stale' ? 'Dato delle ' + t
       : liveState === 'loading' ? 'Collegamento…' : 'Diretta non disponibile';
-    const short = liveState === 'on' ? t : liveState === 'stale' ? 'Vecchio ' + t
+    const short = mi ? CITIES[city].nome : liveState === 'on' ? t : liveState === 'stale' ? 'Vecchio ' + t
       : liveState === 'loading' ? 'Carico…' : 'Offline';
     c.querySelector('.long').textContent = long;
     c.querySelector('.short').textContent = short;
     c.title = long;
     c.parentElement.dispatchEvent(new Event('scroll')); // ricalcola la sfumatura: la larghezza del testo è cambiata
     // Il lettore di schermo annuncia solo i cambi di stato, non ogni nuovo orario ogni 2 minuti.
-    if (liveState !== lastAnnounced) {
-      lastAnnounced = liveState;
-      $('sr-status').textContent = liveState === 'on' ? 'Posti liberi in diretta' : liveState === 'loading' ? '' : long;
+    const key = mi ? 'mi' : liveState;
+    if (key !== lastAnnounced) {
+      lastAnnounced = key;
+      $('sr-status').textContent = mi ? long : liveState === 'on' ? 'Posti liberi in diretta' : liveState === 'loading' ? '' : long;
     }
   }
   let lastAnnounced = 'loading';
@@ -516,10 +620,10 @@
         byId[el.getAttribute('ID')] = el.getAttribute('status') === '1' && free !== null ? parseInt(free, 10) : null;
       }
       LIVE_AT = new Date(xml.documentElement.getAttribute('end_time') || Date.now());
-      PARKS.forEach(p => { p.liberi = p.id in byId ? byId[p.id] : null; });
+      PARKS.forEach(p => { if (p.city === 'torino') p.liberi = p.id in byId ? byId[p.id] : null; });
       liveState = isStale() ? 'stale' : 'on';
     } catch (err) {
-      PARKS.forEach(p => { p.liberi = null; });
+      PARKS.forEach(p => { if (p.city === 'torino') p.liberi = null; });
       liveState = 'error';
     }
     setLiveChip(); renderMarkers();
@@ -540,6 +644,24 @@
     map.addSource('ztl', { type: 'geojson', data: ztl });
     map.addLayer({ id: 'ztl-fill', type: 'fill', source: 'ztl', paint: { 'fill-color': ROSSO, 'fill-opacity': dark ? 0.07 : 0.05 } });
     map.addLayer({ id: 'ztl-line', type: 'line', source: 'ztl', paint: { 'line-color': ROSSO, 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
+    // Milano: ambiti della sosta (blu) e ZTL / Area C / aree pedonali (rosso). L'Area B copre quasi tutta la città:
+    // solo un bordo puntinato, ma toccando la mappa compare nella scheda.
+    const [bluMi, ztlMi] = await Promise.all([
+      fetch('data/milano/zone_sosta.geojson').then(r => r.json()),
+      fetch('data/milano/ztl.geojson').then(r => r.json())
+    ]);
+    map.addSource('blu-mi', { type: 'geojson', data: bluMi });
+    map.addLayer({ id: 'blu-mi-fill', type: 'fill', source: 'blu-mi', paint: { 'fill-color': BLU, 'fill-opacity': dark ? 0.1 : 0.05 } }, 'ztl-fill');
+    map.addLayer({ id: 'blu-mi-line', type: 'line', source: 'blu-mi', paint: { 'line-color': BLU, 'line-width': 1.2, 'line-opacity': dark ? 0.7 : 0.6 } }, 'ztl-fill');
+    map.addSource('ztl-mi', { type: 'geojson', data: ztlMi });
+    map.addLayer({ id: 'ztl-mi-fill', type: 'fill', source: 'ztl-mi', paint: { 'fill-color': ROSSO,
+      'fill-opacity': ['match', ['get', 'tipo'], 'AREA_B', 0, 'AREA_C', dark ? 0.05 : 0.035, 'AP', dark ? 0.22 : 0.16, dark ? 0.1 : 0.07] } });
+    // Il tratteggio non può cambiare per area in MapLibre: due livelli, tratteggiato (ZTL, Area C, pedonali) e puntinato (Area B).
+    // Aree pedonali solo riempite (sono 110 strade e piazze: col bordo coprirebbero il perimetro dell'Area C).
+    map.addLayer({ id: 'ztl-mi-line', type: 'line', source: 'ztl-mi', filter: ['in', ['get', 'tipo'], ['literal', ['AREA_C', 'ZTL']]],
+      paint: { 'line-color': ROSSO, 'line-width': ['match', ['get', 'tipo'], 'AREA_C', 2.5, 1.5], 'line-dasharray': [2, 1.5] } });
+    map.addLayer({ id: 'ztl-mi-bline', type: 'line', source: 'ztl-mi', filter: ['==', ['get', 'tipo'], 'AREA_B'],
+      paint: { 'line-color': ROSSO, 'line-width': 1.8, 'line-dasharray': [0.6, 2], 'line-opacity': 0.8 } });
   }
 
   // ---------- Ricerca e posizione ----------
@@ -556,10 +678,12 @@
     const near = PARKS.map(p => ({ p, d: distance(o, p) })).sort((a, b) => a.d - b.d).slice(0, 3);
     focus([[o.lng, o.lat], ...near.map(x => [x.p.lng, x.p.lat])]);
   }
+  // Cerca nella città scritta nella ricerca ("..., Milano") o, se manca, in quella attiva.
   async function geocode(q) {
-    const query = /torino/i.test(q) ? q : q + ', Torino';
+    const c = /milano/i.test(q) ? 'milano' : /torino/i.test(q) ? 'torino' : city;
+    const query = new RegExp(CITIES[c].nome, 'i').test(q) ? q : q + ', ' + CITIES[c].nome;
     const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=it&accept-language=it' +
-      '&viewbox=7.57,45.15,7.78,44.99&bounded=1&q=' + encodeURIComponent(query);
+      '&viewbox=' + CITIES[c].viewbox + '&bounded=1&q=' + encodeURIComponent(query);
     const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const j = await res.json();
@@ -572,7 +696,7 @@
     $('q').blur();
     try {
       const pos = await geocode(q);
-      if (!pos) { toast('Indirizzo non trovato a Torino. Prova con via e numero civico.'); return; }
+      if (!pos) { toast('Indirizzo non trovato a ' + CITIES[/milano/i.test(q) ? 'milano' : /torino/i.test(q) ? 'torino' : city].nome + '. Prova con via e numero civico, o aggiungi la città.'); return; }
       showNear({ ...pos, label: q, kind: 'search' });
     } catch (err) { toast('Ricerca non riuscita. Controlla la connessione e riprova.'); }
   });
@@ -599,7 +723,7 @@
     btn.setAttribute('aria-pressed', String(on));
     const layer = btn.dataset.layer;
     if (layer === 'parks') MARKERS.forEach(m => { m.getElement().style.display = on ? '' : 'none'; });
-    else [layer + '-fill', layer + '-line'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
+    else [layer + '-fill', layer + '-line', layer + '-mi-fill', layer + '-mi-line', layer + '-mi-bline'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
   }));
 
   // Clic nel pannello
@@ -609,18 +733,37 @@
     const act = e.target.closest('[data-act]');
     if (!act) return;
     if (act.dataset.act === 'back') backToList();
+    if (act.dataset.act === 'city') goCity(act.dataset.city);
     if (act.dataset.act === 'near') showNear({ lat: +act.dataset.lat, lng: +act.dataset.lng, label: 'questo punto', kind: 'search' });
   });
 
   // Clic sulla mappa: scheda di zona blu / ZTL
   map.on('click', e => {
-    const layers = ['ztl-fill', 'blu-fill'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+    const layers = ['ztl-fill', 'blu-fill', 'ztl-mi-fill', 'blu-mi-fill'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
     const hits = map.queryRenderedFeatures(e.point, { layers });
     if (hits.length) renderZone(hits, e.lngLat);
     else if (view !== 'list') backToList();
   });
   let moveTimer = null;
+  // Cambio città: titolo, stato della diretta e testo della ricerca seguono la città al centro della mappa.
+  function setCity(c) {
+    if (c === city) return;
+    city = c;
+    try { localStorage.setItem('pf-city', c); } catch (e) { /* modalità privata */ }
+    $('q').placeholder = 'Dove vai a ' + CITIES[c].nome + '?';
+    setLiveChip();
+    if (view === 'list') renderList(true);
+  }
+  function goCity(c) {
+    origin = null; if (destMarker) { destMarker.remove(); destMarker = null; }
+    const p = padding();
+    map.easeTo({ center: CITIES[c].center, zoom: 13.2, offset: [(p.left - p.right) / 2, (p.top - p.bottom) / 2], duration: dur(0) });
+    setCity(c);
+    renderList();
+  }
   map.on('moveend', () => {
+    const c = map.getCenter();
+    setCity(cityAt({ lat: c.lat, lng: c.lng }));
     if (view === 'list' && !origin) { clearTimeout(moveTimer); moveTimer = setTimeout(renderList, 150); }
   });
 
@@ -631,7 +774,8 @@
   setLiveChip();
   setSnap('peek');
   // Su PC il centro della città va a destra del pannello laterale.
-  if (!isMobile()) { const p = padding(); map.easeTo({ center: TORINO, offset: [(p.left - p.right) / 2, 0], duration: 0 }); }
+  if (!isMobile()) { const p = padding(); map.easeTo({ center: CITIES[city].center, offset: [(p.left - p.right) / 2, 0], duration: 0 }); }
+  $('q').placeholder = 'Dove vai a ' + CITIES[city].nome + '?';
   // Sfumatura sui filtri solo se non stanno tutti nello schermo e non si è già in fondo.
   const chips = document.querySelector('.chips');
   const chipFade = () => chips.classList.toggle('overflow', chips.scrollLeft + chips.clientWidth < chips.scrollWidth - 2);
@@ -643,7 +787,11 @@
   map.on('load', async () => {
     try { await loadLayers(); } catch (err) { toast('Zone blu e ZTL non caricate.'); }
     try {
-      PARKS = (await fetch('data/parcheggi_strutture.json').then(r => r.json())).map(p => ({ ...p, liberi: null }));
+      const [to, mi] = await Promise.all([
+        fetch('data/parcheggi_strutture.json').then(r => r.json()),
+        fetch('data/milano/parcheggi.json').then(r => r.json()).catch(() => [])
+      ]);
+      PARKS = to.map(p => ({ ...p, city: 'torino', liberi: null })).concat(mi.map(p => ({ ...p, city: 'milano', liberi: null })));
       // Pagamenti: se il file manca, le schede funzionano lo stesso senza la sezione.
       fetch('data/pagamenti.json').then(r => r.json()).then(j => { PAY = j; if (view === 'park') renderPark(selected, true); }).catch(() => {});
       renderMarkers(); renderList();

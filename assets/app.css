@@ -118,7 +118,7 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 @media (max-width: 899px) { .live .long { display: none; } .live .short { display: inline; } }
 /* Filtri compatti: i quattro stanno in una riga sia su iPhone (375 px) sia nel pannello del PC. */
 .chips { gap: 6px; }
-.chip { padding: 0 11px; gap: 5px; font-size: 13.5px; }
+.chip { padding: 0 10px; gap: 5px; font-size: 13.5px; }
 .chip.live { cursor: default; font-weight: 600; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
 .live.on .dot { background: var(--ok); box-shadow: 0 0 0 0 rgba(22, 163, 74, .6); animation: pulse 2s infinite; }
@@ -298,3 +298,11 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
   .top { padding-top: calc(var(--safe-t) + 8px); }
   .sheet { top: 118px; bottom: max(8px, var(--safe-b)); }
 }
+
+/* Pulsante "Vai a Milano / Torino" nel titolo della lista */
+.city-btn {
+  position: relative; flex: none; height: 32px; padding: 0 12px; border: 0; border-radius: 16px;
+  background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 650; white-space: nowrap;
+}
+.city-btn::after { content: ""; position: absolute; inset: -6px 0; } /* area di tocco 44 px */
+.city-btn:active { filter: brightness(.92); }
