@@ -550,6 +550,8 @@
 
   function renderZone(feats, lngLat) {
     if (feats.some(f => /-mi-/.test(f.layer.id))) return renderZoneMilano(feats, lngLat);
+    const sf = feats.find(f => f.layer.id === 'stima-fill');
+    if (!feats.some(f => f.layer.id === 'ztl-fill' || f.layer.id === 'blu-fill')) return renderStima(lngLat, sf);
     view = 'zone'; select(-1);
     const now = romeNow('torino'), { d, m } = now;
     const z = feats.find(f => f.layer.id === 'ztl-fill');
@@ -583,6 +585,7 @@
         (extra ? '<p class="pay-note">Oggi è festivo ma in centro (sottozone A) la sosta è a pagamento per l\'apertura dei negozi (avviso GTT).</p>' : '') +
         '<p class="note">"Ora" considera festivi nazionali e patrono.' + (extra ? '' : holNote(now)) + ' La tariffa della via è sul cartello e sul parcometro. <a href="' + GTT_TARIFFE + '" target="_blank" rel="noopener">Tariffe e pagamenti GTT</a>, verificati il 4/12/2026. Zone: ' + esc(SRC_BLU) + '.</p>';
     }
+    html += stimaHtml(lngLat, sf);
     html += '<div class="actions"><button type="button" class="btn sec wide" data-act="near" data-lat="' + lngLat.lat + '" data-lng="' + lngLat.lng + '">' + icon('list') + 'Parcheggi vicino a questo punto</button></div>';
     $('sheet-head').innerHTML = headHtml(title, '', true);
     $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<div class="detail">' + html + '</div>';
@@ -643,6 +646,16 @@
     if (isMobile()) setSnap('half');
   }
 
+  // Punto fuori dalle zone di Torino e Milano: solo la stima della sosta su strada.
+  function renderStima(lngLat, sf) {
+    view = 'zone'; select(-1);
+    $('sheet-head').innerHTML = headHtml('Sosta su strada', '', true);
+    $('sheet-body').scrollTop = 0;
+    $('sheet-body').innerHTML = '<div class="detail">' + stimaHtml(lngLat, sf).replace(/^<h3[^>]*>.*?<\/h3>/, '') +
+      '<div class="actions"><button type="button" class="btn sec wide" data-act="near" data-lat="' + lngLat.lat + '" data-lng="' + lngLat.lng + '">' + icon('list') + 'Parcheggi vicino a questo punto</button></div></div>';
+    if (isMobile()) setSnap('half');
+  }
+
   function renderInfo() {
     view = 'info'; select(-1);
     const pin = (cls, txt) => '<span class="pk ' + cls + '">' + txt + '</span>';
@@ -656,8 +669,10 @@
       '<li><span class="area" style="background:rgba(37,99,235,.12);border:2px solid var(--blu)"></span>Zona blu (Torino) o ambito della sosta (Milano)</li>' +
       '<li><span class="area" style="background:rgba(220,38,38,.08);border:2px dashed var(--ztl)"></span>ZTL, Area C e aree pedonali</li>' +
       '<li><span class="area" style="border:2px dotted var(--ztl)"></span>Area B (Milano): quasi tutta la città</li>' +
+      '<li><span class="area" style="background:linear-gradient(90deg,rgba(22,163,74,.35) 33%,rgba(245,158,11,.35) 33% 66%,rgba(220,38,38,.35) 66%)"></span>Stima della sosta su strada: facile, possibile, difficile (pulsante "Strada")</li>' +
       '</ul><h3 class="sec-title">Quanto fidarsi dei dati</h3>' +
       '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi in diretta: Torino (5T), Firenze (Firenze Parcheggi), Bologna (3 parcheggi del Comune), Bolzano, Merano, Bressanone e Brunico (Open Data Hub)</dd></div>' +
+      '<div><dt><span class="tag est">Stimato</span></dt><dd>Sosta su strada: dall\'occupazione dei parcheggi in struttura entro 1 km (almeno 2 con dato in diretta). Non è un conteggio dei posti in strada</dd></div>' +
       '<div><dt><span class="tag est">Stimato</span></dt><dd>"Di solito": media dei posti liberi nello stesso giorno e alla stessa ora, dallo storico salvato ogni 5 minuti (città con diretta)</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Torino: zone blu e ZTL del Comune (2019), orari e tariffe GTT verificati il 4/12/2026</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Milano: ambiti della sosta, ZTL, Area B e Area C del Comune (2026), tariffe ATM verificate il 4/12/2026. Posti liberi in diretta non disponibili come dati aperti</dd></div>' +
@@ -780,6 +795,64 @@
       el.setAttribute('aria-label', p.nome + ': ' + (p.liberi == null ? p.posti + ' posti, nessun dato in diretta' : posti(p.liberi) + (lv === 'vecchio' ? ', dato non aggiornato' : '')));
     });
   }
+  // ---------- Stima della sosta su strada ----------
+  // Ipotesi: se i parcheggi in struttura vicini sono quasi pieni, di solito lo è anche la strada intorno.
+  // Per un punto: media dell'occupazione dei parcheggi con dato in diretta entro 1 km, pesata per vicinanza.
+  // È una stima (etichetta Stimato), non un dato misurato sulla strada.
+  const STIMA_R = 1000, STIMA_MIN = 2;
+  const STIMA_CLASS = [
+    { k: 'facile', max: 0.6, txt: 'Probabile trovare posto', col: '#16a34a' },
+    { k: 'medio', max: 0.85, txt: 'Possibile, cerca un po\'', col: '#f59e0b' },
+    { k: 'difficile', max: 2, txt: 'Difficile trovare posto', col: '#dc2626' }
+  ];
+  function stimaAt(pt) {
+    let sw = 0, so = 0, n = 0;
+    PARKS.forEach(p => {
+      if (p.liberi == null || !(p.posti > 0) || !CITIES[p.city].live || isStale(p.city)) return;
+      const d = distance(pt, p);
+      if (d > STIMA_R) return;
+      const w = 1 / Math.pow(d + 200, 2);
+      sw += w; so += w * Math.min(1, Math.max(0, 1 - p.liberi / p.posti)); n++;
+    });
+    if (n < STIMA_MIN) return null;
+    const occ = so / sw;
+    return { occ, n, cls: STIMA_CLASS.find(c => occ < c.max) };
+  }
+  // Griglia di quadrati da circa 280 m sulle città con dati in diretta.
+  function stimaGeoJSON() {
+    const feats = [], dLat = 0.0025, dLng = 0.0035;
+    Object.keys(CITIES).filter(c => CITIES[c].live).forEach(c => {
+      const ps = PARKS.filter(p => p.city === c);
+      if (!ps.length) return;
+      const lat0 = Math.min(...ps.map(p => p.lat)) - 0.01, lat1 = Math.max(...ps.map(p => p.lat)) + 0.01;
+      const lng0 = Math.min(...ps.map(p => p.lng)) - 0.012, lng1 = Math.max(...ps.map(p => p.lng)) + 0.012;
+      for (let la = lat0; la < lat1; la += dLat) for (let ln = lng0; ln < lng1; ln += dLng) {
+        const st = stimaAt({ lat: la + dLat / 2, lng: ln + dLng / 2 });
+        if (!st) continue;
+        feats.push({ type: 'Feature', properties: { cls: st.cls.k, occ: Math.round(st.occ * 100), n: st.n },
+          geometry: { type: 'Polygon', coordinates: [[[ln, la], [ln + dLng, la], [ln + dLng, la + dLat], [ln, la + dLat], [ln, la]]] } });
+      }
+    });
+    return { type: 'FeatureCollection', features: feats };
+  }
+  function updateStima() {
+    const src = map.getSource('stima');
+    if (src) src.setData(stimaGeoJSON());
+  }
+  // Sezione della scheda per il punto toccato.
+  // f = quadrato toccato sulla mappa: la scheda usa i suoi valori, così mappa e scheda dicono la stessa cosa.
+  function stimaHtml(lngLat, f) {
+    const c = cityAt(lngLat);
+    if (!CITIES[c].live) return '';
+    const st = f ? { occ: f.properties.occ / 100, n: f.properties.n, cls: STIMA_CLASS.find(x => x.k === f.properties.cls) } : stimaAt(lngLat);
+    const head = '<h3 class="sec-title">' + icon('car', 18) + 'Sosta su strada qui</h3>';
+    if (!st) return head + '<div class="tagrow"><span class="tag est">Stimato</span></div><p class="pay-note">Stima non disponibile: meno di ' + STIMA_MIN + ' parcheggi con posti liberi in diretta entro 1 km.</p>';
+    return head + '<div class="tagrow"><span class="tag est">Stimato</span><span class="tag stima-' + st.cls.k + '">' + st.cls.txt + '</span></div>' +
+      '<p class="pay-note">Entro 1 km ci sono ' + st.n + ' parcheggi in struttura con dato in diretta, pieni in media al ' + Math.round(st.occ * 100) + '%. Quando i garage vicini sono così ' +
+      (st.cls.k === 'facile' ? 'liberi, di solito si trova posto anche in strada.' : st.cls.k === 'medio' ? 'occupati, in strada spesso serve girare un po\'.' : 'pieni, di solito anche la strada lo è.') + '</p>' +
+      '<p class="note">È una stima basata sui parcheggi in struttura, non un conteggio dei posti in strada.</p>';
+  }
+
   // Raggruppamento: i segnaposto a meno di 60 px uno dall'altro diventano una bolla con il numero di parcheggi.
   // Toccandola la mappa si avvicina. Sopra lo zoom 15 si vedono sempre tutti.
   let parksOn = true, CLUSTERS = [];
@@ -925,7 +998,7 @@
         LIVE[src] = { at: null, state: 'error' };
       }
     }));
-    setLiveChip(); renderMarkers(); clusterize();
+    setLiveChip(); renderMarkers(); clusterize(); updateStima();
     if (view === 'list') renderList(true);
     else if (view === 'park') renderPark(selected, true);
   }
@@ -938,6 +1011,11 @@
     map.addSource('blu', { type: 'geojson', data: blu });
     // Nel tema scuro blu e rosso più chiari, altrimenti spariscono sul fondo.
     const BLU = dark ? '#60a5fa' : '#2563eb', ROSSO = dark ? '#f87171' : '#dc2626';
+    // Stima della sosta su strada: sotto le zone, colori tenui.
+    map.addSource('stima', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'stima-fill', type: 'fill', source: 'stima', paint: {
+      'fill-color': ['match', ['get', 'cls'], 'facile', '#16a34a', 'medio', '#f59e0b', '#dc2626'],
+      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11, dark ? 0.24 : 0.18, 16, dark ? 0.14 : 0.1] } });
     map.addLayer({ id: 'blu-fill', type: 'fill', source: 'blu', paint: { 'fill-color': BLU, 'fill-opacity': dark ? 0.12 : 0.07 } });
     map.addLayer({ id: 'blu-line', type: 'line', source: 'blu', paint: { 'line-color': BLU, 'line-width': 1.5, 'line-opacity': dark ? 0.8 : 0.7 } });
     map.addSource('ztl', { type: 'geojson', data: ztl });
@@ -1070,7 +1148,7 @@
 
   // Clic sulla mappa: scheda di zona blu / ZTL
   map.on('click', e => {
-    const layers = ['ztl-fill', 'blu-fill', 'ztl-mi-fill', 'blu-mi-fill'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+    const layers = ['ztl-fill', 'blu-fill', 'ztl-mi-fill', 'blu-mi-fill', 'stima-fill'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
     const hits = map.queryRenderedFeatures(e.point, { layers });
     if (hits.length) renderZone(hits, e.lngLat);
     else if (view !== 'list') backToList();

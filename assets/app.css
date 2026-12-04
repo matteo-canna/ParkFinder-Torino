@@ -355,3 +355,13 @@ select.city-btn {
 .pk-cluster b { font-size: 15px; font-weight: 800; }
 .pk-cluster small { font-size: 9.5px; font-weight: 600; margin-top: 2px; opacity: .95; white-space: nowrap; }
 @media (prefers-color-scheme: dark) { .pk-cluster { background: #2563eb; border-color: #f8fafc; } }
+
+/* Stima della sosta su strada */
+.tag.stima-facile { background: #dcfce7; color: #14532d; }
+.tag.stima-medio { background: #fef3c7; color: #78350f; }
+.tag.stima-difficile { background: #fee2e2; color: #7f1d1d; }
+@media (prefers-color-scheme: dark) {
+  .tag.stima-facile { background: #14532d; color: #dcfce7; }
+  .tag.stima-medio { background: #78350f; color: #fef3c7; }
+  .tag.stima-difficile { background: #7f1d1d; color: #fee2e2; }
+}
