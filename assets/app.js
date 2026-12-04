@@ -1,0 +1,504 @@
+/* ParkFinder Torino – logica dell'app (uso personale, non commerciale). */
+(() => {
+  'use strict';
+
+  // ---------- Configurazione ----------
+  // Ponte Cloudflare che legge i posti liberi da 5T (vedi worker-5t/).
+  const LIVE_URL = 'https://parkfinder-5t.matteo-parkfinder.workers.dev';
+  const LIVE_REFRESH_MS = 2 * 60 * 1000;
+  const STALE_MS = 15 * 60 * 1000;
+  const TORINO = [7.6869, 45.0703];
+
+  const SRC_BLU = 'Città di Torino · Parcheggi zone blu · CC BY · dato del 2019';
+  const SRC_ZTL = 'Città di Torino · Zone a traffico limitato · CC BY · dato del 2019';
+  const SRC_PK = '5T Torino · Parcheggi in struttura · CC BY';
+  const GTT_SOSTA = 'https://www.gtt.to.it/cms/parcheggi/sosta';
+  const GTT_TARIFFE = 'https://www.gtt.to.it/cms/parcheggi/29-sosta/721-tarpark';
+  const ZTL_INFO = 'https://www.comune.torino.it/servizi/richiedere-permesso-accesso-ad-area-ztl';
+
+  // Orari ZTL verificati il 4/12/2026 (Quotidiano Piemontese); i perimetri del Comune sono del 2019.
+  // active(giorno, minuti) dice se il divieto è in vigore; null = orario non verificato.
+  const ZTL = {
+    centrale: { nome: 'ZTL Centrale', quando: 'Lunedì–venerdì 7:30–10:30', libera: 'Sabato, domenica, festivi e fuori orario',
+      active: (d, m) => d >= 1 && d <= 5 && m >= 450 && m < 630 },
+    romana: { nome: 'ZTL Romana', quando: 'Tutti i giorni 21:00–7:30', libera: 'Dalle 7:30 alle 21:00 (piazza Emanuele Filiberto: divieto dalle 19:30)',
+      active: (d, m) => m >= 1260 || m < 450 },
+    valentino: { nome: 'ZTL Valentino', quando: 'Tutto il giorno (dato 2019, non verificato)', libera: 'Da verificare', active: null }
+  };
+  // Sosta a pagamento GTT, verificata il 4/12/2026.
+  const TARIFFE = [['ZTL centrale', '2,80 €'], ['Ordinaria', '1,70 €'], ['Ridotta', '1,50 €'], ['Smart', '1,20 €']];
+  const paidNow = (d, m) => d >= 1 && d <= 6 && m >= 480 && m < 1170;
+
+  // ---------- Icone (SVG) ----------
+  const P = {
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+    locate: '<path d="M3 11 21 3l-8 18-2-8-8-2Z"/>',
+    back: '<path d="m15 18-6-6 6-6"/>',
+    chev: '<path d="m9 18 6-6-6-6"/>',
+    nav: '<path d="M3 11 21 3l-8 18-2-8-8-2Z"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
+  };
+  const icon = (n, s = 20) => '<svg class="i" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" aria-hidden="true">' + P[n] + '</svg>';
+
+  // ---------- Utilità ----------
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtTime = d => d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+  const fmtDist = m => m < 1000 ? (Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km';
+  const isMobile = () => !window.matchMedia('(min-width: 900px)').matches;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function distance(a, b) {
+    const R = 6371000, rad = x => x * Math.PI / 180;
+    const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  // Giorno (0 = domenica) e minuti dalla mezzanotte, ora di Torino.
+  function romeNow() {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+      .formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
+    const d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
+    return { d, m: (parseInt(parts.hour, 10) % 24) * 60 + parseInt(parts.minute, 10) };
+  }
+  const navUrls = (lat, lng) => ({
+    waze: 'https://waze.com/ul?ll=' + lat.toFixed(6) + ',' + lng.toFixed(6) + '&navigate=yes',
+    gmaps: 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + lat.toFixed(6) + ',' + lng.toFixed(6),
+    apple: 'https://maps.apple.com/?daddr=' + lat.toFixed(6) + ',' + lng.toFixed(6) + '&dirflg=d'
+  });
+  function navButtons(lat, lng) {
+    const u = navUrls(lat, lng);
+    return '<div class="actions">' +
+      '<a class="btn" href="' + u.gmaps + '" target="_blank" rel="noopener">' + icon('nav') + 'Google Maps</a>' +
+      '<a class="btn sec" href="' + u.waze + '" target="_blank" rel="noopener">' + icon('nav') + 'Waze</a>' +
+      (isIOS ? '<a class="btn sec wide" href="' + u.apple + '" target="_blank" rel="noopener">' + icon('nav') + 'Mappe di Apple</a>' : '') +
+      '</div>';
+  }
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 4500);
+  }
+
+  // ---------- Stato ----------
+  let PARKS = [];
+  let LIVE_AT = null;
+  let liveState = 'loading';   // loading | on | stale | error
+  let origin = null;           // { lat, lng, label, kind: 'center' | 'search' | 'me' }
+  let view = 'list';           // list | park | zone | info
+  let selected = -1;
+  let destMarker = null;
+  const MARKERS = [];
+
+  const isStale = () => !LIVE_AT || Date.now() - LIVE_AT.getTime() > STALE_MS;
+  function level(p) {
+    if (p.liberi == null) return 'nd';
+    if (isStale()) return 'vecchio';
+    if (p.liberi === 0) return 'pieno';
+    if (p.liberi < Math.max(10, p.posti * 0.1)) return 'quasi';
+    return 'ok';
+  }
+  const LV_COLOR = { ok: 'var(--ok)', quasi: 'var(--warn)', pieno: 'var(--full)', nd: 'var(--muted-pin)', vecchio: 'var(--muted-pin)' };
+
+  // ---------- Mappa ----------
+  // Mappa vettoriale OpenFreeMap: gratuita, senza chiave, dati OpenStreetMap. Tema scuro se il telefono è in modalità scura.
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const map = new maplibregl.Map({
+    container: 'map', center: TORINO, zoom: 13.2, minZoom: 10, maxZoom: 19,
+    attributionControl: false, pitchWithRotate: false, dragRotate: false,
+    style: 'https://tiles.openfreemap.org/styles/' + (dark ? 'dark' : 'positron')
+  });
+  map.addControl(new maplibregl.AttributionControl({
+    compact: true,
+    customAttribution: '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · Zone blu e ZTL: Città di Torino · Parcheggi: 5T'
+  }), 'bottom-right');
+  // Nomi di vie e luoghi in italiano quando disponibili ("Torino", non "Turin").
+  map.on('style.load', () => {
+    map.getStyle().layers.forEach(l => {
+      if (l.type === 'symbol' && l.layout && l.layout['text-field']) {
+        map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:it'], ['get', 'name'], ['get', 'name:latin']]);
+      }
+    });
+  });
+  // L'attribuzione compatta parte aperta: la chiudo per non coprire la mappa (resta il pulsante "i").
+  map.once('idle', () => document.querySelectorAll('.maplibregl-compact-show').forEach(el => el.classList.remove('maplibregl-compact-show')));
+  map.touchZoomRotate.disableRotation();
+
+  // Area della mappa non coperta da barra di ricerca e pannello.
+  function padding() {
+    if (isMobile()) return { top: 140, bottom: sheetHeight() + 24, left: 40, right: 40 };
+    return { top: 60, bottom: 60, left: 490, right: 60 };
+  }
+  // Centro di quell'area visibile (per "Parcheggi in zona").
+  function visibleCenter() {
+    const p = padding(), c = map.getContainer();
+    const x = p.left + (c.clientWidth - p.left - p.right) / 2;
+    const y = p.top + (c.clientHeight - p.top - p.bottom) / 2;
+    return map.unproject([x, y]);
+  }
+  function focus(lngLats, maxZoom = 16) {
+    const p = padding(), c = map.getContainer();
+    if (lngLats.length === 1) {
+      // Un solo punto: centrato nell'area visibile, spostando il centro della mappa.
+      const offset = [(p.left - p.right) / 2, (p.top - p.bottom) / 2];
+      map.easeTo({ center: lngLats[0], zoom: Math.max(map.getZoom(), Math.min(maxZoom, 15.5)), offset, duration: 700 });
+      return;
+    }
+    const b = new maplibregl.LngLatBounds(lngLats[0], lngLats[0]);
+    lngLats.forEach(x => b.extend(x));
+    if (c.clientWidth - p.left - p.right < 100) { p.left = 40; } // finestra stretta: niente margine del pannello
+    map.fitBounds(b, { padding: p, maxZoom, duration: 700 });
+  }
+
+  // ---------- Pannello (bottom sheet) ----------
+  const sheet = $('sheet');
+  let snap = 'peek';
+  function snapHeights() {
+    const vh = window.innerHeight;
+    return { peek: 196, half: Math.round(vh * 0.5), full: Math.round(vh - 120) };
+  }
+  function sheetHeight() { return isMobile() ? sheet.getBoundingClientRect().height : 0; }
+  function setSheet(h) {
+    sheet.style.height = h + 'px';
+    document.documentElement.style.setProperty('--sheet-h', Math.min(h, snapHeights().half) + 'px');
+  }
+  function setSnap(name) {
+    if (!isMobile()) { sheet.style.height = ''; document.documentElement.style.removeProperty('--sheet-h'); return; }
+    snap = name; setSheet(snapHeights()[name]);
+  }
+  (function dragSheet() {
+    let startY = 0, startH = 0, lastY = 0, lastT = 0, vel = 0, dragging = false, moved = false;
+    const down = e => {
+      if (!isMobile() || e.target.closest('button, a')) return;
+      dragging = true; moved = false; startY = lastY = e.clientY; lastT = performance.now();
+      startH = sheet.getBoundingClientRect().height; sheet.classList.add('dragging');
+      e.currentTarget.setPointerCapture(e.pointerId);
+    };
+    const move = e => {
+      if (!dragging) return;
+      const dy = startY - e.clientY;
+      if (Math.abs(dy) > 4) moved = true;
+      const now = performance.now(); vel = (lastY - e.clientY) / Math.max(1, now - lastT); lastY = e.clientY; lastT = now;
+      const s = snapHeights();
+      setSheet(Math.max(s.peek - 40, Math.min(s.full, startH + dy)));
+    };
+    const up = () => {
+      if (!dragging) return;
+      dragging = false; sheet.classList.remove('dragging');
+      const s = snapHeights();
+      if (!moved) { setSnap(snap === 'peek' ? 'half' : snap); return; }
+      const h = sheet.getBoundingClientRect().height + vel * 180;
+      const best = Object.keys(s).reduce((a, k) => Math.abs(s[k] - h) < Math.abs(s[a] - h) ? k : a, 'peek');
+      setSnap(best);
+    };
+    ['.grab', '#sheet-head'].forEach(sel => {
+      const el = document.querySelector(sel);
+      el.addEventListener('pointerdown', down);
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+    });
+  })();
+  window.addEventListener('resize', () => setSnap(snap));
+
+  // ---------- Viste del pannello ----------
+  function headHtml(title, sub, withBack) {
+    return '<div class="row">' +
+      (withBack ? '<button type="button" class="icon-btn" data-act="back" aria-label="Torna alla lista">' + icon('back') + '</button>' : '') +
+      '<h2>' + title + '</h2>' +
+      (withBack ? '<button type="button" class="icon-btn" data-act="back" aria-label="Chiudi">' + icon('x') + '</button>' : '') +
+      '</div>' + (sub ? '<p>' + sub + '</p>' : '');
+  }
+  function liveSummary() {
+    if (liveState === 'on') return 'Posti liberi aggiornati alle ' + fmtTime(LIVE_AT);
+    if (liveState === 'stale') return 'Ultimo dato alle ' + fmtTime(LIVE_AT) + ', forse non aggiornato';
+    if (liveState === 'loading') return 'Carico i posti liberi…';
+    return 'Posti liberi non disponibili: mostro la capienza';
+  }
+
+  function renderList() {
+    view = 'list'; select(-1);
+    const vc = visibleCenter();
+    const o = origin || { lat: vc.lat, lng: vc.lng, kind: 'center' };
+    const items = PARKS.map((p, i) => ({ p, i, d: distance(o, p) }))
+      .sort((a, b) => (a.p.liberi === 0) - (b.p.liberi === 0) || a.d - b.d)
+      .slice(0, 12);
+    const title = o.kind === 'search' ? 'Vicino a ' + esc(o.label) : o.kind === 'me' ? 'Vicino a te' : 'Parcheggi in zona';
+    $('sheet-head').innerHTML = headHtml(title, liveSummary(), false);
+    if (!PARKS.length) { $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<p class="empty">Carico i parcheggi…</p>'; return; }
+    $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<ul class="list">' + items.map(x => {
+      const lv = level(x.p);
+      const pct = x.p.liberi == null ? 0 : Math.round(100 * x.p.liberi / x.p.posti);
+      const badge = x.p.liberi == null ? 'P<small>' + x.p.posti + '</small>' : (lv === 'vecchio' ? x.p.liberi + '<small>vecchio</small>' : x.p.liberi + '<small>liberi</small>');
+      const walk = o.kind === 'search' ? ' · ' + Math.max(1, Math.round(x.d / 80)) + ' min a piedi' : '';
+      const meta = fmtDist(x.d) + walk + (x.p.liberi == null ? ' · ' + x.p.posti + ' posti' : ' · su ' + x.p.posti);
+      return '<li><button type="button" class="card" data-park="' + x.i + '">' +
+        '<span class="badge ' + lv + '">' + badge + '</span>' +
+        '<span class="txt"><span class="name">' + esc(x.p.nome) + '</span><span class="meta">' + meta + '</span>' +
+        (x.p.liberi == null ? '' : '<span class="bar"><i style="width:' + pct + '%;background:' + LV_COLOR[lv] + '"></i></span>') +
+        '</span><span class="chev">' + icon('chev') + '</span></button></li>';
+    }).join('') + '</ul>';
+  }
+
+  function renderPark(i) {
+    const p = PARKS[i]; if (!p) return;
+    view = 'park'; select(i);
+    const lv = level(p);
+    const tag = p.liberi == null ? '<span class="tag inf">Informativo · capienza</span>'
+      : lv === 'vecchio' ? '<span class="tag inf">Dato non aggiornato</span>'
+      : '<span class="tag ver">Verificato · sensori 5T</span>';
+    const big = p.liberi == null
+      ? '<div class="big"><b>' + p.posti + '</b><span>posti totali</span></div>'
+      : '<div class="big"><b style="color:' + LV_COLOR[lv] + '">' + p.liberi + '</b><span>posti liberi su ' + p.posti + '</span></div>' +
+        '<div class="bar"><i style="width:' + Math.round(100 * p.liberi / p.posti) + '%;background:' + LV_COLOR[lv] + '"></i></div>';
+    const facts = [['Tipo', 'Parcheggio in struttura']];
+    if (LIVE_AT && p.liberi != null) facts.push(['Rilevato alle', fmtTime(LIVE_AT)]);
+    if (origin) facts.push([origin.kind === 'me' ? 'Distanza da te' : 'Distanza', fmtDist(distance(origin, p))]);
+    $('sheet-head').innerHTML = headHtml(esc(p.nome), '', true);
+    $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big +
+      '<dl class="facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
+      navButtons(p.lat, p.lng) +
+      '<p class="note">Fonte: ' + esc(SRC_PK) + '. Distanze in linea d\'aria.</p></div>';
+    if (isMobile() && snap === 'peek') setSnap('half');
+  }
+
+  function renderZone(feats, lngLat) {
+    view = 'zone'; select(-1);
+    const { d, m } = romeNow();
+    const z = feats.find(f => f.layer.id === 'ztl-fill');
+    const b = feats.find(f => f.layer.id === 'blu-fill');
+    let html = '', title = '';
+    if (z) {
+      const key = String(z.properties.DENOMINAZI || '').toLowerCase();
+      const info = ZTL[key] || { nome: 'ZTL', quando: z.properties.ORA_INIZIO + '–' + z.properties.ORA_FINE, libera: 'Da verificare', active: null };
+      title = info.nome;
+      const st = info.active == null ? '<span class="tag inf">Orario da verificare</span>'
+        : info.active(d, m) ? '<span class="tag on">Divieto attivo ora</span>' : '<span class="tag off">Accesso libero ora</span>';
+      html += '<div class="tagrow">' + st + '<span class="tag inf">Informativo</span></div>' +
+        '<dl class="facts"><div><dt>Divieto</dt><dd>' + esc(info.quando) + '</dd></div>' +
+        '<div><dt>Accesso libero</dt><dd>' + esc(info.libera) + '</dd></div></dl>' +
+        '<p class="note">"Ora" non tiene conto dei festivi. Perimetro: ' + esc(SRC_ZTL) + '. <a href="' + ZTL_INFO + '" target="_blank" rel="noopener">Regole sul sito del Comune</a>.</p>';
+    }
+    if (b) {
+      const p = b.properties;
+      if (!title) title = 'Zona blu · ' + esc(String(p.ZONA).toLowerCase().replace(/(^|\s|-)\S/g, c => c.toUpperCase()));
+      const hl = z && String(z.properties.DENOMINAZI).toLowerCase() === 'centrale';
+      const st = paidNow(d, m) ? '<span class="tag on">A pagamento ora</span>' : '<span class="tag off">Sosta gratuita ora</span>';
+      html += (z ? '<h3 style="margin:18px 0 8px;font-size:17px">Zona blu · sottozona ' + esc(p.SOTTOZONA) + '</h3>' : '') +
+        '<div class="tagrow">' + st + '<span class="tag inf">Informativo</span></div>' +
+        '<dl class="facts">' + (z ? '' : '<div><dt>Sottozona</dt><dd>' + esc(p.SOTTOZONA) + '</dd></div>') +
+        '<div><dt>A pagamento</dt><dd>Lun–sab 8:00–19:30<br><small style="font-weight:400;color:var(--ink-3)">vicino agli ospedali fino alle 18:30</small></dd></div>' +
+        '<div><dt>Tariffe all\'ora</dt><dd><ul class="tariffe">' + TARIFFE.map(t => '<li class="' + (hl && t[0] === 'ZTL centrale' ? 'hl' : '') + '"><span>' + t[0] + '</span>&nbsp;<span>' + t[1] + '</span></li>').join('') + '</ul></dd></div></dl>' +
+        '<div class="actions"><a class="btn wide" href="' + GTT_SOSTA + '" target="_blank" rel="noopener">' + icon('card') + 'Paga con SostAPP</a></div>' +
+        '<p class="note">"Ora" non tiene conto dei festivi. La tariffa della via è sul cartello e sul parcometro. <a href="' + GTT_TARIFFE + '" target="_blank" rel="noopener">Tariffe GTT</a>, verificate il 4/12/2026. Zone: ' + esc(SRC_BLU) + '.</p>';
+    }
+    html += '<div class="actions"><button type="button" class="btn sec wide" data-act="near" data-lat="' + lngLat.lat + '" data-lng="' + lngLat.lng + '">' + icon('list') + 'Parcheggi vicino a questo punto</button></div>';
+    $('sheet-head').innerHTML = headHtml(title, '', true);
+    $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<div class="detail">' + html + '</div>';
+    if (isMobile()) setSnap('half');
+  }
+
+  function renderInfo() {
+    view = 'info'; select(-1);
+    const pin = (cls, txt) => '<span class="pk ' + cls + '">' + txt + '</span>';
+    $('sheet-head').innerHTML = headHtml('Come leggere la mappa', '', true);
+    $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<div class="detail"><ul class="legend">' +
+      '<li>' + pin('ok', '77') + 'Parcheggio con posti liberi (numero in diretta)</li>' +
+      '<li>' + pin('quasi', '6') + 'Quasi pieno</li>' +
+      '<li>' + pin('pieno', '0') + 'Pieno</li>' +
+      '<li>' + pin('vecchio', '🕒') + 'Dato più vecchio di 15 minuti</li>' +
+      '<li>' + pin('nd', 'P') + 'Nessun dato in diretta: solo capienza</li>' +
+      '<li><span class="area" style="background:rgba(37,99,235,.12);border:2px solid var(--blu)"></span>Zona blu, sosta a pagamento</li>' +
+      '<li><span class="area" style="background:rgba(220,38,38,.08);border:2px dashed var(--ztl)"></span>Zona a traffico limitato</li>' +
+      '</ul><h3 style="margin:18px 0 6px;font-size:17px">Quanto fidarsi dei dati</h3>' +
+      '<dl class="facts"><div><dt><span class="tag ver">Verificato</span></dt><dd style="font-weight:400">Posti liberi misurati dai sensori 5T, ogni 5 minuti</dd></div>' +
+      '<div><dt><span class="tag inf">Informativo</span></dt><dd style="font-weight:400">Zone blu e ZTL: perimetri del Comune (2019), orari e tariffe verificati il 4/12/2026</dd></div></dl>' +
+      '<p class="note">Fonti: 5T Torino e Città di Torino (open data, CC BY), GTT, mappa OpenFreeMap © OpenStreetMap. App personale e non commerciale. Fanno sempre fede i cartelli in strada.</p></div>';
+    if (isMobile()) setSnap('full');
+  }
+
+  function backToList() { renderList(); if (isMobile()) setSnap(origin ? 'half' : 'peek'); }
+
+  // ---------- Segnaposto ----------
+  function renderMarkers() {
+    PARKS.forEach((p, i) => {
+      const lv = level(p);
+      const label = lv === 'nd' ? 'P' : lv === 'vecchio' ? '🕒' : (p.liberi > 999 ? '999+' : String(p.liberi));
+      let m = MARKERS[i];
+      if (!m) {
+        // Contenitore mosso da MapLibre + pulsante interno che si può ingrandire senza spostare il segnaposto.
+        const wrap = document.createElement('div');
+        wrap.className = 'pk-wrap';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.addEventListener('click', ev => { ev.stopPropagation(); renderPark(i); focus([[p.lng, p.lat]]); });
+        wrap.appendChild(btn);
+        m = MARKERS[i] = new maplibregl.Marker({ element: wrap }).setLngLat([p.lng, p.lat]).addTo(map);
+      }
+      const el = m.getElement().firstChild;
+      el.className = 'pk ' + lv + (i === selected ? ' sel' : '');
+      el.textContent = label;
+      el.setAttribute('aria-label', p.nome + ': ' + (p.liberi == null ? p.posti + ' posti, nessun dato in diretta' : p.liberi + ' posti liberi'));
+    });
+  }
+  function select(i) {
+    selected = i;
+    MARKERS.forEach((m, j) => {
+      m.getElement().firstChild.classList.toggle('sel', j === i);
+      m.getElement().style.zIndex = j === i ? '3' : '';
+    });
+  }
+
+  // ---------- Dati ----------
+  function setLiveChip() {
+    const c = $('live');
+    c.classList.toggle('on', liveState === 'on');
+    c.classList.toggle('stale', liveState === 'stale');
+    c.querySelector('span').textContent =
+      liveState === 'on' ? 'In diretta · ' + fmtTime(LIVE_AT)
+      : liveState === 'stale' ? 'Dato delle ' + fmtTime(LIVE_AT)
+      : liveState === 'loading' ? 'Collegamento…' : 'Diretta non disponibile';
+  }
+  async function loadLive() {
+    try {
+      const res = await fetch(LIVE_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const xml = new DOMParser().parseFromString(await res.text(), 'application/xml');
+      const byId = {};
+      for (const el of xml.getElementsByTagName('PK_data')) {
+        const free = el.getAttribute('Free');
+        byId[el.getAttribute('ID')] = el.getAttribute('status') === '1' && free !== null ? parseInt(free, 10) : null;
+      }
+      LIVE_AT = new Date(xml.documentElement.getAttribute('end_time') || Date.now());
+      PARKS.forEach(p => { p.liberi = p.id in byId ? byId[p.id] : null; });
+      liveState = isStale() ? 'stale' : 'on';
+    } catch (err) {
+      PARKS.forEach(p => { p.liberi = null; });
+      liveState = 'error';
+    }
+    setLiveChip(); renderMarkers();
+    if (view === 'list') renderList();
+    else if (view === 'park') renderPark(selected);
+  }
+
+  async function loadLayers() {
+    const [blu, ztl] = await Promise.all([
+      fetch('data/zone_blu.geojson').then(r => r.json()),
+      fetch('data/ztl.geojson').then(r => r.json())
+    ]);
+    map.addSource('blu', { type: 'geojson', data: blu });
+    map.addLayer({ id: 'blu-fill', type: 'fill', source: 'blu', paint: { 'fill-color': '#2563eb', 'fill-opacity': dark ? 0.14 : 0.07 } });
+    map.addLayer({ id: 'blu-line', type: 'line', source: 'blu', paint: { 'line-color': '#2563eb', 'line-width': 1.5, 'line-opacity': 0.7 } });
+    map.addSource('ztl', { type: 'geojson', data: ztl });
+    map.addLayer({ id: 'ztl-fill', type: 'fill', source: 'ztl', paint: { 'fill-color': '#dc2626', 'fill-opacity': 0.05 } });
+    map.addLayer({ id: 'ztl-line', type: 'line', source: 'ztl', paint: { 'line-color': '#dc2626', 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
+  }
+
+  // ---------- Ricerca e posizione ----------
+  function setDest(lat, lng) {
+    if (destMarker) destMarker.remove();
+    const el = document.createElement('div'); el.className = 'dest';
+    destMarker = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);
+  }
+  function showNear(o) {
+    origin = o;
+    setDest(o.lat, o.lng);
+    renderList();
+    if (isMobile()) setSnap('half');
+    const near = PARKS.map(p => ({ p, d: distance(o, p) })).sort((a, b) => a.d - b.d).slice(0, 3);
+    focus([[o.lng, o.lat], ...near.map(x => [x.p.lng, x.p.lat])]);
+  }
+  async function geocode(q) {
+    const query = /torino/i.test(q) ? q : q + ', Torino';
+    const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=it&accept-language=it' +
+      '&viewbox=7.57,45.15,7.78,44.99&bounded=1&q=' + encodeURIComponent(query);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const j = await res.json();
+    return j.length ? { lat: parseFloat(j[0].lat), lng: parseFloat(j[0].lon) } : null;
+  }
+  $('search').addEventListener('submit', async e => {
+    e.preventDefault();
+    const q = $('q').value.trim();
+    if (!q) return;
+    $('q').blur();
+    try {
+      const pos = await geocode(q);
+      if (!pos) { toast('Indirizzo non trovato a Torino. Prova con via e numero civico.'); return; }
+      showNear({ ...pos, label: q, kind: 'search' });
+    } catch (err) { toast('Ricerca non riuscita. Controlla la connessione e riprova.'); }
+  });
+  $('q').addEventListener('input', () => { $('clear').hidden = !$('q').value; });
+  $('clear').addEventListener('click', () => {
+    $('q').value = ''; $('clear').hidden = true;
+    origin = null; if (destMarker) { destMarker.remove(); destMarker = null; }
+    backToList();
+  });
+  $('locate').addEventListener('click', () => {
+    if (!navigator.geolocation) { toast('Posizione non disponibile su questo dispositivo.'); return; }
+    $('locate').classList.add('active');
+    navigator.geolocation.getCurrentPosition(
+      pos => showNear({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: 'te', kind: 'me' }),
+      () => { $('locate').classList.remove('active'); toast('Non riesco a trovare la posizione: consenti l\'accesso nelle impostazioni.'); },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
+    );
+  });
+  $('info').addEventListener('click', renderInfo);
+
+  // Livelli on/off
+  document.querySelectorAll('.chip[data-layer]').forEach(btn => btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    const layer = btn.dataset.layer;
+    if (layer === 'parks') MARKERS.forEach(m => { m.getElement().style.display = on ? '' : 'none'; });
+    else [layer + '-fill', layer + '-line'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
+  }));
+
+  // Clic nel pannello
+  sheet.addEventListener('click', e => {
+    const card = e.target.closest('[data-park]');
+    if (card) { const i = +card.dataset.park; renderPark(i); focus([[PARKS[i].lng, PARKS[i].lat]]); return; }
+    const act = e.target.closest('[data-act]');
+    if (!act) return;
+    if (act.dataset.act === 'back') backToList();
+    if (act.dataset.act === 'near') showNear({ lat: +act.dataset.lat, lng: +act.dataset.lng, label: 'questo punto', kind: 'search' });
+  });
+
+  // Clic sulla mappa: scheda di zona blu / ZTL
+  map.on('click', e => {
+    const layers = ['ztl-fill', 'blu-fill'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+    const hits = map.queryRenderedFeatures(e.point, { layers });
+    if (hits.length) renderZone(hits, e.lngLat);
+    else if (view !== 'list') backToList();
+  });
+  let moveTimer = null;
+  map.on('moveend', () => {
+    if (view === 'list' && !origin) { clearTimeout(moveTimer); moveTimer = setTimeout(renderList, 150); }
+  });
+
+  // ---------- Avvio ----------
+  $('clear').innerHTML = icon('x');
+  $('info').innerHTML = icon('info', 22);
+  $('locate').innerHTML = icon('locate', 22);
+  setLiveChip();
+  setSnap('peek');
+  // Su PC il centro della città va a destra del pannello laterale.
+  if (!isMobile()) map.easeTo({ center: TORINO, offset: [245, 0], duration: 0 });
+  renderList();
+
+  map.on('load', async () => {
+    try { await loadLayers(); } catch (err) { toast('Zone blu e ZTL non caricate.'); }
+    try {
+      PARKS = (await fetch('data/parcheggi_strutture.json').then(r => r.json())).map(p => ({ ...p, liberi: null }));
+      renderMarkers(); renderList();
+      await loadLive();
+      setInterval(loadLive, LIVE_REFRESH_MS);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadLive(); });
+    } catch (err) { toast('Parcheggi non caricati. Controlla la connessione.'); }
+  });
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
