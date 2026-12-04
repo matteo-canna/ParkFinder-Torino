@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, tariffeTo, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=25';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=26';
 (() => {
   'use strict';
 
@@ -28,6 +28,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     merano: { nome: 'Merano', center: [11.1594, 46.6713], viewbox: '11.10,46.70,11.22,46.64', live: 'odh', data: 'data/merano/parcheggi.json', src: SRC_ODH },
     bressanone: { nome: 'Bressanone', center: [11.6566, 46.7155], viewbox: '11.60,46.75,11.71,46.68', live: 'odh', data: 'data/bressanone/parcheggi.json', src: SRC_ODH },
     brunico: { nome: 'Brunico', center: [11.9362, 46.7963], viewbox: '11.88,46.83,11.99,46.76', live: 'odh', data: 'data/brunico/parcheggi.json', src: SRC_ODH },
+    valgardena: { nome: 'Val Gardena', center: [11.7225, 46.5596], viewbox: '11.64,46.59,11.82,46.50', live: 'odh', data: 'data/valgardena/parcheggi.json', src: SRC_ODH },
     trento: { nome: 'Trento', center: [11.1217, 46.0679], viewbox: '11.05,46.13,11.20,46.00', live: null, data: 'data/trento/parcheggi.json',
       src: 'Comune di Trento · parcheggi di attestamento · CC0 · solo capienza' },
     napoli: { nome: 'Napoli', center: [14.2681, 40.8518], viewbox: '14.13,40.92,14.36,40.79', live: null, data: 'data/napoli/parcheggi.json',
@@ -142,6 +143,8 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     if (p.liberi < Math.max(10, p.posti * 0.1)) return 'quasi';
     return 'ok';
   }
+  // Capienza 0 = la fonte non la indica (alcuni parcheggi Open Data Hub): meglio dirlo che inventarla.
+  const capienza = p => p.posti > 0 ? p.posti + ' posti' : 'capienza non indicata';
   const LV_COLOR = { ok: 'var(--ok)', quasi: 'var(--warn)', pieno: 'var(--full)', nd: 'var(--muted-pin)', vecchio: 'var(--muted-pin)' };
 
   // ---------- Mappa ----------
@@ -409,15 +412,15 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     $('sheet-body').innerHTML = filters + none + '<ul class="list">' + items.map(x => {
       const lv = level(x.p);
       const pct = x.p.liberi == null ? 0 : Math.min(100, Math.round(100 * x.p.liberi / Math.max(1, x.p.posti)));
-      const badge = x.p.liberi == null ? 'P<small>' + x.p.posti + '</small>' : (lv === 'vecchio' ? x.p.liberi + '<small>vecchio</small>' : x.p.liberi + '<small>' + (x.p.liberi === 1 ? 'libero' : 'liberi') + '</small>');
+      const badge = x.p.liberi == null ? 'P<small>' + (x.p.posti || '') + '</small>' : (lv === 'vecchio' ? x.p.liberi + '<small>vecchio</small>' : x.p.liberi + '<small>' + (x.p.liberi === 1 ? 'libero' : 'liberi') + '</small>');
       const walk = o.kind === 'search' ? ' · ' + Math.max(1, Math.round(x.d / 80)) + ' min a piedi' : '';
-      const meta = fmtDist(x.d) + walk + (x.p.liberi == null ? ' · ' + x.p.posti + ' posti' + (live ? ', senza dato in diretta' : '') : ' · su ' + x.p.posti) +
+      const meta = fmtDist(x.d) + walk + (x.p.liberi == null ? ' · ' + capienza(x.p) + (live ? ', senza dato in diretta' : '') : x.p.posti > 0 ? ' · su ' + x.p.posti : '') +
         (x.apre === false ? ' · <span class="closed">chiuso ora</span>' : '') +
         (x.euro === 0 ? ' · gratuito' : on('cheap') && x.euro != null ? ' · ' + esc(tariffaBreve(x.p)) : '');
       return '<li><button type="button" class="card" data-park="' + x.i + '">' +
         '<span class="badge ' + lv + '">' + badge + '</span>' +
         '<span class="txt"><span class="name">' + (isFav(x.p) ? '<span class="fav-mark" aria-label="Preferito">' + icon('star', 14) + '</span>' : '') + esc(x.p.nome) + '</span><span class="meta">' + meta + '</span>' +
-        (x.p.liberi == null ? '' : '<span class="bar"><i style="width:' + pct + '%;background:' + LV_COLOR[lv] + '"></i></span>') +
+        (x.p.liberi == null || !(x.p.posti > 0) ? '' : '<span class="bar"><i style="width:' + pct + '%;background:' + LV_COLOR[lv] + '"></i></span>') +
         '</span><span class="chev">' + icon('chev') + '</span></button></li>';
     }).join('') + '</ul>';
     $('sheet-body').scrollTop = keep;
@@ -431,9 +434,10 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       : lv === 'vecchio' ? '<span class="tag inf">Dato non aggiornato</span>'
       : '<span class="tag ver">Verificato · ' + LIVE_LABEL[CITIES[p.city].live] + '</span>';
     const big = p.liberi == null
-      ? '<div class="big"><b>' + p.posti + '</b><span>posti totali</span></div>'
-      : '<div class="big"><b style="color:var(--' + (lv === 'vecchio' ? 'nd' : lv) + '-text)">' + p.liberi + '</b><span>' + (p.liberi === 1 ? 'posto libero' : 'posti liberi') + ' su ' + p.posti + '</span></div>' +
-        '<div class="bar"><i style="width:' + Math.min(100, Math.round(100 * p.liberi / Math.max(1, p.posti))) + '%;background:' + LV_COLOR[lv] + '"></i></div>';
+      ? (p.posti > 0 ? '<div class="big"><b>' + p.posti + '</b><span>posti totali</span></div>' : '<div class="big"><span>Capienza non indicata dalla fonte</span></div>')
+      : '<div class="big"><b style="color:var(--' + (lv === 'vecchio' ? 'nd' : lv) + '-text)">' + p.liberi + '</b><span>' + (p.liberi === 1 ? 'posto libero' : 'posti liberi') + (p.posti > 0 ? ' su ' + p.posti : '') + '</span></div>' +
+        (p.posti > 0 ? '' : '<p class="note">La fonte non indica la capienza totale.</p>') +
+        '<div class="bar"' + (p.posti > 0 ? '' : ' hidden') + '><i style="width:' + Math.min(100, Math.round(100 * p.liberi / Math.max(1, p.posti))) + '%;background:' + LV_COLOR[lv] + '"></i></div>';
     const facts = [['Città', CITIES[p.city].nome], ['Tipo', 'Parcheggio in struttura']];
     const lv0 = liveOf(p.city);
     if (lv0 && lv0.at && p.liberi != null) facts.push(['Rilevato', '<span id="rilevato">' + ago(lv0.at) + ' · ' + fmtTime(lv0.at) + '</span>']);
@@ -832,7 +836,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<li><span class="dot" style="background:linear-gradient(90deg,#16a34a 33%,#f59e0b 33% 66%,#dc2626 66%)"></span>Traffico in diretta a Torino: scorrevole, rallentato, coda (dal pannello Livelli)</li>' +
       '<li><span class="area" style="background:linear-gradient(90deg,rgba(22,163,74,.35) 33%,rgba(245,158,11,.35) 33% 66%,rgba(220,38,38,.35) 66%)"></span>Stima della sosta su strada: facile, possibile, difficile (si accende dal pannello Livelli)</li>' +
       '</ul>' + sourcesHtml() + '<h3 class="sec-title">Quanto fidarsi dei dati</h3>' +
-      '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi in diretta: Torino (5T), Firenze (Firenze Parcheggi), Bologna (3 parcheggi del Comune), Bolzano, Merano, Bressanone e Brunico (Open Data Hub)</dd></div>' +
+      '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi in diretta: Torino (5T), Firenze (Firenze Parcheggi), Bologna (3 parcheggi del Comune), Bolzano, Merano, Bressanone, Brunico e Val Gardena (Open Data Hub)</dd></div>' +
       '<div><dt><span class="tag est">Stimato</span></dt><dd>Sosta su strada: dall\'occupazione dei parcheggi in struttura entro 1 km (almeno 2 con dato in diretta). Non è un conteggio dei posti in strada</dd></div>' +
       '<div><dt><span class="tag est">Stimato</span></dt><dd>"Di solito": media dei posti liberi nello stesso giorno e alla stessa ora, dallo storico salvato ogni 5 minuti (città con diretta)</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Torino: zone blu e ZTL del Comune (2019), orari e tariffe GTT verificati il 4/12/2026. Rispetto alla mappa GTT di marzo 2026 mancano le vie a pagamento a nord di corso Regina Margherita (verso Aurora) e l\'ampliamento della ZTL Valentino; la sottozona Lingotto non compare più nella mappa GTT</dd></div>' +
@@ -958,7 +962,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       el.className = 'pk ' + lv + (i === selected ? ' sel' : '');
       // Dato vecchio: icona orologio (SVG, come le altre icone) invece di un'emoji.
       if (lv === 'vecchio') el.innerHTML = icon('clock', 16); else el.textContent = label;
-      el.setAttribute('aria-label', p.nome + ': ' + (p.liberi == null ? p.posti + ' posti, nessun dato in diretta' : posti(p.liberi) + (lv === 'vecchio' ? ', dato non aggiornato' : '')));
+      el.setAttribute('aria-label', p.nome + ': ' + (p.liberi == null ? capienza(p) + ', nessun dato in diretta' : posti(p.liberi) + (lv === 'vecchio' ? ', dato non aggiornato' : '')));
     });
   }
   // ---------- Stima della sosta su strada ----------
@@ -1113,7 +1117,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       PARKS.forEach(p => { if (p.city === 'bologna' && p.live && p.live in byName) byId[p.id] = byName[p.live]; });
       return { at, byId };
     },
-    // Alto Adige: Open Data Hub (Bolzano, Merano, Bressanone, Brunico), orari in UTC.
+    // Alto Adige: Open Data Hub (Bolzano, Merano, Bressanone, Brunico, Val Gardena), orari in UTC.
     odh: async () => {
       const j = await getJSON('https://mobility.api.opendatahub.com/v2/flat/ParkingStation/free/latest?limit=-1&select=scode,mvalue,mvalidtime&where=sactive.eq.true');
       const byId = {}; let at = null;
@@ -1596,7 +1600,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       (items.length ? '<ol class="drive-list">' + items.map(x => {
         const lv = level(x.p), col = { ok: 'ok', quasi: 'quasi', pieno: 'pieno' }[lv] || 'nd', u = navUrls(x.p.lat, x.p.lng);
         return '<li class="drive-item"><span class="drive-num" style="color:var(--' + col + '-text)">' + (x.p.liberi == null ? 'P' : x.p.liberi) + '</span>' +
-          '<span class="drive-txt"><b>' + esc(x.p.nome) + '</b><span>' + (x.p.liberi == null ? x.p.posti + ' posti, senza dato in diretta'
+          '<span class="drive-txt"><b>' + esc(x.p.nome) + '</b><span>' + (x.p.liberi == null ? capienza(x.p) + ', senza dato in diretta'
             : (x.p.liberi === 1 ? 'posto libero' : 'posti liberi') + (lv === 'vecchio' ? ' (dato vecchio)' : '')) + ' · ' + fmtDist(x.d) + '</span></span>' +
           '<a class="drive-go" href="' + (isIOS ? u.apple : u.gmaps) + '" target="_blank" rel="noopener" aria-label="Naviga verso ' + esc(x.p.nome) + '">' + icon('nav', 30) + '</a></li>';
       }).join('') + '</ol>' : '<p class="drive-empty">Nessun parcheggio con posti qui vicino.</p>') +

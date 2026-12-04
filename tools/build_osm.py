@@ -13,7 +13,7 @@ CITTA = {
     'torino': (45.00, 7.57, 45.14, 7.78), 'milano': (45.38, 9.04, 45.54, 9.30), 'firenze': (43.72, 11.15, 43.84, 11.36),
     'bologna': (44.42, 11.22, 44.56, 11.46), 'bolzano': (46.45, 11.28, 46.53, 11.42), 'merano': (46.64, 11.10, 46.70, 11.22),
     'bressanone': (46.68, 11.60, 46.75, 11.71), 'brunico': (46.76, 11.88, 46.83, 11.99), 'trento': (46.00, 11.05, 46.13, 11.20),
-    'napoli': (40.79, 14.13, 40.92, 14.36),
+    'napoli': (40.79, 14.13, 40.92, 14.36), 'valgardena': (46.50, 11.64, 46.59, 11.82),
 }
 NON_PUBBLICO = {'private', 'customers', 'no', 'permit', 'residents', 'delivery', 'employees'}
 
@@ -35,7 +35,10 @@ def query(b):
         for url in mirrors:
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=UA), timeout=200) as r:
-                    return json.load(r)['elements']
+                    j = json.load(r)
+                if 'error' in (j.get('remark') or '').lower():
+                    raise ValueError(j['remark'][:120])  # risposta a metà (server carico): riprovo invece di salvare dati mancanti
+                return j['elements']
             except Exception as e:
                 print('  ', url, e)
                 time.sleep(15 * (tentativo + 1))

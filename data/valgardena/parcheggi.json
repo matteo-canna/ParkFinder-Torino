@@ -1,0 +1,149 @@
+[
+{
+"id": "odh-GARDENA:central",
+"nome": "Garage Central",
+"posti": 0,
+"lat": 46.57553,
+"lng": 11.669122
+},
+{
+"id": "odh-GARDENA:dantercepies",
+"nome": "Garage Dantercëpies",
+"posti": 500,
+"lat": 46.5557,
+"lng": 11.7677
+},
+{
+"id": "odh-GARDENA:maciaconi",
+"nome": "Garage Maciaconi",
+"posti": 0,
+"lat": 46.558175,
+"lng": 11.728479
+},
+{
+"id": "odh-GARDENA:alpe di siusi",
+"nome": "Garage Mont Sëuc",
+"posti": 0,
+"lat": 46.573023,
+"lng": 11.6713
+},
+{
+"id": "odh-GARDENA:pana",
+"nome": "Garage Pana",
+"posti": 24,
+"lat": 46.575191,
+"lng": 11.672587
+},
+{
+"id": "odh-GARDENA:seceda",
+"nome": "Parcheggio + Garage Seceda",
+"posti": 210,
+"lat": 46.576668,
+"lng": 11.675275
+},
+{
+"id": "odh-GARDENA:iman-auto",
+"nome": "Parcheggio Center Iman",
+"posti": 53,
+"lat": 46.556691,
+"lng": 11.726006
+},
+{
+"id": "odh-GARDENA:colraiser-seceda",
+"nome": "Parcheggio Col Raiser",
+"posti": 0,
+"lat": 46.56462,
+"lng": 11.736254
+},
+{
+"id": "odh-GARDENA:monte_pana",
+"nome": "Parcheggio P1 - Monte Pana",
+"posti": 340,
+"lat": 46.5515,
+"lng": 11.7178
+},
+{
+"id": "odh-GARDENA:cristauta",
+"nome": "Parcheggio P6 - Cristauta",
+"posti": 59,
+"lat": 46.566344,
+"lng": 11.72463
+},
+{
+"id": "odh-GARDENA:daunei",
+"nome": "Parcheggio Sciuz",
+"posti": 82,
+"lat": 46.563768,
+"lng": 11.753336
+},
+{
+"id": "odh-urn:parking:skidata:9e0a0ecc-b718-513b-9afe-35a9530c9248",
+"nome": "Parcheggio Seggovia Costabella Hotel Stella · 20 posti",
+"posti": 20,
+"lat": 46.55224,
+"lng": 11.763377
+},
+{
+"id": "odh-urn:parking:skidata:75689ed2-baa1-5b82-a3ae-3e2adfab7e68",
+"nome": "Parcheggio Seggovia Costabella Hotel Stella · 50 posti",
+"posti": 50,
+"lat": 46.55224,
+"lng": 11.763377
+},
+{
+"id": "odh-GARDENA:setil",
+"nome": "Parcheggio Setil",
+"posti": 88,
+"lat": 46.573079,
+"lng": 11.6708
+},
+{
+"id": "odh-GARDENA:monte_pana_lift",
+"nome": "Parcheggio stazione a valle seggiovia Monte Pana",
+"posti": 60,
+"lat": 46.556562,
+"lng": 11.72396
+},
+{
+"id": "odh-urn:parking:skidata:b1f4ee6b-da92-547a-9ce7-eb19ff873cf0",
+"nome": "Parcheggio Urtijei - Stazione di Ortisei",
+"posti": 222,
+"lat": 46.575646,
+"lng": 11.669333
+},
+{
+"id": "odh-GARDENA:vallunga",
+"nome": "Parcheggio Vallunga",
+"posti": 109,
+"lat": 46.564141,
+"lng": 11.773173
+},
+{
+"id": "odh-GARDENA:passo_gardena",
+"nome": "Passo Gardena",
+"posti": 500,
+"lat": 46.54985,
+"lng": 11.808991
+},
+{
+"id": "odh-GARDENA:passo_sella",
+"nome": "Passo Sella",
+"posti": 199,
+"lat": 46.509611,
+"lng": 11.757709
+},
+{
+"id": "odh-GARDENA:plan_de_gralba",
+"nome": "Plan de Gralba",
+"posti": 400,
+"lat": 46.532778,
+"lng": 11.772501
+},
+{
+"id": "odh-GARDENA:centrum",
+"nome": "Posta Central Parking",
+"posti": 0,
+"lat": 46.57369,
+"lng": 11.671219
+}
+]

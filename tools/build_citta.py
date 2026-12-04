@@ -4,7 +4,7 @@ Uso: python3 tools/build_citta.py
 Scarica tutto dalle fonti ufficiali. Richiede pyproj per Trento (coordinate UTM 32N).
 Lo esegue ogni lunedì la GitHub Action "Aggiorna dati" (.github/workflows/aggiorna-dati.yml).
 """
-import csv, io, json, math, sys, urllib.request, datetime, zipfile
+import collections, csv, io, json, math, re, sys, urllib.request, datetime, zipfile
 
 OUT = 'data/'
 NAPOLI_CSV = 'https://dati.comune.napoli.it/dataset/b9b21365-c509-4f4d-92a5-981091447ae8/resource/2e1586f6-5cb8-40ac-9047-2e1ff56d8ee8/download/parcheggi_anm_2025.csv'
@@ -109,8 +109,13 @@ ztl.append({'type': 'Feature', 'properties': {'tipo': 'BORDO'}, 'geometry': {'ty
 json.dump({'type': 'FeatureCollection', 'features': ztl}, open(OUT + 'bologna/ztl.geojson', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('bologna ztl', len(ztl))
 
-# --- Alto Adige (Open Data Hub): parcheggi con dato fresco vicino a Bolzano, Merano, Bressanone, Brunico ---
-CENTRI = {'bolzano': (11.3548, 46.4983), 'merano': (11.1594, 46.6713), 'bressanone': (11.6566, 46.7155), 'brunico': (11.9362, 46.7963)}
+# --- Alto Adige (Open Data Hub): parcheggi con dato fresco vicino a Bolzano, Merano, Bressanone, Brunico e in Val Gardena ---
+# (lng, lat, raggio in km): la Val Gardena è una valle lunga, da Ortisei ai passi Sella e Gardena, quindi raggio più ampio.
+# Stesso elenco nel Worker (worker-5t/src/index.ts, ODH_CENTRI): se cambi qui, cambia anche lì.
+CENTRI = {'bolzano': (11.3548, 46.4983, 4), 'merano': (11.1594, 46.6713, 4), 'bressanone': (11.6566, 46.7155, 4), 'brunico': (11.9362, 46.7963, 4),
+          'valgardena': (11.7225, 46.5596, 7.5)}
+ORIGINE = {'GARDENA': 'Val Gardena', 'skidata': 'Skidata', 'skidata_dynamicdata': 'Skidata', 'Municipality Merano': 'Comune di Merano',
+           'Municipality Bolzano': 'Comune di Bolzano'}
 odh = json.loads(get('https://mobility.api.opendatahub.com/v2/flat/ParkingStation/free/latest?limit=-1&select=scode,sname,sorigin,mvalue,mvalidtime,scoordinate,smetadata&where=sactive.eq.true'))['data']
 now = datetime.datetime.now(datetime.timezone.utc)
 bycity = {k: [] for k in CENTRI}
@@ -119,19 +124,25 @@ for x in odh:
     if (now - t).total_seconds() > 6 * 3600:
         continue  # stazioni ferme: niente segnaposto con dati vecchi di anni
     name = x['sname']
-    if any(w in name.lower() for w in ('bici', 'privato')):
-        continue
+    if any(w in name.lower() for w in ('bici', 'privato')) or re.search(r'\bbus\b', name.lower()):
+        continue  # bici, privati e parcheggi per pullman
     c = x.get('scoordinate') or {}
     pt = (c.get('x'), c.get('y'))
-    city, d = min(((k, dist(v, pt)) for k, v in CENTRI.items()), key=lambda z: z[1])
-    if d > 4:
+    city, d = min(((k, dist(v[:2], pt)) for k, v in CENTRI.items()), key=lambda z: z[1])
+    if d > CENTRI[city][2]:
         continue
-    cap = int((x.get('smetadata') or {}).get('capacity') or 0) or int(x['mvalue'])
+    # Capienza 0 = la fonte non la indica: l'app scrive "capienza non indicata" invece di inventarla.
+    cap = max(0, int((x.get('smetadata') or {}).get('capacity') or 0))
     pid = 'odh-' + x['scode']
     bycity[city].append({'id': pid, 'nome': name, 'posti': cap, 'lat': round(pt[1], 6), 'lng': round(pt[0], 6)})
-    P[pid] = {'gestore': None, 'metodi': [], 'note': 'Dati Open Data Hub dell\'Alto Adige (fonte: ' + x['sorigin'] + '). Gestore e modalità di pagamento non indicati: da verificare.',
+    P[pid] = {'gestore': None, 'metodi': [], 'note': 'Dati Open Data Hub dell\'Alto Adige (fonte: ' + ORIGINE.get(x['sorigin'], x['sorigin']) + '). Gestore e modalità di pagamento non indicati: da verificare.',
               'url': 'https://opendatahub.com/'}
 for k, v in bycity.items():
+    # Stazioni con lo stesso nome (es. due settori dello stesso parcheggio): le distinguo con la capienza.
+    doppi = collections.Counter(q['nome'] for q in v)
+    for i, q in enumerate(v):
+        if doppi[q['nome']] > 1:
+            q['nome'] += ' · %d posti' % q['posti'] if q['posti'] else ' · %d' % (i + 1)
     # Se una città risulta vuota (fonte momentaneamente ferma) tengo la lista precedente.
     if v:
         save(k, v)

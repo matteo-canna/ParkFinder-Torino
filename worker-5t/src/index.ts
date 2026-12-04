@@ -69,8 +69,10 @@ export function fromRome(y: number, mo: number, d: number, h: number, mi: number
 type Reading = { time: number; parks: { id: string; free: number }[] };
 
 // Altre città con posti liberi in diretta (stessi identificativi dell'app).
-const ODH_CENTRI = [[11.3548, 46.4983], [11.1594, 46.6713], [11.6566, 46.7155], [11.9362, 46.7963]]; // Bolzano, Merano, Bressanone, Brunico
-const near = (x: number, y: number) => ODH_CENTRI.some(([cx, cy]) => Math.hypot((x - cx) * 77, (y - cy) * 111) < 4);
+// [lng, lat, raggio km]: Bolzano, Merano, Bressanone, Brunico, Val Gardena (valle lunga: raggio più ampio).
+// Stesso elenco di tools/build_citta.py (CENTRI).
+const ODH_CENTRI = [[11.3548, 46.4983, 4], [11.1594, 46.6713, 4], [11.6566, 46.7155, 4], [11.9362, 46.7963, 4], [11.7225, 46.5596, 7.5]];
+const near = (x: number, y: number) => ODH_CENTRI.some(([cx, cy, r]) => Math.hypot((x - cx) * 77, (y - cy) * 111) < r);
 export const SOURCES: Record<string, () => Promise<Reading>> = {
 	"5t": async () => {
 		const res = await fetch(UPSTREAM);

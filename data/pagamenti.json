@@ -1161,7 +1161,7 @@
     "odh-urn:parking:skidata:67e21073-e04e-5316-8d5e-c3d5028da811": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/",
       "osm": {
         "gestore": "Comune di Bressanone / Gemeinde Brixen",
@@ -1222,67 +1222,67 @@
     "odh-608612_0": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:ed0e3000-b88b-5273-9523-f988f59be3e7": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:bc3ff09e-7f70-5ca1-9c6d-7b990d86fa7a": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-me:parkhuber": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Merano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Comune di Merano). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-me:parkkellereialgund": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Merano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Comune di Merano). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-me:parkkarlwolf": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Merano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Comune di Merano). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-me:parkplaza": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Merano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Comune di Merano). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-me:parkterme": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Merano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Comune di Merano). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-parking-bz:8:0": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Bolzano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Comune di Bolzano). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:a9630202-657f-5e7c-afb0-21af08999558": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:ccae26b2-9148-540f-9d5c-0fb0921ac596": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/",
       "osm": {
         "gestore": "BestParking",
@@ -1292,73 +1292,73 @@
     "odh-urn:parking:skidata:bd292e7b-166b-5f8f-89c0-fe7e841644fc": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:47aefd8c-2f2f-503d-ade9-a5717c95536f": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:416a76f5-fa00-5fad-bbf3-c2b1cfda21b8": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:79569d40-024f-5b87-be1c-2f62bfd985ac": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:f6adca81-3959-5990-af45-b03bac5fe9b4": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:41ab52a2-e591-5311-9212-63378cd0ca29": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:1c822dd3-ef03-599a-9180-7dfa60ae4e07": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:e2b593f2-6e24-5682-8710-8e2878498554": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:f383171a-0ec4-5371-b4f6-8ba7b866a55d": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-609883_0": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-105": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:1aad1eaf-4854-5048-8c71-f1a1751e1a34": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/",
       "osm": {
         "nome": "Funivia Renon - Rittner Seilbahn",
@@ -1375,19 +1375,19 @@
     "odh-urn:parking:skidata:06f2ea6f-5b91-57f8-a41c-bf5c2d0ad175": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:878bf2bc-8a82-50e4-8b7c-61d0575fda71": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "odh-urn:parking:skidata:05cc47f5-24d8-5d41-8cc3-3567bebe75f8": {
       "gestore": null,
       "metodi": [],
-      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
     },
     "na-1": {
@@ -1568,7 +1568,7 @@
       "tariffa": "Euro 3,00/ora e frazione la prima ora Euro 2,50/ora e frazione successiva alla prima",
       "note": "Orario: Dal Lunedì al Giovedì e Domenica apertura dalle 07:20 -:- 01:00 del giorno successivo. Venerdì e Sabato apertura dalle 07:20 -:- 02:00 del giorno successivo.. Napoli parcheggiafacile include servizio di custodia. inoltre dei 120 posti, 80 sono riservati al comune.",
       "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
-      "orario": "Dal Lunedì al Giovedì e Domenica apertura dalle 07:20 -:- 01:00 del giorno successivo. Venerdì e Sabato apertura dalle 07:20 -:- 02:00 del giorno successivo"
+      "orario": "Dal Lunedì al Giovedì e Domenica apertura dalle 07:20 -:- 01:00 del giorno successivo. Venerdì e Sabato apertura dalle 07:20 -:- 02:00 del giorno successivo."
     },
     "na-19": {
       "gestore": "ANM",
@@ -1673,6 +1673,150 @@
       "metodi": [],
       "note": "Parcheggio di attestamento e scambio, sosta gratuita.",
       "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
+    },
+    "odh-urn:parking:skidata:9e0a0ecc-b718-513b-9afe-35a9530c9248": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:75689ed2-baa1-5b82-a3ae-3e2adfab7e68": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:passo_sella": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:plan_de_gralba": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:daunei": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:vallunga": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:passo_gardena": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:dantercepies": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/",
+      "osm": {
+        "nome": "Dantercëpies",
+        "gestore": "Dantercëpies",
+        "url": "https://www.openstreetmap.org/node/11673048672"
+      }
+    },
+    "odh-GARDENA:monte_pana_lift": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:b1f4ee6b-da92-547a-9ce7-eb19ff873cf0": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:alpe di siusi": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:maciaconi": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:iman-auto": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:seceda": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:setil": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/",
+      "osm": {
+        "nome": "Parcheggio Setil - Parcheggio Setil",
+        "gestore": "Park Urtijëi Srl",
+        "metodi": [
+          "contanti"
+        ],
+        "url": "https://www.openstreetmap.org/way/41908951"
+      }
+    },
+    "odh-GARDENA:colraiser-seceda": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/",
+      "osm": {
+        "nome": "Col Raiser P1",
+        "gestore": "Col Raiser",
+        "url": "https://www.openstreetmap.org/way/29748660"
+      }
+    },
+    "odh-GARDENA:centrum": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:pana": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:central": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:monte_pana": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-GARDENA:cristauta": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
     }
   },
   "strada": {

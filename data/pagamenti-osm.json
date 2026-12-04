@@ -74,6 +74,26 @@
   "nome": null,
   "url": "https://www.openstreetmap.org/node/12310422497"
  },
+ "odh-GARDENA:colraiser-seceda": {
+  "gestore": "Col Raiser",
+  "metodi": [],
+  "nome": "Col Raiser P1",
+  "url": "https://www.openstreetmap.org/way/29748660"
+ },
+ "odh-GARDENA:dantercepies": {
+  "gestore": "Dantercëpies",
+  "metodi": [],
+  "nome": "Dantercëpies",
+  "url": "https://www.openstreetmap.org/node/11673048672"
+ },
+ "odh-GARDENA:setil": {
+  "gestore": "Park Urtijëi Srl",
+  "metodi": [
+   "contanti"
+  ],
+  "nome": "Parcheggio Setil - Parcheggio Setil",
+  "url": "https://www.openstreetmap.org/way/41908951"
+ },
  "odh-urn:parking:skidata:1aad1eaf-4854-5048-8c71-f1a1751e1a34": {
   "gestore": "RIBO Parking",
   "metodi": [],

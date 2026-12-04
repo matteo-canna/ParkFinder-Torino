@@ -32,7 +32,10 @@ def overpass(ps):
         url = SERVERS[tentativo % 2]
         try:
             req = urllib.request.Request(url, data=urllib.parse.urlencode({'data': q}).encode(), headers=UA)
-            return json.load(urllib.request.urlopen(req, timeout=120))['elements']
+            j = json.load(urllib.request.urlopen(req, timeout=120))
+            if 'error' in (j.get('remark') or '').lower():
+                raise ValueError(j['remark'][:120])  # risposta a metà (server carico): meglio riprovare che perdere abbinamenti
+            return j['elements']
         except Exception as e:
             print('Overpass non risponde (%s): %s' % (url, e))
             time.sleep(15)
