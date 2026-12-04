@@ -15,9 +15,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-  <link href="assets/app.css?v=6" rel="stylesheet">
+  <link href="assets/app.css?v=7" rel="stylesheet">
 </head>
 <body>
+  <h1 class="sr-only">ParkFinder Torino: parcheggi liberi, zone blu e ZTL</h1>
   <div id="map" role="application" aria-label="Mappa dei parcheggi di Torino"></div>
 
   <header class="top">
@@ -28,13 +29,14 @@
       <button type="button" id="clear" class="icon-btn" aria-label="Cancella ricerca" hidden></button>
       <button type="button" id="info" class="icon-btn" aria-label="Legenda e fonti dei dati"></button>
     </form>
-    <div class="chips" role="toolbar" aria-label="Livelli della mappa">
-      <span id="live" class="chip live" role="status" aria-live="polite"><i class="dot"></i><span>Collegamento…</span></span>
-      <button type="button" class="chip" data-layer="parks" aria-pressed="true"><i class="sw" style="background:var(--ok)"></i>Parcheggi</button>
-      <button type="button" class="chip" data-layer="blu" aria-pressed="true"><i class="sw" style="background:var(--blu)"></i>Zone blu</button>
-      <button type="button" class="chip" data-layer="ztl" aria-pressed="true"><i class="sw" style="background:var(--ztl)"></i>ZTL</button>
+    <div class="chips" role="group" aria-label="Stato dei dati e livelli della mappa">
+      <span id="live" class="chip live"><i class="dot" aria-hidden="true"></i><span class="long">Collegamento…</span><span class="short">Carico…</span></span>
+      <button type="button" class="chip" data-layer="parks" aria-pressed="true"><i class="sw" style="background:var(--ok)" aria-hidden="true"></i>Parcheggi</button>
+      <button type="button" class="chip" data-layer="blu" aria-pressed="true"><i class="sw" style="background:var(--blu)" aria-hidden="true"></i>Zone blu</button>
+      <button type="button" class="chip" data-layer="ztl" aria-pressed="true"><i class="sw" style="background:var(--ztl)" aria-hidden="true"></i>ZTL</button>
     </div>
     <div id="toast" class="toast" role="alert" hidden></div>
+    <div id="sr-status" class="sr-only" role="status"></div>
   </header>
 
   <div class="fabs">
@@ -43,12 +45,12 @@
   </div>
 
   <section id="sheet" class="sheet" aria-label="Parcheggi">
-    <div class="grab" aria-hidden="true"></div>
+    <button type="button" class="grab" aria-label="Riduci il pannello" aria-expanded="true" aria-controls="sheet-body"></button>
     <div id="sheet-head" class="sheet-head"></div>
     <div id="sheet-body" class="sheet-body"></div>
   </section>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/app.js?v=7"></script>
 </body>
 </html>

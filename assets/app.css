@@ -5,13 +5,13 @@
 :root {
   --brand: #2563eb;
   --brand-ink: #ffffff;
-  --brand-soft: #e8efff;
+  --brand-soft: #eef3ff;
   --ok: #15803d;
   --warn: #f59e0b;
   --full: #dc2626;
   --muted-pin: #64748b;
   /* Colori per i numeri grandi scritti su fondo pannello */
-  --ok-text: #15803d; --quasi-text: #b45309; --pieno-text: #dc2626; --nd-text: #475569;
+  --ok-text: #15803d; --quasi-text: #92400e; --pieno-text: #dc2626; --nd-text: #475569;
   --ztl: #dc2626;
   --blu: #2563eb;
 
@@ -19,7 +19,8 @@
   --bg-2: #f4f6fa;
   --ink: #0f172a;
   --ink-2: #475569;
-  --ink-3: #64748b;
+  --ink-3: #5b6b7f;
+  --handle: #7c8aa0;
   --line: #e2e8f0;
   --shadow: 0 6px 24px rgba(15, 23, 42, .14), 0 1px 3px rgba(15, 23, 42, .08);
   --shadow-sm: 0 2px 8px rgba(15, 23, 42, .12);
@@ -62,6 +63,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg-2);
 body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
+/* Niente ritardo di 300 ms sul tocco; feedback visivo immediato alla pressione, senza spostare nulla. */
+button, a { touch-action: manipulation; }
+.btn:active, .fab:active, .chip:not(.live):active { filter: brightness(.9); }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -95,7 +99,9 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .icon-btn:active { background: var(--bg-2); }
 .icon-btn[hidden] { display: none; }
 
-.chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; padding: 4px 0; }
+/* Se i filtri non stanno nello schermo, sfumatura a destra: si capisce che si scorre. */
+.chips.overflow { mask-image: linear-gradient(90deg, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
   flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px;
@@ -103,8 +109,16 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
   font-size: 14px; font-weight: 600; white-space: nowrap;
 }
 .chip .sw { width: 10px; height: 10px; border-radius: 3px; }
-.chip[aria-pressed="false"] { opacity: .55; }
-.chip[aria-pressed="false"] .sw { background: var(--ink-3) !important; }
+/* Livello spento: fondo grigio e quadratino vuoto (non solo un colore più tenue, che sarebbe illeggibile). */
+.chip { position: relative; }
+.chip::after { content: ""; position: absolute; inset: -4px 0; } /* area di tocco alta 44 px */
+.chip[aria-pressed="false"] { background: var(--bg-2); color: var(--ink-3); box-shadow: none; }
+.chip[aria-pressed="false"] .sw { background: transparent !important; box-shadow: inset 0 0 0 2px var(--ink-3); }
+.live .short { display: none; }
+@media (max-width: 899px) { .live .long { display: none; } .live .short { display: inline; } }
+/* Filtri compatti: i quattro stanno in una riga sia su iPhone (375 px) sia nel pannello del PC. */
+.chips { gap: 6px; }
+.chip { padding: 0 11px; gap: 5px; font-size: 13.5px; }
 .chip.live { cursor: default; font-weight: 600; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
 .live.on .dot { background: var(--ok); box-shadow: 0 0 0 0 rgba(22, 163, 74, .6); animation: pulse 2s infinite; }
@@ -131,12 +145,16 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .compass svg { transition: transform .1s linear; }
 
 /* ---------- Segnaposto parcheggi ---------- */
+.pk-wrap { pointer-events: none; }
 .pk {
+  position: relative; pointer-events: auto;
   min-width: 34px; height: 34px; padding: 0 8px; border-radius: 17px; border: 2.5px solid #fff;
   display: flex; align-items: center; justify-content: center; gap: 2px;
   font: 700 13px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #fff;
   box-shadow: 0 2px 6px rgba(15, 23, 42, .35); cursor: pointer; transition: scale .15s ease;
 }
+.pk::after { content: ""; position: absolute; inset: -5px; border-radius: 22px; } /* area di tocco 44 px */
+.pk .i { width: 16px; height: 16px; stroke-width: 2.4; }
 .pk.ok { background: var(--ok); }
 .pk.quasi { background: var(--warn); color: #1f1300; }
 .pk.pieno { background: var(--full); }
@@ -158,9 +176,12 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 /* Ridotto: restano maniglia e titolo; il resto è nascosto finché non lo riapri. */
 .sheet.mini { overflow: hidden; cursor: pointer; }
 .sheet.mini .sheet-head p, .sheet.mini .sheet-body { visibility: hidden; }
-.grab { flex: none; padding: 8px 0 2px; touch-action: none; cursor: grab; }
-.grab::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto; }
-.sheet-head { flex: none; padding: 6px 18px 10px; touch-action: none; }
+.grab {
+  flex: none; display: block; width: 100%; height: 24px; padding: 0; border: 0; background: transparent;
+  touch-action: none; cursor: grab; border-radius: 22px 22px 0 0;
+}
+.grab::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--handle); margin: 0 auto; }
+.sheet-head { flex: none; padding: 0 18px 10px; touch-action: none; }
 .sheet-head h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
 .sheet-head p { margin: 2px 0 0; font-size: 14px; color: var(--ink-3); }
 .sheet-head .row { display: flex; align-items: center; gap: 8px; }
@@ -207,6 +228,10 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .facts dt { color: var(--ink-3); }
 .facts dd { margin: 0; text-align: right; font-weight: 600; }
+/* Variante per testi lunghi: etichetta sopra, testo sotto allineato a sinistra. */
+.facts.stack div { flex-direction: column; gap: 6px; }
+.facts.stack dt { align-self: flex-start; }
+.facts.stack dd { text-align: left; font-weight: 400; line-height: 1.45; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 14px;
@@ -225,10 +250,12 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .sec-title { display: flex; align-items: center; gap: 8px; margin: 22px 0 10px; font-size: 17px; }
 .sec-title .i { color: var(--brand); }
 .pay-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+/* Etichette informative, non pulsanti: fondo neutro e spunta, diverse dai pulsanti azzurri. */
 .pay-chips li {
-  padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 650;
-  background: var(--brand-soft); color: var(--brand);
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px 6px 9px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; background: var(--bg-2); color: var(--ink);
 }
+.pay-chips .i { color: var(--ok-text); }
 .pay-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .pay-list li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .pay-list b { display: block; font-weight: 650; }
@@ -241,27 +268,33 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 
 /* Informazioni e legenda */
 .legend { list-style: none; margin: 4px 0 0; padding: 0; }
-.legend li { display: flex; align-items: center; gap: 12px; padding: 9px 4px; font-size: 15px; }
-.legend .pk { pointer-events: none; }
-.legend .area { width: 30px; height: 22px; border-radius: 6px; flex: none; }
+.legend li { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 10px; padding: 8px 4px; font-size: 15px; line-height: 1.4; }
+.legend .pk { pointer-events: none; justify-self: center; }
+.legend .area { width: 30px; height: 22px; border-radius: 6px; justify-self: center; }
 .empty { text-align: center; color: var(--ink-3); padding: 24px 12px; font-size: 15px; }
 
-/* ---------- PC: pannello laterale ---------- */
-@media (min-width: 900px) {
+/* ---------- PC e telefono in orizzontale: pannello laterale ---------- */
+@media (min-width: 900px), (min-width: 600px) and (max-height: 500px) {
   :root { --sheet-h: 0px; }
-  .top { left: 16px; right: auto; width: 440px; padding-top: 16px; }
-  .chip { padding: 0 12px; }
+  .top { left: max(16px, env(safe-area-inset-left)); right: auto; width: 460px; padding-top: 16px; }
   .sheet {
-    top: 140px; left: 16px; right: auto; bottom: 16px; width: 440px; height: auto !important;
+    top: 140px; left: max(16px, env(safe-area-inset-left)); right: auto; bottom: 16px; width: 460px; height: auto !important;
     border-radius: var(--radius); box-shadow: var(--shadow); padding-bottom: 0;
   }
   .grab { display: none; }
   .sheet-head { padding-top: 16px; }
-  .fabs { bottom: 40px; right: 16px; }
+  .fabs { bottom: 40px; right: max(16px, env(safe-area-inset-right)); }
   .maplibregl-ctrl-bottom-right { bottom: 0; }
   .card:hover { background: var(--bg-2); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+/* Telefono in orizzontale: pannello più stretto e più in alto, la mappa resta visibile a destra. */
+@media (min-width: 600px) and (max-height: 500px) and (max-width: 899px) {
+  .top, .sheet { width: 384px; } /* i quattro filtri in una riga, come in verticale */
+  .top { padding-top: calc(var(--safe-t) + 8px); }
+  .sheet { top: 118px; bottom: max(8px, var(--safe-b)); }
 }
