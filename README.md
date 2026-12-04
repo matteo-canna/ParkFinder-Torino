@@ -5,7 +5,8 @@ App web personale (non commerciale) per trovare parcheggio a Torino.
 ## Cosa mostra
 - **Zone blu** (sosta a pagamento) – Città di Torino, CC BY, dato del 2019
 - **ZTL** con orari e giorni di sospensione – Città di Torino, CC BY, dato del 2019
-- **Parcheggi in struttura** con capienza e, se attivato il ponte in `worker/`, **posti liberi in diretta** – 5T Torino, CC BY
+- **Parcheggi in struttura** con capienza e, **posti liberi in diretta** tramite il ponte Cloudflare in `worker-5t/` – 5T Torino, CC BY
+- Segnaposto con il numero di posti liberi; grigio con 🕒 se il dato è vecchio
 - Ricerca indirizzo, "Vicino a me", navigazione con Waze o Google Maps
 
 ## Regola dei dati
