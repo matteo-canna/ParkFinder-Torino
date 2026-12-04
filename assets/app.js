@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, tariffeTo, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel } from './logic.js?v=22';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=23';
 (() => {
   'use strict';
 
@@ -22,7 +22,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     milano: { nome: 'Milano', center: [9.1900, 45.4642], viewbox: '9.04,45.54,9.30,45.38', live: null, data: 'data/milano/parcheggi.json' },
     firenze: { nome: 'Firenze', center: [11.2558, 43.7696], viewbox: '11.15,43.84,11.36,43.72', live: 'firenze', data: 'data/firenze/parcheggi.json',
       src: 'Comune di Firenze (Firenze Parcheggi) · posti liberi in diretta · CC BY 4.0' },
-    bologna: { nome: 'Bologna', center: [11.3426, 44.4949], viewbox: '11.22,44.56,11.46,44.42', live: 'bologna', data: 'data/bologna/parcheggi.json',
+    bologna: { nome: 'Bologna', center: [11.3426, 44.4949], viewbox: '11.22,44.56,11.46,44.42', live: 'bologna', parziale: true, data: 'data/bologna/parcheggi.json',
       src: 'Comune di Bologna · parcheggi e disponibilità in diretta · CC BY' },
     bolzano: { nome: 'Bolzano', center: [11.3548, 46.4983], viewbox: '11.28,46.53,11.42,46.45', live: 'odh', data: 'data/bolzano/parcheggi.json', src: SRC_ODH },
     merano: { nome: 'Merano', center: [11.1594, 46.6713], viewbox: '11.10,46.70,11.22,46.64', live: 'odh', data: 'data/merano/parcheggi.json', src: SRC_ODH },
@@ -68,6 +68,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
     car: '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>',
     walk: '<circle cx="13" cy="4" r="2"/><path d="m10 21 2-6 3 3v3M9 12l2-4 4 2 2 3M11 8l-2 5"/>',
@@ -324,7 +325,10 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
   function liveSummary() {
     const l = liveOf(city);
     if (!l) return CITIES[city].nome + ': posti liberi in diretta non disponibili, mostro la capienza';
-    if (l.state === 'on') return 'Posti liberi aggiornati alle ' + fmtTime(l.at);
+    if (l.state === 'on') {
+      const qui = PARKS.filter(p => p.city === city), n = qui.filter(p => p.liberi != null).length;
+      return 'Posti liberi aggiornati alle ' + fmtTime(l.at) + (n && n < qui.length ? ' · in diretta ' + n + ' parcheggi su ' + qui.length : '');
+    }
     if (l.state === 'stale') return 'Ultimo dato alle ' + fmtTime(l.at) + ', forse non aggiornato';
     if (l.state === 'loading') return 'Carico i posti liberi…';
     return 'Posti liberi non disponibili: mostro la capienza';
@@ -335,7 +339,28 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
   const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* privata */ } };
   const recall = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   let FAV = new Set(recall('pf-fav', []));
-  let FILT = recall('pf-filt', { free: false, fav: false });
+  let FILT = recall('pf-filt', { free: false, fav: false, open: false, gratis: false, cheap: false });
+  // Orari e prezzi dai dati dei gestori: letti una volta per parcheggio. null = non si sa (mai "chiuso" per ipotesi).
+  const ORARI = new Map();
+  const orarioOf = p => {
+    const x = PAY && PAY.parcheggi[p.id];
+    if (!x || !x.orario) return null;
+    if (!ORARI.has(p.id)) ORARI.set(p.id, parseOrario(x.orario));
+    return ORARI.get(p.id);
+  };
+  const apertoAdesso = (p, oggi, ieri) => apertoOra(orarioOf(p), oggi.d, oggi.m, ieri.d);
+  function prezzoOf(p) {
+    const x = PAY && PAY.parcheggi[p.id];
+    if (!x) return null;
+    const v = parsePrice(x.tariffa);
+    return v != null ? v : /\bgratuit[oa]\b/i.test(x.note || '') ? 0 : null;
+  }
+  // Prima voce della tariffa, corta, per la lista ordinata per prezzo ("€ 1,00/ora di giorno (7:30–20)").
+  const tariffaBreve = p => {
+    // Si taglia alla virgola seguita da spazio (tra due voci), non a quella dei decimali ("€ 0,50").
+    const t = ((PAY && PAY.parcheggi[p.id] || {}).tariffa || '').split(/,\s|\s·\s|;|\sIntera/)[0].trim();
+    return t.length > 48 ? t.slice(0, 46) + '…' : t;
+  };
   const isFav = p => FAV.has(p.id);
   function toggleFav(p) {
     FAV.has(p.id) ? FAV.delete(p.id) : FAV.add(p.id);
@@ -349,31 +374,42 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     const o = origin || { lat: vc.lat, lng: vc.lng, kind: 'center' };
     const c = cityAt(o);
     const live = !!CITIES[c].live;
-    const inCity = PARKS.map((p, i) => ({ p, i, d: distance(o, p) })).filter(x => x.p.city === c);
+    const oggi = romeNow(c), ieri = romeParts(new Date(Date.now() - 864e5), c);
+    const inCity = PARKS.map((p, i) => ({ p, i, d: distance(o, p) })).filter(x => x.p.city === c)
+      .map(x => Object.assign(x, { apre: apertoAdesso(x.p, oggi, ieri), euro: prezzoOf(x.p) }));
     const favN = inCity.filter(x => isFav(x.p)).length;
-    // Preferiti in cima, poi i parcheggi pieni in fondo, poi la distanza.
+    // Filtri mostrati solo dove servono: orari, gratuiti e prezzi esistono solo per alcune città.
+    const hasOpen = inCity.some(x => x.apre != null), hasFree = inCity.some(x => x.euro === 0);
+    const hasPrice = inCity.filter(x => x.euro > 0).length > 1;
+    const on = k => FILT[k] && ({ open: hasOpen, gratis: hasFree, cheap: hasPrice, free: live, fav: true })[k];
+    const byPrice = (a, b) => (a.euro == null ? 1e9 : a.euro) - (b.euro == null ? 1e9 : b.euro);
+    // Preferiti in cima, poi i parcheggi pieni in fondo, poi la distanza. "Più economici": prima il prezzo.
     const items = inCity
-      .filter(x => !(FILT.fav && !isFav(x.p)) && !(FILT.free && live && !(x.p.liberi > 0)))
-      .sort((a, b) => isFav(b.p) - isFav(a.p) || (a.p.liberi === 0) - (b.p.liberi === 0) || a.d - b.d)
+      .filter(x => !(on('fav') && !isFav(x.p)) && !(on('free') && !(x.p.liberi > 0)) && !(on('open') && x.apre === false) && !(on('gratis') && x.euro !== 0))
+      .sort((a, b) => (on('cheap') ? byPrice(a, b) : 0) || isFav(b.p) - isFav(a.p) || (a.p.liberi === 0) - (b.p.liberi === 0) || a.d - b.d)
       .slice(0, FILT.fav ? 50 : 12);
-    const filt = (k, on, lab) => '<button type="button" class="filt" data-filt="' + k + '" aria-pressed="' + on + '">' + lab + '</button>';
+    const filt = (k, lab) => '<button type="button" class="filt" data-filt="' + k + '" aria-pressed="' + !!FILT[k] + '">' + lab + '</button>';
     const filters = '<div class="filters" role="group" aria-label="Filtri della lista">' +
-      (live ? filt('free', FILT.free, 'Con posti liberi') : '') + filt('fav', FILT.fav, icon('star', 14) + 'Preferiti' + (favN ? ' · ' + favN : '')) + '</div>';
+      (live ? filt('free', 'Con posti liberi') : '') + (hasOpen ? filt('open', 'Aperti ora') : '') + (hasFree ? filt('gratis', 'Gratuiti') : '') +
+      (hasPrice ? filt('cheap', 'Più economici') : '') + filt('fav', icon('star', 14) + 'Preferiti' + (favN ? ' · ' + favN : '')) + '</div>';
     const title = o.kind === 'search' ? 'Vicino a ' + esc(o.label) : o.kind === 'me' ? 'Vicino a te' : 'Parcheggi in zona';
     // Menu delle città (oltre al cambio automatico spostando la mappa): un <select> nativo, accessibile e comodo sul telefono.
     const sw = '<label class="sr-only" for="city-select">Città</label><select id="city-select" class="city-btn" data-act="city">' +
       Object.keys(CITIES).sort((a, b) => CITIES[a].nome.localeCompare(CITIES[b].nome)).map(k =>
-        '<option value="' + k + '"' + (k === city ? ' selected' : '') + '>' + CITIES[k].nome + (CITIES[k].live ? '' : ' · capienza') + '</option>').join('') + '</select>';
+        '<option value="' + k + '"' + (k === city ? ' selected' : '') + '>' + CITIES[k].nome + (CITIES[k].live ? (CITIES[k].parziale ? ' · in parte in diretta' : '') : ' · capienza') + '</option>').join('') + '</select>';
     $('sheet-head').innerHTML = headHtml(title, liveSummary(), false, sw);
     if (!PARKS.length) { $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<p class="empty">Carico i parcheggi…</p>'; return; }
     const keep = refresh ? $('sheet-body').scrollTop : 0;
-    const none = !items.length ? '<p class="empty">' + (FILT.fav ? 'Nessun preferito qui. Apri un parcheggio e tocca la stella.' : 'Nessun parcheggio con posti liberi qui.') + '</p>' : '';
+    const none = !items.length ? '<p class="empty">' + (on('fav') ? 'Nessun preferito qui. Apri un parcheggio e tocca la stella.'
+      : on('free') && !on('open') && !on('gratis') ? 'Nessun parcheggio con posti liberi qui.' : 'Nessun parcheggio con questi filtri qui. Togline uno.') + '</p>' : '';
     $('sheet-body').innerHTML = filters + none + '<ul class="list">' + items.map(x => {
       const lv = level(x.p);
       const pct = x.p.liberi == null ? 0 : Math.min(100, Math.round(100 * x.p.liberi / Math.max(1, x.p.posti)));
       const badge = x.p.liberi == null ? 'P<small>' + x.p.posti + '</small>' : (lv === 'vecchio' ? x.p.liberi + '<small>vecchio</small>' : x.p.liberi + '<small>' + (x.p.liberi === 1 ? 'libero' : 'liberi') + '</small>');
       const walk = o.kind === 'search' ? ' · ' + Math.max(1, Math.round(x.d / 80)) + ' min a piedi' : '';
-      const meta = fmtDist(x.d) + walk + (x.p.liberi == null ? ' · ' + x.p.posti + ' posti' : ' · su ' + x.p.posti);
+      const meta = fmtDist(x.d) + walk + (x.p.liberi == null ? ' · ' + x.p.posti + ' posti' + (live ? ', senza dato in diretta' : '') : ' · su ' + x.p.posti) +
+        (x.apre === false ? ' · <span class="closed">chiuso ora</span>' : '') +
+        (x.euro === 0 ? ' · gratuito' : on('cheap') && x.euro != null ? ' · ' + esc(tariffaBreve(x.p)) : '');
       return '<li><button type="button" class="card" data-park="' + x.i + '">' +
         '<span class="badge ' + lv + '">' + badge + '</span>' +
         '<span class="txt"><span class="name">' + (isFav(x.p) ? '<span class="fav-mark" aria-label="Preferito">' + icon('star', 14) + '</span>' : '') + esc(x.p.nome) + '</span><span class="meta">' + meta + '</span>' +
@@ -401,6 +437,10 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     const pay = PAY && PAY.parcheggi[p.id];
     facts.push(['Gestore', pay && pay.gestore ? esc(pay.gestore) : 'Da verificare']);
     if (pay && pay.tariffa) facts.push(['Tariffe', esc(pay.tariffa)]);
+    if (pay && pay.orario) {
+      const ap = apertoAdesso(p, romeNow(p.city), romeParts(new Date(Date.now() - 864e5), p.city));
+      facts.push(['Orario', esc(pay.orario) + (ap == null ? '' : ap ? ' · <b class="open">aperto ora</b>' : ' · <b class="closed">chiuso ora</b>')]);
+    }
     const fav = isFav(p);
     $('sheet-head').innerHTML = headHtml(esc(p.nome), '', true,
       '<button type="button" class="icon-btn star-btn" data-act="fav" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Togli dai preferiti' : 'Aggiungi ai preferiti') + '">' + icon('star', 22) + '</button>');
@@ -656,8 +696,9 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Bologna: ZTL (7–20 tutti i giorni), area T e zone pedonali dal Comune; strisce blu non disponibili come dati aperti</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Parcheggi gratuiti, disabili, ricariche, moto e camper: OpenStreetMap, inseriti da volontari</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Milano: ambiti della sosta, ZTL, Area B e Area C del Comune (2026), tariffe ATM verificate il 4/12/2026. Posti liberi in diretta non disponibili come dati aperti</dd></div>' +
-      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Pagamenti: dai siti dei gestori, verificati il 4/12/2026. "Da verificare" dove il gestore non li pubblica</dd></div></dl>' +
-      '<p class="note">Fonti: 5T Torino (IODL 2.0) e Città di Torino (open data, CC BY), GTT, Comune di Milano e AMAT (open data, CC BY), ATM, Comuni di Firenze, Bologna, Napoli e Trento (open data), Open Data Hub Alto Adige, OpenStreetMap (ODbL), mappa OpenFreeMap. App personale e non commerciale. Fanno sempre fede i cartelli in strada.</p></div>';
+      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Pagamenti: dai siti dei gestori, verificati il 4/12/2026. "Da verificare" dove il gestore non li pubblica; dove manca il gestore, un indizio da OpenStreetMap (segnalato come tale)</dd></div>' +
+      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Orari e prezzi: dai gestori (GTT, ATM, Firenze Parcheggi, ANM) dove li pubblicano. "Aperti ora" nasconde solo i parcheggi sicuramente chiusi; "Più economici" ordina per la prima tariffa indicata</dd></div></dl>' +
+      '<p class="note">Fonti: 5T Torino (IODL 2.0) e Città di Torino (open data, CC BY), GTT, Comune di Milano e AMAT (open data, CC BY), ATM, Comuni di Firenze, Bologna, Napoli e Trento (open data), Open Data Hub Alto Adige, OpenStreetMap (ODbL), mappa OpenFreeMap, ricerca indirizzi Nominatim e Photon. App personale e non commerciale. Fanno sempre fede i cartelli in strada.</p></div>';
     if (isMobile()) setSnap('full');
   }
 
@@ -1060,10 +1101,102 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     try {
       const pos = await geocode(q);
       if (!pos) { toast('Indirizzo non trovato a ' + CITIES[/milano/i.test(q) ? 'milano' : /torino/i.test(q) ? 'torino' : city].nome + '. Prova con via e numero civico, o aggiungi la città.'); return; }
+      remember({ ...pos, label: q });
       showNear({ ...pos, label: q, kind: 'search' });
     } catch (err) { toast('Ricerca non riuscita. Controlla la connessione e riprova.'); }
   });
-  $('q').addEventListener('input', () => { $('clear').hidden = !$('q').value; });
+
+  // ---------- Suggerimenti di ricerca ----------
+  // Mentre scrivi: i parcheggi della città con quel nome, le ricerche recenti e gli indirizzi di Photon
+  // (OpenStreetMap, fatto apposta per l'autocompletamento: Nominatim non lo permette). Le recenti restano sul telefono.
+  let RECENT = recall('pf-recent', []);
+  let SG = [], sgAct = -1, sgTitle = '', sgCtl = null, sgTimer = null;
+  const bboxOf = c => { const v = CITIES[c].viewbox.split(',').map(Number); return [Math.min(v[0], v[2]), Math.min(v[1], v[3]), Math.max(v[0], v[2]), Math.max(v[1], v[3])].join(','); };
+  function remember(r) {
+    RECENT = [{ label: r.label, lat: r.lat, lng: r.lng }, ...RECENT.filter(x => x.label.toLowerCase() !== r.label.toLowerCase())].slice(0, 6);
+    store('pf-recent', RECENT);
+  }
+  function drawSugg() {
+    const ul = $('sugg'), q = $('q');
+    q.setAttribute('aria-expanded', String(SG.length > 0));
+    if (!SG.length) { ul.hidden = true; ul.innerHTML = ''; q.removeAttribute('aria-activedescendant'); return; }
+    ul.innerHTML = (sgTitle ? '<li class="sg-head" role="presentation">' + sgTitle + '</li>' : '') + SG.map((x, i) =>
+      '<li role="option" id="sg-' + i + '" class="sg' + (x.kind === 'clear' ? ' sg-clear' : '') + '" aria-selected="' + (i === sgAct) + '" data-sg="' + i + '">' + icon(x.ico, 18) +
+      '<span><b>' + esc(x.label) + '</b>' + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span></li>').join('');
+    ul.hidden = false;
+    if (sgAct >= 0) { q.setAttribute('aria-activedescendant', 'sg-' + sgAct); $('sg-' + sgAct).scrollIntoView({ block: 'nearest' }); }
+    else q.removeAttribute('aria-activedescendant');
+  }
+  function closeSugg() { clearTimeout(sgTimer); if (sgCtl) sgCtl.abort(); SG = []; sgAct = -1; drawSugg(); }
+  function suggest() {
+    const q = $('q').value.trim();
+    clearTimeout(sgTimer); if (sgCtl) sgCtl.abort();
+    sgAct = -1;
+    if (!q) {
+      SG = RECENT.map(r => ({ kind: 'recent', ico: 'clock', label: r.label, lat: r.lat, lng: r.lng }));
+      if (SG.length) SG.push({ kind: 'clear', ico: 'x', label: 'Cancella le ricerche recenti' });
+      sgTitle = SG.length ? 'Ricerche recenti' : '';
+      return drawSugg();
+    }
+    sgTitle = '';
+    const low = q.toLowerCase();
+    SG = [
+      ...PARKS.map((p, i) => ({ p, i })).filter(x => x.p.city === city && x.p.nome.toLowerCase().includes(low)).slice(0, 3)
+        .map(x => ({ kind: 'park', ico: 'car', label: x.p.nome, sub: 'Parcheggio · ' + CITIES[city].nome, i: x.i })),
+      ...RECENT.filter(r => r.label.toLowerCase().includes(low)).slice(0, 2).map(r => ({ kind: 'recent', ico: 'clock', label: r.label, sub: 'Ricerca recente', lat: r.lat, lng: r.lng }))
+    ];
+    drawSugg();
+    if (q.length < 3) return;
+    sgTimer = setTimeout(async () => {
+      const c = /milano/i.test(q) ? 'milano' : /torino/i.test(q) ? 'torino' : city;
+      const ctl = sgCtl = new AbortController();
+      try {
+        const res = await fetch('https://photon.komoot.io/api/?limit=6&q=' + encodeURIComponent(q) + '&bbox=' + bboxOf(c) +
+          '&lat=' + CITIES[c].center[1] + '&lon=' + CITIES[c].center[0], { signal: ctl.signal });
+        const j = await res.json();
+        if (ctl !== sgCtl || $('q').value.trim() !== q) return;
+        const key = x => (x.label + '|' + (x.sub || '')).toLowerCase();
+        const seen = new Set(SG.map(key));
+        const addr = (j.features || []).map(f => {
+          const pr = f.properties || {}, [lng, lat] = f.geometry.coordinates;
+          const via = [pr.street, pr.housenumber].filter(Boolean).join(' ');
+          const label = pr.name || via;
+          const sub = [...new Set([pr.name ? via : '', pr.district || pr.locality, pr.city || pr.county].filter(Boolean))].join(', ');
+          return label ? { kind: 'addr', ico: 'pin', label, sub, lat, lng, qui: pr.city === CITIES[c].nome } : null;
+        }).filter(x => x && !seen.has(key(x)) && seen.add(key(x)))
+          .sort((a, b) => b.qui - a.qui);  // prima gli indirizzi dentro la città, poi i comuni intorno
+        SG = [...SG, ...addr].slice(0, 8);
+        drawSugg();
+      } catch (e) { /* senza rete restano parcheggi e recenti; Invio usa comunque la ricerca normale */ }
+    }, 250);
+  }
+  function pickSugg(i) {
+    const x = SG[i];
+    if (!x) return;
+    closeSugg();
+    if (x.kind === 'clear') { RECENT = []; store('pf-recent'); toast('Ricerche recenti cancellate.'); return; }
+    $('q').value = x.label; $('clear').hidden = false; $('q').blur();
+    if (x.kind === 'park') { renderPark(x.i); focus([[PARKS[x.i].lng, PARKS[x.i].lat]]); if (isMobile()) setSnap('half'); return; }
+    remember(x);
+    showNear({ lat: x.lat, lng: x.lng, label: x.label, kind: 'search' });
+  }
+  $('q').addEventListener('focus', suggest);
+  let sgPress = false;  // dito appoggiato su un suggerimento: non chiudere la lista perché la tastiera si abbassa
+  $('q').addEventListener('blur', () => setTimeout(() => { if (!sgPress && document.activeElement !== $('q')) closeSugg(); }, 150));
+  // Frecce su e giù tra i suggerimenti (si torna alla casella dopo l'ultimo), Invio sceglie, Esc chiude.
+  $('q').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeSugg(); return; }
+    if (!SG.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); sgAct = sgAct === SG.length - 1 ? -1 : sgAct + 1; drawSugg(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sgAct = sgAct === -1 ? SG.length - 1 : sgAct - 1; drawSugg(); }
+    else if (e.key === 'Enter' && sgAct >= 0) { e.preventDefault(); pickSugg(sgAct); }
+  });
+  // Il tocco su un suggerimento non deve togliere il fuoco alla casella prima del click.
+  $('sugg').addEventListener('pointerdown', e => { sgPress = true; e.preventDefault(); });
+  $('sugg').addEventListener('pointercancel', () => { sgPress = false; });
+  $('sugg').addEventListener('click', e => { sgPress = false; const li = e.target.closest('[data-sg]'); if (li) pickSugg(+li.dataset.sg); });
+  $('search').addEventListener('submit', () => closeSugg(), true);
+  $('q').addEventListener('input', () => { $('clear').hidden = !$('q').value; suggest(); });
   $('clear').addEventListener('click', () => {
     $('q').value = ''; $('clear').hidden = true;
     origin = null; if (destMarker) { destMarker.remove(); destMarker = null; }

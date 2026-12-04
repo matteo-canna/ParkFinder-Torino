@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { distance, fmtDist, posti, ago, easter, holidayName, romeParts, fromRome, ZTL_TO, paidNowTo, tariffeTo, MI_RULES, areaActive, ZTL_BO, varcoActive,
-  stimaFrom, parsePrice, bestSlot, slotLabel } from '../assets/logic.js';
+  stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from '../assets/logic.js';
 
 test('Pasqua e Pasquetta', () => {
   assert.equal(easter(2026).toISOString().slice(0, 10), '2026-04-05');
@@ -97,4 +97,41 @@ test('orario migliore dallo storico', () => {
   assert.equal(bestSlot(slots, 30).slot, 31);  // la 32 ha troppe poche rilevazioni
   assert.equal(slotLabel(31), '15:30');
   assert.equal(bestSlot([], 30), null);
+});
+
+test('prezzo con "Euro" davanti e ore nel testo', () => {
+  assert.equal(parsePrice('Euro 2,50 prima ora o frazione Intera giornata (06.30 - 21.00) € 5,00'), 2.5);
+  assert.equal(parsePrice('€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte'), 1);
+});
+
+test('orari di apertura dal testo dei gestori', () => {
+  const aperto = (t, d, m, ieri) => apertoOra(parseOrario(t), d, m, ieri);
+  assert.deepEqual(parseOrario('24/24h'), { h24: true });
+  assert.deepEqual(parseOrario('Aperto 24 ore su 24'), { h24: true });
+  assert.equal(parseOrario('Cassa con personale'), null);
+  // Lun–sab, domenica e festivi (d = 0) chiuso
+  const na1 = 'lunedì – sabato 6.30 – 24.00 domenica e festivi chiuso';
+  assert.equal(aperto(na1, 1, 600), true);
+  assert.equal(aperto(na1, 0, 600), false);
+  assert.equal(aperto(na1, 1, 300), false);
+  // Gli orari "solo abbonati" non valgono per tutti
+  assert.equal(aperto('lunedì - sabato 6.00 - 24.00 domenica e festivi chiuso; per abbonati H24.', 0, 600), false);
+  assert.equal(aperto('lunedì - sabato 6.30 - 24.00 (domenica chiuso) (aperto solo abbonati H24)', 0, 600), false);
+  // Dopo mezzanotte: venerdì e sabato fino alle 2 (domenica 1:00 = ancora sabato sera)
+  const na12 = 'Dal Lunedì al Giovedì 6.00 – 24.00 Venerdì e Sabato 6.00 – 02.00 Domenica e festivi chiuso';
+  assert.equal(aperto(na12, 0, 60, 6), true);
+  assert.equal(aperto(na12, 0, 600, 6), false);
+  assert.equal(aperto(na12, 5, 60, 4), false);
+  // "giorno successivo" non è giovedì
+  const na18 = 'Dal Lunedì al Giovedì e Domenica apertura dalle 07:20 -:- 01:00 del giorno successivo. Venerdì e Sabato apertura dalle 07:20 -:- 02:00 del giorno successivo';
+  assert.deepEqual(parseOrario(na18).regole.map(r => r.giorni), [[0, 1, 2, 3, 4], [5, 6]]);
+  // Sabato mattina sì, pomeriggio no
+  const na9 = 'Lunedi - Venerdi 07:00 20:00 ( Festivi esclusi ); Sabato 07:00 13:00 ( Festivi esclusi )';
+  assert.equal(aperto(na9, 6, 720), true);
+  assert.equal(aperto(na9, 6, 840), false);
+  // Giorni scritti dopo l'orario, e "chiuso sabato…" dopo l'orario
+  assert.equal(aperto('06:00 20:00 tutti i giorni', 0, 600), true);
+  assert.equal(aperto('da lunedì a venerdì 6.00 - 20.00 chiuso sabato, domenica e festivi', 6, 600), false);
+  // Senza giorni: tutti i giorni (Milano ATM)
+  assert.equal(aperto('Aperto 5:30–1:00 (festivi dalle 6:00)', 3, 30, 2), true);
 });

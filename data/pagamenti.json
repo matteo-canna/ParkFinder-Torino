@@ -86,7 +86,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/407-azegliogalilei",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "5": {
       "gestore": "APCOA",
@@ -128,7 +130,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/423-nizzacarducci",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "10": {
       "gestore": "GTT",
@@ -137,7 +141,9 @@
         "telepass"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/424-palagiust",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "11": {
       "gestore": "APCOA",
@@ -156,7 +162,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/431-santostefano",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 2,00/ora di giorno (7:30–20), € 1,60/ora di notte e nei festivi, € 14,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "13": {
       "gestore": "GTT",
@@ -165,7 +173,9 @@
         "telepass"
       ],
       "note": "Con il biglietto si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/426-reumberto"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/426-reumberto",
+      "tariffa": "€ 2,00/ora di giorno (7:30–20), € 1,60/ora di notte e nei festivi, € 14,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "14": {
       "gestore": "GTT",
@@ -173,7 +183,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/428-san-carlo",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 2,00/ora dalle 8 alle 23, € 1,40/ora dalle 23 alle 8",
+      "orario": "Aperto 24 ore su 24"
     },
     "15": {
       "gestore": "GTT",
@@ -181,7 +193,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/439-xxmiglia",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "16": {
       "gestore": "GTT",
@@ -189,7 +203,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/419-fontanesi",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata, € 2,00 tutta la notte (20–7:30)",
+      "orario": "Aperto 24 ore su 24"
     },
     "17": {
       "gestore": "GTT",
@@ -202,7 +218,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/436-valdofusi",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 2,00/ora di giorno (7:30–20), € 1,60/ora di notte e nei festivi, € 14,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "19": {
       "gestore": "APCOA",
@@ -221,7 +239,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/1630-caio-mario",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 0,50/ora, 24 ore su 24 (Park&Ride: € 5,50 al giorno con i mezzi GTT inclusi)",
+      "orario": "Aperto 24 ore su 24"
     },
     "24": {
       "gestore": "GTT",
@@ -237,7 +257,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/422-molinette",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "27": {
       "gestore": "GTT",
@@ -245,7 +267,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/432-sofia",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 0,50/ora, 24 ore su 24",
+      "orario": "Aperto 24 ore su 24"
     },
     "28": {
       "gestore": "GTT",
@@ -253,7 +277,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/434-stura",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 0,50/ora, 24 ore su 24",
+      "orario": "Aperto 24 ore su 24"
     },
     "30": {
       "gestore": "Parcheggi Italia",
@@ -272,7 +298,9 @@
       "metodi": [],
       "strada": true,
       "note": "Gestito per ora con i parcometri: si paga come nelle strisce blu, a pagamento dalle 8:00 alle 19:30.",
-      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/435-v-padiglione"
+      "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/435-v-padiglione",
+      "tariffa": "€ 1,00/ora (tariffa promozionale)",
+      "orario": "Aperto 24 ore su 24"
     },
     "32": {
       "gestore": "APCOA",
@@ -295,7 +323,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/408-bacigalupo",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "47": {
       "gestore": "GTT",
@@ -303,7 +333,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/409-bixio",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata, € 2,00 tutta la notte (20–7:30)",
+      "orario": "Aperto 24 ore su 24"
     },
     "48": {
       "gestore": "GTT",
@@ -311,7 +343,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/438-venchi-unica",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 0,50/ora, 24 ore su 24",
+      "orario": "Aperto 24 ore su 24"
     },
     "50": {
       "gestore": "GTT",
@@ -351,7 +385,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/4183-ancona",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,20/ora (€ 0,60 la mezz'ora), weekend da venerdì 18 a lunedì 8: € 5,00",
+      "orario": "Aperto 24 ore su 24"
     },
     "54": {
       "gestore": "APCOA",
@@ -380,7 +416,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/4970-monti",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "57": {
       "gestore": "APCOA",
@@ -400,7 +438,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/3139-richelmy",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "60": {
       "gestore": "GTT",
@@ -408,7 +448,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/10701-lancia",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "66": {
       "gestore": "GTT",
@@ -416,7 +458,9 @@
         "cassa"
       ],
       "url": "https://www.gtt.to.it/cms/parcheggi/31-barriera/rotazione/12675-pal-nuoto",
-      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare."
+      "note": "Si paga alla cassa automatica prima di tornare all'auto: dal pagamento ci sono 15 minuti per uscire. Quali monete e carte accetta la cassa: GTT non lo indica, da verificare.",
+      "tariffa": "€ 1,00/ora di giorno (7:30–20), € 0,80/ora di notte e nei festivi, € 7,00 la giornata",
+      "orario": "Aperto 24 ore su 24"
     },
     "mi-atm-bisceglie": {
       "gestore": "ATM",
@@ -425,7 +469,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, con la tessera ritirata all'ingresso. Aperto 5:30–1:00 (festivi dalle 6:00).",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/Bisceglie.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/Bisceglie.aspx",
+      "orario": "Aperto 5:30–1:00 (festivi dalle 6:00)"
     },
     "mi-atm-caterina": {
       "gestore": "ATM",
@@ -434,7 +479,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, con la tessera ritirata all'ingresso. Aperto 5:30–1:00 (festivi dalle 6:00).",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/CaterinaForli.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/CaterinaForli.aspx",
+      "orario": "Aperto 5:30–1:00 (festivi dalle 6:00)"
     },
     "mi-atm-lampugnano": {
       "gestore": "ATM",
@@ -443,7 +489,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, con la tessera ritirata all'ingresso. Aperto 5:30–1:00 (festivi dalle 6:00).",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/Lampugnano.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/Lampugnano.aspx",
+      "orario": "Aperto 5:30–1:00 (festivi dalle 6:00)"
     },
     "mi-atm-gobba": {
       "gestore": "ATM",
@@ -452,7 +499,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, con la tessera ritirata all'ingresso. Aperto 5:30–1:00 (festivi dalle 6:00).",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/CascinaGobba.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/CascinaGobba.aspx",
+      "orario": "Aperto 5:30–1:00 (festivi dalle 6:00)"
     },
     "mi-atm-famagosta": {
       "gestore": "ATM",
@@ -461,7 +509,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, con la tessera ritirata all'ingresso. Aperto 5:30–1:00 (festivi dalle 6:00).",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/Famagosta.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/Famagosta.aspx",
+      "orario": "Aperto 5:30–1:00 (festivi dalle 6:00)"
     },
     "mi-atm-maciachini": {
       "gestore": "ATM",
@@ -470,7 +519,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, con la tessera ritirata all'ingresso. Aperto 5:30–1:00 (festivi dalle 6:00).",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/Maciachini.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/Maciachini.aspx",
+      "orario": "Aperto 5:30–1:00 (festivi dalle 6:00)"
     },
     "mi-atm-sandonato": {
       "gestore": "ATM",
@@ -479,7 +529,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, con la tessera ritirata all'ingresso. Aperto 5:30–1:00 (festivi dalle 6:00).",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/SanDonatoEmilia.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/SanDonatoEmilia.aspx",
+      "orario": "Aperto 5:30–1:00 (festivi dalle 6:00)"
     },
     "mi-atm-rogoredo": {
       "gestore": "ATM",
@@ -488,7 +539,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, con la tessera ritirata all'ingresso. Aperto 5:30–1:00 (festivi dalle 6:00).",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/rogoredo.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/rogoredo.aspx",
+      "orario": "Aperto 5:30–1:00 (festivi dalle 6:00)"
     },
     "mi-atm-molinodorino": {
       "gestore": "ATM",
@@ -497,7 +549,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, con la tessera ritirata all'ingresso. Aperto 5:30–1:00 (festivi dalle 6:00).",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/MolinoDorino.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/MolinoDorino.aspx",
+      "orario": "Aperto 5:30–1:00 (festivi dalle 6:00)"
     },
     "mi-atm-abbiategrasso": {
       "gestore": "ATM",
@@ -506,7 +559,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, inserendo la targa. Aperto 24 ore su 24.",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/abbiategrasso.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/abbiategrasso.aspx",
+      "orario": "Aperto 24 ore su 24"
     },
     "mi-atm-bovio": {
       "gestore": "ATM",
@@ -515,7 +569,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, inserendo la targa. Aperto 24 ore su 24.",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/Bovio.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/Bovio.aspx",
+      "orario": "Aperto 24 ore su 24"
     },
     "mi-atm-forlanini": {
       "gestore": "ATM",
@@ -524,7 +579,8 @@
       ],
       "tariffa": "Fino a 5 h 1,50 € · 5–10 h 2 € · 10–15 h 2,50 € · 15–19 h 4 € · 19–24 h 7,50 €",
       "note": "Si paga alle casse automatiche prima di uscire, inserendo la targa. Aperto 24 ore su 24.",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/forlanini.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/forlanini.aspx",
+      "orario": "Aperto 24 ore su 24"
     },
     "mi-atm-cassiodoro": {
       "gestore": "ATM",
@@ -544,7 +600,8 @@
       ],
       "tariffa": "2 € l'ora fino a 8 ore (16 €); 9 ore 17,50 €",
       "note": "All'uscita con carta, telefono o orologio smart; in alternativa all'Info Park con il biglietto ritirato all'ingresso. Aperto 24 ore su 24.",
-      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/vittorpisani.aspx"
+      "url": "https://www.atm.it/it/AltriServizi/Auto/Pagine/vittorpisani.aspx",
+      "orario": "Aperto 24 ore su 24"
     },
     "mi-atm-cologno": {
       "gestore": "ATM",
@@ -737,7 +794,8 @@
       ],
       "tariffa": "Prima ora non frazionabile: € 4,00",
       "note": "Aperto 24/24h. Piazza della Stazione, 13 50123 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-13": {
       "gestore": "Firenze Parcheggi",
@@ -749,7 +807,8 @@
       ],
       "tariffa": "La prima ora non frazionabile: € 1,00",
       "note": "Aperto 24/24h. Via Virgilio 4 50127 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-11": {
       "gestore": "Firenze Parcheggi",
@@ -761,7 +820,8 @@
       ],
       "tariffa": "Dalle ore 00:00 alle ore 12:30 ogni 30 minuti o frazione: € 0,50",
       "note": "Aperto 24/24h. Viale Gaetano Pieraccini, 4 50139 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-2": {
       "gestore": "Firenze Parcheggi",
@@ -773,7 +833,8 @@
       ],
       "tariffa": "Dalle ore 00:00 alle ore 12:30 ogni 30 minuti o frazione: € 0,50",
       "note": "Aperto 24/24h. Viale Gaetano Pieraccini, 24 50139 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-10": {
       "gestore": "Firenze Parcheggi",
@@ -785,7 +846,8 @@
       ],
       "tariffa": "La prima ora non frazionabile: € 3,00",
       "note": "Aperto 24/24h. Piazza della Calza 50125 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-9": {
       "gestore": "Firenze Parcheggi",
@@ -797,7 +859,8 @@
       ],
       "tariffa": "La prima ora non frazionabile: € 2,00",
       "note": "Aperto 24/24h. Via Gabbuggiani, 2/4 50126 Firenze - nei pressi del Teatro del Maggio Musicale Fiorentino. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-3": {
       "gestore": "Firenze Parcheggi",
@@ -809,7 +872,8 @@
       ],
       "tariffa": "Ogni ora non frazionabile: € 2,00",
       "note": "Aperto 24/24h. Fortezza da Basso, Piazzale Caduti nei Lager 50129 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-5": {
       "gestore": "Firenze Parcheggi",
@@ -821,7 +885,8 @@
       ],
       "tariffa": "Dalle ore 8.00 alle ore 20.00 ogni ora non frazionabile: € 2,00",
       "note": "Aperto 24/24h. Piazza Alberti, 46 50136 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-7": {
       "gestore": "Firenze Parcheggi",
@@ -833,7 +898,8 @@
       ],
       "tariffa": "La prima ora non frazionabile: € 2,00",
       "note": "Aperto 24/24h. Via del Ponte Rosso, 4 50129 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-8": {
       "gestore": "Firenze Parcheggi",
@@ -845,7 +911,8 @@
       ],
       "tariffa": "Ogni ora non frazionabile: € 2,00",
       "note": "Aperto 24/24h. Viale Amendola, 7 50121 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-6": {
       "gestore": "Firenze Parcheggi",
@@ -857,7 +924,8 @@
       ],
       "tariffa": "Dalle ore 07:00 alle ore 14:00 la prima ora o frazione, non frazionabile: € 2,00",
       "note": "Aperto 24/24h. Piazza Annigoni, 9 50122 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-4": {
       "gestore": "Firenze Parcheggi",
@@ -869,7 +937,8 @@
       ],
       "tariffa": "Ogni ora non frazionabile: € 2,00",
       "note": "Aperto 24/24h. Piazzale Montelungo, 2 50129 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "fi-999": {
       "gestore": "Firenze Parcheggi",
@@ -881,7 +950,8 @@
       ],
       "tariffa": "Dal Lun al Sab dalle ore 07:00 alle ore 14:00 la prima ora o frazione: € 2,80",
       "note": "Aperto 24/24h. Piazza del Mercato Centrale, 1 50121 Firenze. Alla cassa automatica contanti o carte; all'uscita anche carta direttamente alla colonnina. Telepass, UnipolMove e Bmove funzionano dove l'ingresso legge la targa; con Bmove la tariffa è un po' più bassa.",
-      "url": "https://www.fipark.com/f-a-q-domande-frequenti/"
+      "url": "https://www.fipark.com/f-a-q-domande-frequenti/",
+      "orario": "24/24h"
     },
     "bo-fiera-manifattura": {
       "gestore": null,
@@ -1327,7 +1397,8 @@
       ],
       "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (06.30 - 21.00 lun. – sabato) € 5,00",
       "note": "Orario: lunedì – sabato 6.30 – 24.00 domenica e festivi chiuso. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "lunedì – sabato 6.30 – 24.00 domenica e festivi chiuso"
     },
     "na-2": {
       "gestore": "ANM",
@@ -1336,7 +1407,8 @@
       ],
       "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (06.30 - 21.00 lun. – sabato) € 5,00",
       "note": "Orario: lunedì – sabato 6.30 – 24.00 domenica e festivi chiuso. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "lunedì – sabato 6.30 – 24.00 domenica e festivi chiuso"
     },
     "na-3": {
       "gestore": "ANM",
@@ -1345,7 +1417,8 @@
       ],
       "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (lun. – ven. 06.30 - 20.00; sabato 6.30 – 13.30) € 5,00",
       "note": "Orario: Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi ). Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi )"
     },
     "na-4": {
       "gestore": "ANM",
@@ -1354,7 +1427,8 @@
       ],
       "tariffa": "Euro 2,50 prima ora o frazione",
       "note": "Orario: Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi ). Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi )"
     },
     "na-5": {
       "gestore": "ANM",
@@ -1363,7 +1437,8 @@
       ],
       "tariffa": "solo abbonati",
       "note": "Orario: Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi ). Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi )"
     },
     "na-6": {
       "gestore": "ANM",
@@ -1372,7 +1447,8 @@
       ],
       "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (lun. – ven. 06.30 - 20.00; sabato 6.30 – 13.30) € 5,00",
       "note": "Orario: lunedì – venerdì 6.30 - 20.00; sabato 6.30 – 13.30 domenica e festivi chiuso. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "lunedì – venerdì 6.30 - 20.00; sabato 6.30 – 13.30 domenica e festivi chiuso"
     },
     "na-7": {
       "gestore": "ANM",
@@ -1381,7 +1457,8 @@
       ],
       "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (lun. – ven. 06.30 - 20.00; sabato 6.30 – 13.30) € 5,00",
       "note": "Orario: lunedì – venerdì 6.30 - 20.00; sabato 6.30 – 13.30 domenica e festivi chiuso. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "lunedì – venerdì 6.30 - 20.00; sabato 6.30 – 13.30 domenica e festivi chiuso"
     },
     "na-8": {
       "gestore": "ANM",
@@ -1390,7 +1467,8 @@
       ],
       "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (06.30 - 21.00 lun. – sabato) € 5,00",
       "note": "Orario: Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi ). Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi )"
     },
     "na-9": {
       "gestore": "ANM",
@@ -1399,7 +1477,8 @@
       ],
       "tariffa": "Euro 2,00 prima ora o frazione Intera giornata (lun. – ven. 07.00 - 20.00; sabato 7.00 – 13.30) € 6,00",
       "note": "Orario: Lunedi - Venerdi 07:00 20:00 ( Festivi esclusi ); Sabato 07:00 13:00 ( Festivi esclusi ). Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "Lunedi - Venerdi 07:00 20:00 ( Festivi esclusi ); Sabato 07:00 13:00 ( Festivi esclusi )"
     },
     "na-10": {
       "gestore": "ANM",
@@ -1408,7 +1487,8 @@
       ],
       "tariffa": "€ 1,00 ora e frazione; ° 3,00 da minimo di 3 a max 7 ore di sosta; € 4,00 intera giornata;° 5,00 notturno",
       "note": "Orario: lunedì – sabato 6.00 – 21.00 domenica e festivi chiuso; tutti i giorni H24 per gli utenti in abbonamento. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "lunedì – sabato 6.00 – 21.00 domenica e festivi chiuso; tutti i giorni H24 per gli utenti in abbonamento"
     },
     "na-11": {
       "gestore": "ANM",
@@ -1417,7 +1497,8 @@
       ],
       "tariffa": "Euro 1,00 per la prima ora Euro 2 per le prime 4 ore Euro 3 per l'intera giornata (dalle ore 06.00 alle ore 21.00) Euro 5 dalle ore 21.00 alle ore 06.00 (tariffa applicata qualora non si ritirasse l'auto prima della chiusura del parcheggio)",
       "note": "Orario: Lunedi - sabato 06:30 21:30 ( Festivi esclusi ); H24 solo per utenti in abbonamento. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "Lunedi - sabato 06:30 21:30 ( Festivi esclusi ); H24 solo per utenti in abbonamento"
     },
     "na-12": {
       "gestore": "ANM",
@@ -1426,7 +1507,8 @@
       ],
       "tariffa": "Le prime 4 ore di sosta € 2,00; Intera giornata (dalle ore 06.00 alle 24.00) € 3,00; Tariffa notturna (dalle ore 24.00 alle 06.00) € 5,00",
       "note": "Orario: Dal Lunedì al Giovedì 6.00 – 24.00 Venerdì e Sabato 6.00 – 02.00 Domenica e festivi chiuso. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "Dal Lunedì al Giovedì 6.00 – 24.00 Venerdì e Sabato 6.00 – 02.00 Domenica e festivi chiuso"
     },
     "na-13": {
       "gestore": "ANM",
@@ -1435,7 +1517,8 @@
       ],
       "tariffa": "Dalle ore 6.00 alle ore 24.00: € 0,50/H e frazione (minimo di € 2,00 e massimo di € 5,00) Dalle ore 24.00 alle ore 06.00: tariffa unica di € 5,00",
       "note": "Orario: H24. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "H24"
     },
     "na-14": {
       "gestore": "ANM",
@@ -1444,7 +1527,8 @@
       ],
       "tariffa": "Euro 2,00 prime 4 ore di sosta Euro 0,50 per ora o frazione successiva",
       "note": "Orario: H24. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "H24"
     },
     "na-15": {
       "gestore": "ANM",
@@ -1453,7 +1537,8 @@
       ],
       "tariffa": "Euro 2,00 prime 4 ore di sosta Euro 0,50 per ora o frazione successiva",
       "note": "Orario: H24. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "H24"
     },
     "na-16": {
       "gestore": "ANM",
@@ -1462,7 +1547,8 @@
       ],
       "tariffa": "Le prime 4 ore di sosta € 2,00; Intera giornata (dalle ore 06.00 alle 24.00) € 3,00; Tariffa notturna (dalle ore 24.00 alle 06.00) € 5,00",
       "note": "Orario: lunedì - sabato 6.30 - 24.00 (domenica chiuso) (aperto solo abbonati H24). Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "lunedì - sabato 6.30 - 24.00 (domenica chiuso) (aperto solo abbonati H24)"
     },
     "na-17": {
       "gestore": "ANM",
@@ -1471,7 +1557,8 @@
       ],
       "tariffa": "dalle 6.00 alle 21.00: € 1,00 per durata della sosta fino a 4 ore € 2,00 per durata della sosta superiore a 4 ore dalle 21.00 alle 06.00: 0,50 €/ora e frazione",
       "note": "Orario: lunedì - sabato 6.00 - 24.00 domenica e festivi chiuso; per abbonati H24. Parcheggio di struttura non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "lunedì - sabato 6.00 - 24.00 domenica e festivi chiuso; per abbonati H24"
     },
     "na-18": {
       "gestore": "ANM",
@@ -1480,7 +1567,8 @@
       ],
       "tariffa": "Euro 3,00/ora e frazione la prima ora Euro 2,50/ora e frazione successiva alla prima",
       "note": "Orario: Dal Lunedì al Giovedì e Domenica apertura dalle 07:20 -:- 01:00 del giorno successivo. Venerdì e Sabato apertura dalle 07:20 -:- 02:00 del giorno successivo.. Napoli parcheggiafacile include servizio di custodia. inoltre dei 120 posti, 80 sono riservati al comune.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "Dal Lunedì al Giovedì e Domenica apertura dalle 07:20 -:- 01:00 del giorno successivo. Venerdì e Sabato apertura dalle 07:20 -:- 02:00 del giorno successivo"
     },
     "na-19": {
       "gestore": "ANM",
@@ -1489,7 +1577,8 @@
       ],
       "tariffa": "Euro 1,50/ora e frazione la prima ora Euro 1,00/ora e frazione successiva alla prima",
       "note": "Orario: Feriali e festivi 7.20 – 20.20. Napoli parcheggiafacile non custodito.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "Feriali e festivi 7.20 – 20.20"
     },
     "na-20": {
       "gestore": "ANM",
@@ -1498,7 +1587,8 @@
       ],
       "tariffa": "Euro 3,00 prima ora o frazione Euro 2,50 per ora o frazione successiva Fascia oraria 22.30 -08.00 1,5 all'ora fino ad un max di 10,00 Tariffa moto Euro 1,00 ora e frazione",
       "note": "Orario: Feriali e festivi 7.20 - 20.20. Napoli parcheggiafacile include servizio di custodia.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "Feriali e festivi 7.20 - 20.20"
     },
     "na-21": {
       "gestore": "ANM",
@@ -1507,7 +1597,8 @@
       ],
       "tariffa": "Euro 1,50 dalle 6.00 alle 20.00 - Euro 3.00 dalle 20.00 alle 6.00",
       "note": "Orario: da lunedì a venerdì 6.00 - 20.00 chiuso sabato, domenica e festivi. Area di sosta a raso regolamentata con stalli blu.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "da lunedì a venerdì 6.00 - 20.00 chiuso sabato, domenica e festivi"
     },
     "na-22": {
       "gestore": "ANM",
@@ -1516,7 +1607,8 @@
       ],
       "tariffa": "Euro 1,50 dalle 6.00 alle 20.00 - Euro 3.00 dalle 20.00 alle 6.00",
       "note": "Orario: feriale e festivo 6.00 - 20.00. Area di sosta a raso regolamentata con stalli blu.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "feriale e festivo 6.00 - 20.00"
     },
     "na-23": {
       "gestore": "ANM",
@@ -1525,7 +1617,8 @@
       ],
       "tariffa": "Euro 1,50 intera giornata",
       "note": "Orario: 06:00 20:00 tutti i giorni. Area di sosta a raso regolamentata con stalli blu.",
-      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita",
+      "orario": "06:00 20:00 tutti i giorni"
     },
     "tn-9": {
       "gestore": "Comune di Trento",

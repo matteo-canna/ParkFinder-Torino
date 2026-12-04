@@ -154,9 +154,60 @@ export function stimaFrom(pt, liveParks) {
 export function parsePrice(t) {
   if (!t) return null;
   if (/gratuit|gratis|free/i.test(t)) return 0;
-  // Solo numeri attaccati al simbolo dell'euro ("€ 2,80" o "1,50 €"), non le ore o le date.
-  const m = /€\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*(?:€|euro)/i.exec(t.replace(/\s+/g, ' '));
+  // Il primo importo attaccato all'euro ("€ 2,80", "Euro 2,50" o "1,50 €"), non le ore o le date.
+  const m = /(?:€|euro)\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*(?:€|euro)/i.exec(t.replace(/\s+/g, ' '));
   return m ? parseFloat((m[1] || m[2]).replace(',', '.')) : null;
+}
+
+// ---------- Orari di apertura dei parcheggi ----------
+// Dal testo libero dei gestori ("lunedì – sabato 6.30 – 24.00 domenica e festivi chiuso", "H24", "24/24h")
+// a { h24 } oppure { regole: [{ giorni: [0-6], da, a }] } (minuti; a > 1440 = dopo mezzanotte). null = non capito:
+// meglio "non so" che dire chiuso un parcheggio aperto. I festivi contano come domenica (vedi romeParts).
+const GG = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+// Nomi interi o abbreviati, mai l'inizio di altre parole ("giorno" non è giovedì, "marzo" non è martedì).
+const DAY = '(lun(?:edi)?|mar(?:tedi)?|mer(?:coledi)?|gio(?:vedi)?|ven(?:erdi)?|sab(?:ato)?|dom(?:enica)?)\\b';
+const gi = w => GG.indexOf(w.slice(0, 3));
+function giorniDi(spec) {
+  if (/tutti i giorni|ferial\w* e festiv\w*|sempre/.test(spec)) return [0, 1, 2, 3, 4, 5, 6];
+  const s = new Set();
+  const rest = spec.replace(new RegExp('(?:\\bdal?\\s+)?\\b' + DAY + '\\s*(?:-|\\bal?\\b)\\s*' + DAY, 'g'), (x, a, b) => {
+    for (let i = gi(a); ; i = (i + 1) % 7) { s.add(i); if (i === gi(b)) break; }
+    return ' ';
+  });
+  for (const m of rest.matchAll(new RegExp('\\b' + DAY, 'g'))) s.add(gi(m[1]));
+  if (!s.size && /\bferial/.test(spec)) [1, 2, 3, 4, 5, 6].forEach(i => s.add(i));
+  return [...s].sort();
+}
+export function parseOrario(t) {
+  if (!t) return null;
+  const s = t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/(\d{1,2})\.(\d{2})/g, '$1:$2').replace(/-:-|[–—]/g, '-')                 // prima le ore: dopo, il punto separa solo le frasi
+    .replace(/\([^)]*abbonat[^)]*\)/g, ' ').replace(/[;,.][^;.]*abbonat[^;.]*/g, ' ')   // "H24 per gli abbonati" non vale per tutti
+    .replace(new RegExp('(?:\\b' + DAY + '|festiv\\w*)(?:\\s*(?:,|\\be\\b)\\s*(?:\\b' + DAY + '|festiv\\w*))*\\s+chius\\w*', 'g'), ' ')
+    .replace(/chius\w*[^;]*/g, ' ');                                                   // "domenica e festivi chiuso", "chiuso sabato…"
+  const R = /(\d{1,2}):(\d{2})\s*(?:-|\balle\b|\ba\b)?\s*(\d{1,2}):(\d{2})/g;
+  const ranges = [...s.matchAll(R)];
+  if (!ranges.length) return /\bh ?24\b|\b24 ?\/ ?24|\b24 ore\b|\b24 ?h\b|sempre aperto/.test(s) ? { h24: true } : null;
+  const regole = [];
+  for (let i = 0; i < ranges.length; i++) {
+    const r = ranges[i], fine = r.index + r[0].length;
+    let g = giorniDi(s.slice(i ? ranges[i - 1].index + ranges[i - 1][0].length : 0, r.index));
+    if (!g.length) g = giorniDi(s.slice(fine, i + 1 < ranges.length ? ranges[i + 1].index : s.length));
+    if (!g.length) { if (ranges.length > 1) return null; g = [0, 1, 2, 3, 4, 5, 6]; }
+    const da = +r[1] * 60 + +r[2];
+    let a = +r[3] * 60 + +r[4];
+    if (a <= da) a += 1440;
+    if (da >= 1440 || a > 2880) return null;
+    regole.push({ giorni: g, da, a });
+  }
+  return { regole };
+}
+// true = aperto, false = chiuso, null = orario sconosciuto. ieri = giorno di ieri (per le aperture dopo mezzanotte).
+export function apertoOra(o, d, m, ieri) {
+  if (!o) return null;
+  if (o.h24) return true;
+  return o.regole.some(r => (r.giorni.includes(d) && m >= r.da && m < Math.min(r.a, 1440)) ||
+    (ieri != null && r.giorni.includes(ieri) && r.a > 1440 && m < r.a - 1440));
 }
 
 // ---------- Orario migliore ----------

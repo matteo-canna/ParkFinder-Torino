@@ -53,7 +53,7 @@ for f in fi['features']:
               'note': 'Aperto ' + (p.get('orario_apertura') or '?') + '. ' + (p.get('indirizzo') or '') + '. '
                       'Alla cassa automatica contanti o carte; all\'uscita anche carta direttamente alla colonnina. '
                       'Telepass, UnipolMove e Bmove funzionano dove l\'ingresso legge la targa; con Bmove la tariffa è un po\' più bassa.',
-              'url': pay['gestori']['Firenze Parcheggi']['url']}
+              'url': pay['gestori']['Firenze Parcheggi']['url'], 'orario': p.get('orario_apertura')}
 save('firenze', parks)
 
 # --- Bologna: parcheggi pubblici del Comune; 3 con posti liberi in diretta ---
@@ -148,7 +148,8 @@ for i, r in enumerate(csv.DictReader(io.StringIO(t), delimiter=';')):
     parks.append({'id': pid, 'nome': r['Denominazione'].strip(), 'posti': int(r['Posti auto']), 'lat': round(lat, 6), 'lng': round(lng, 6)})
     metodo = 'parcometro' if 'parcometro' in r['Pagamento '].lower() else 'cassa'
     P[pid] = {'gestore': 'ANM', 'metodi': [metodo], 'tariffa': ' '.join(r['Tariffa'].split()),
-              'note': 'Orario: ' + ' '.join(r['Orario'].split()) + '. ' + r['Tipologia'].strip().capitalize() + '.', 'url': pay['gestori']['ANM']['url']}
+              'note': 'Orario: ' + ' '.join(r['Orario'].split()) + '. ' + r['Tipologia'].strip().capitalize() + '.', 'url': pay['gestori']['ANM']['url'],
+              'orario': ' '.join(r['Orario'].split())}  # testo libero: l'app lo legge con parseOrario (logic.js)
 save('napoli', parks)
 
 # --- Trento: parcheggi di attestamento e scambio (EPSG:25832) ---
