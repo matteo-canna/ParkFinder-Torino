@@ -122,7 +122,42 @@
         map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:it'], ['get', 'name'], ['get', 'name:latin']]);
       }
     });
+    if (dark) softenDark();
   });
+
+  // Il tema scuro di OpenFreeMap è quasi nero e i nomi delle vie hanno contrasto 2,3:1.
+  // Lo schiarisco: fondo grigio ardesia, strade visibili, nomi chiari con alone scuro.
+  function softenDark() {
+    const set = (id, prop, val) => { if (map.getLayer(id)) { try { map.setPaintProperty(id, prop, val); } catch (e) { /* stile cambiato */ } } };
+    const BG = '#1f2937';
+    set('background', 'background-color', BG);
+    set('landuse_residential', 'fill-color', '#243041');
+    set('landcover_ice_shelf', 'fill-color', BG);
+    set('landcover_wood', 'fill-color', '#1f3a2e');
+    set('landuse_park', 'fill-color', '#1f3a2e');
+    set('water', 'fill-color', '#1b3a5c');
+    set('waterway', 'line-color', '#1b3a5c');
+    set('building', 'fill-color', '#2b3748');
+    set('building', 'fill-outline-color', '#364456');
+    set('road_area_pier', 'fill-color', BG);
+    set('road_pier', 'line-color', BG);
+    set('highway_path', 'line-color', '#3a4658');
+    set('highway_minor', 'line-color', '#46536a');
+    set('highway_major_casing', 'line-color', '#5b6880');
+    set('highway_major_inner', 'line-color', '#4b586e');
+    set('highway_major_subtle', 'line-color', '#4b586e');
+    set('highway_motorway_casing', 'line-color', '#6b7891');
+    set('highway_motorway_inner', 'line-color', '#5a6780');
+    set('highway_motorway_subtle', 'line-color', '#46536a');
+    ['railway', 'railway_minor', 'railway_transit'].forEach(id => set(id, 'line-color', '#4b5563'));
+    ['railway_dashline', 'railway_minor_dashline', 'railway_transit_dashline'].forEach(id => set(id, 'line-color', BG));
+    map.getStyle().layers.filter(l => l.type === 'symbol').forEach(l => {
+      const street = l.id.startsWith('highway_name');
+      set(l.id, 'text-color', street ? '#cbd5e1' : '#e5e7eb');
+      set(l.id, 'text-halo-color', 'rgba(17, 24, 39, 0.9)');
+      set(l.id, 'text-halo-width', 1.4);
+    });
+  }
   // L'attribuzione compatta parte aperta: la chiudo per non coprire la mappa (resta il pulsante "i").
   map.once('idle', () => document.querySelectorAll('.maplibregl-compact-show').forEach(el => el.classList.remove('maplibregl-compact-show')));
   map.touchZoomRotate.disableRotation();
@@ -252,7 +287,7 @@
       : '<span class="tag ver">Verificato · sensori 5T</span>';
     const big = p.liberi == null
       ? '<div class="big"><b>' + p.posti + '</b><span>posti totali</span></div>'
-      : '<div class="big"><b style="color:' + LV_COLOR[lv] + '">' + p.liberi + '</b><span>posti liberi su ' + p.posti + '</span></div>' +
+      : '<div class="big"><b style="color:var(--' + (lv === 'vecchio' ? 'nd' : lv) + '-text)">' + p.liberi + '</b><span>posti liberi su ' + p.posti + '</span></div>' +
         '<div class="bar"><i style="width:' + Math.round(100 * p.liberi / p.posti) + '%;background:' + LV_COLOR[lv] + '"></i></div>';
     const facts = [['Tipo', 'Parcheggio in struttura']];
     if (LIVE_AT && p.liberi != null) facts.push(['Rilevato alle', fmtTime(LIVE_AT)]);
@@ -390,11 +425,13 @@
       fetch('data/ztl.geojson').then(r => r.json())
     ]);
     map.addSource('blu', { type: 'geojson', data: blu });
-    map.addLayer({ id: 'blu-fill', type: 'fill', source: 'blu', paint: { 'fill-color': '#2563eb', 'fill-opacity': dark ? 0.14 : 0.07 } });
-    map.addLayer({ id: 'blu-line', type: 'line', source: 'blu', paint: { 'line-color': '#2563eb', 'line-width': 1.5, 'line-opacity': 0.7 } });
+    // Nel tema scuro blu e rosso più chiari, altrimenti spariscono sul fondo.
+    const BLU = dark ? '#60a5fa' : '#2563eb', ROSSO = dark ? '#f87171' : '#dc2626';
+    map.addLayer({ id: 'blu-fill', type: 'fill', source: 'blu', paint: { 'fill-color': BLU, 'fill-opacity': dark ? 0.12 : 0.07 } });
+    map.addLayer({ id: 'blu-line', type: 'line', source: 'blu', paint: { 'line-color': BLU, 'line-width': 1.5, 'line-opacity': dark ? 0.8 : 0.7 } });
     map.addSource('ztl', { type: 'geojson', data: ztl });
-    map.addLayer({ id: 'ztl-fill', type: 'fill', source: 'ztl', paint: { 'fill-color': '#dc2626', 'fill-opacity': 0.05 } });
-    map.addLayer({ id: 'ztl-line', type: 'line', source: 'ztl', paint: { 'line-color': '#dc2626', 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
+    map.addLayer({ id: 'ztl-fill', type: 'fill', source: 'ztl', paint: { 'fill-color': ROSSO, 'fill-opacity': dark ? 0.07 : 0.05 } });
+    map.addLayer({ id: 'ztl-line', type: 'line', source: 'ztl', paint: { 'line-color': ROSSO, 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
   }
 
   // ---------- Ricerca e posizione ----------
