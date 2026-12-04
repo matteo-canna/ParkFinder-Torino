@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, tariffeTo, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=24';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=25';
 (() => {
   'use strict';
 
@@ -451,7 +451,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     const keep = refresh ? $('sheet-body').scrollTop : 0;
     $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big + alertHtml(p) +
       '<dl class="facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
-      estimateHtml(p) + navButtons(p.lat, p.lng) + atmAppHtml(p, pay) + parkPayHtml(p) +
+      estimateHtml(p) + trendHtml(p) + navButtons(p.lat, p.lng) + atmAppHtml(p, pay) + parkPayHtml(p) +
       '<p class="note">Posti: ' + esc(p.city === 'milano' ? SRC_PK_MI : p.city === 'torino' ? SRC_PK : CITIES[p.city].src) + '. Distanze in linea d\'aria.</p></div>';
     $('sheet-body').scrollTop = keep;
     // Aperta dall'utente: a metà schermo, così il parcheggio resta visibile sulla mappa.
@@ -473,6 +473,127 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     return head + '<dl class="facts">' + row('A quest\'ora', e.now) + row('Tra un\'ora', e.later) + '</dl>' +
       '<p class="note">Media dei posti liberi nello stesso giorno della settimana e alla stessa mezz\'ora, su ' + (ok(e.now) ? e.now.n : e.later.n) +
       ' rilevazioni. È una stima, non un dato in diretta; non distingue i festivi.</p>';
+  }
+  // ---------- Andamento (storico del ponte Cloudflare) ----------
+  // Ultime 24 ore (una rilevazione ogni 5 minuti) e, quando ci sono abbastanza dati, "di solito oggi" per mezz'ora
+  // con il momento migliore delle prossime 4 ore. Grafico a una serie: linea 2 px, area tenue, mirino al passaggio
+  // del dito o del mouse, frecce da tastiera, e la tabella con i numeri per chi non vede il grafico.
+  const TREND = new Map();   // id → { at, j }
+  const hm = t => new Date(t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+  const romeHour = t => +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Rome' }).format(new Date(t));
+  const niceMax = v => { const s = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000]; return s.find(x => x >= v) || Math.ceil(v / 1000) * 1000; };
+  // pts: [[x, y]]; ticks: [{ x, label }]; fmt(x) per il mirino; now: x da segnare con una linea verticale.
+  function lineChart({ pts, x0, x1, yMax, ticks, fmt, now, label, gap }) {
+    const W = 320, H = 132, L = 34, R = 34, T = 10, B = 22, pw = W - L - R, ph = H - T - B;
+    const X = x => L + (x - x0) / (x1 - x0) * pw, Y = y => T + ph - y / yMax * ph;
+    // Linea spezzata dove mancano dati (niente punti inventati).
+    const segs = []; let cur = [];
+    pts.forEach((q, i) => { if (i && q[0] - pts[i - 1][0] > gap) { segs.push(cur); cur = []; } cur.push(q); });
+    if (cur.length) segs.push(cur);
+    const d = segs.map(sg => 'M' + sg.map(q => X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('L')).join('');
+    const area = segs.filter(sg => sg.length > 1).map(sg => 'M' + X(sg[0][0]).toFixed(1) + ' ' + Y(0) + sg.map(q => 'L' + X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('') + 'L' + X(sg[sg.length - 1][0]).toFixed(1) + ' ' + Y(0) + 'Z').join('');
+    const yt = [0, yMax / 2, yMax];
+    const last = pts[pts.length - 1];
+    return '<div class="chart" tabindex="0" role="group" aria-label="' + esc(label) + '. Usa le frecce per leggere i valori." data-chart=\'' +
+      JSON.stringify({ pts, x0, x1, yMax, L, R, T, B, W, H }).replace(/'/g, '&#39;') + '\' data-fmt="' + fmt + '">' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' +
+      yt.map(v => '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="ax" x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + Math.round(v) + '</text>').join('') +
+      ticks.map(t => '<text class="ax" x="' + X(t.x).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + t.label + '</text>').join('') +
+      (now != null ? '<line class="now" x1="' + X(now).toFixed(1) + '" x2="' + X(now).toFixed(1) + '" y1="' + T + '" y2="' + (T + ph) + '"/>' : '') +
+      '<path class="area" d="' + area + '"/><path class="ln" d="' + d + '"/>' +
+      (last ? '<circle class="end" cx="' + X(last[0]).toFixed(1) + '" cy="' + Y(last[1]).toFixed(1) + '" r="4"/><text class="endv" x="' + (X(last[0]) + 7).toFixed(1) + '" y="' + (Y(last[1]) + 4).toFixed(1) + '">' + last[1] + '</text>' : '') +
+      '<line class="cross" y1="' + T + '" y2="' + (T + ph) + '" hidden/><circle class="cdot" r="4" hidden/></svg><div class="tip" hidden></div></div>';
+  }
+  // Mirino: segue il dito o il mouse e si aggancia alla rilevazione più vicina; le frecce fanno lo stesso da tastiera.
+  function chartShow(el, i) {
+    const c = JSON.parse(el.dataset.chart), q = c.pts[i];
+    if (!q) return;
+    const x = c.L + (q[0] - c.x0) / (c.x1 - c.x0) * (c.W - c.L - c.R), y = c.T + (c.H - c.T - c.B) - q[1] / c.yMax * (c.H - c.T - c.B);
+    const svg = el.querySelector('svg'), cr = svg.querySelector('.cross'), dot = svg.querySelector('.cdot'), tip = el.querySelector('.tip');
+    cr.setAttribute('x1', x); cr.setAttribute('x2', x); cr.removeAttribute('hidden');
+    dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.removeAttribute('hidden');
+    const when = el.dataset.fmt === 'slot' ? 'di solito alle ' + slotLabel(q[0]) : hm(q[0]);
+    tip.textContent = when + ' · ' + posti(q[1]);
+    tip.hidden = false;
+    const k = el.clientWidth / c.W;
+    tip.style.left = Math.min(Math.max(x * k - tip.offsetWidth / 2, 0), el.clientWidth - tip.offsetWidth) + 'px';
+    el.dataset.i = i;
+    $('sr-status').textContent = tip.textContent;
+  }
+  function chartHide(el) { el.querySelectorAll('.cross, .cdot').forEach(n => n.setAttribute('hidden', '')); el.querySelector('.tip').hidden = true; }
+  function chartNearest(el, clientX) {
+    const c = JSON.parse(el.dataset.chart), r = el.getBoundingClientRect();
+    const x = c.x0 + ((clientX - r.left) / r.width * c.W - c.L) / (c.W - c.L - c.R) * (c.x1 - c.x0);
+    let best = 0;
+    c.pts.forEach((q, i) => { if (Math.abs(q[0] - x) < Math.abs(c.pts[best][0] - x)) best = i; });
+    return best;
+  }
+  sheet.addEventListener('pointermove', e => { const el = e.target.closest('.chart'); if (el) chartShow(el, chartNearest(el, e.clientX)); });
+  sheet.addEventListener('pointerleave', e => { if (e.target.closest && e.target.closest('.chart')) chartHide(e.target.closest('.chart')); }, true);
+  sheet.addEventListener('keydown', e => {
+    const el = e.target.closest && e.target.closest('.chart');
+    if (!el) return;
+    const n = JSON.parse(el.dataset.chart).pts.length, i = el.dataset.i == null ? n - 1 : +el.dataset.i;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); chartShow(el, Math.max(0, Math.min(n - 1, i + (e.key === 'ArrowLeft' ? -1 : 1)))); }
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); chartShow(el, e.key === 'Home' ? 0 : n - 1); }
+    if (e.key === 'Escape') chartHide(el);
+  });
+  sheet.addEventListener('focusout', e => { if (e.target.classList && e.target.classList.contains('chart')) chartHide(e.target); });
+
+  function trendHtml(p) {
+    const src = CITIES[p.city].live;
+    if (!src || (src === 'bologna' && !p.live)) return '';
+    const t = TREND.get(p.id);
+    const head = '<h3 class="sec-title">' + icon('clock', 18) + 'Andamento</h3>';
+    if (!t) { loadTrend(p); return head + '<div id="trend"><p class="pay-note">Carico l\'andamento…</p></div>'; }
+    if (Date.now() - t.at > 5 * 60 * 1000) loadTrend(p);
+    if (t.err) return head + '<div id="trend"><p class="pay-note">Andamento non disponibile adesso.</p></div>';
+    return head + '<div id="trend">' + trendBody(p, t.j) + '</div>';
+  }
+  function trendBody(p, j) {
+    let html = '';
+    const now = Date.now(), from = now - 864e5;
+    const pts = (j.recent || []).filter(q => q[0] >= from && q[1] != null);
+    const yMax = niceMax(Math.max(p.posti || 0, ...pts.map(q => q[1]), 10));
+    if (pts.length >= 6) {
+      const ticks = [];
+      for (let h = Math.ceil(from / 36e5) * 36e5; h <= now; h += 36e5) if (romeHour(h) % 6 === 0) ticks.push({ x: h, label: romeHour(h) + ':00' });
+      const lo = pts.reduce((a, q) => q[1] < a[1] ? q : a, pts[0]), hi = pts.reduce((a, q) => q[1] > a[1] ? q : a, pts[0]);
+      const label = 'Posti liberi nelle ultime ' + Math.max(1, Math.round((now - pts[0][0]) / 36e5)) + ' ore: ora ' + pts[pts.length - 1][1] +
+        ', minimo ' + lo[1] + ' alle ' + hm(lo[0]) + ', massimo ' + hi[1] + ' alle ' + hm(hi[0]);
+      html += '<p class="chart-title">Posti liberi, ultime 24 ore</p>' + lineChart({ pts, x0: from, x1: now, yMax, ticks, fmt: 'time', label, gap: 20 * 60 * 1000 }) +
+        '<p class="note chart-sum">' + esc(label) + '.</p>';
+      // Tabella: l'ultima rilevazione di ogni ora, dalla più recente.
+      const perOra = new Map(); pts.forEach(q => perOra.set(Math.floor(q[0] / 36e5), q));
+      html += '<details class="chart-table"><summary>Vedi i numeri</summary><table><thead><tr><th scope="col">Ora</th><th scope="col">Posti liberi</th></tr></thead><tbody>' +
+        [...perOra.values()].reverse().map(q => '<tr><td>' + hm(q[0]) + '</td><td>' + q[1] + '</td></tr>').join('') + '</tbody></table></details>';
+    } else html += '<p class="pay-note">Sto ancora raccogliendo le rilevazioni di oggi: il grafico compare dopo circa mezz\'ora.</p>';
+    // Di solito oggi + momento migliore.
+    const oggi = romeNow(p.city), slot = Math.floor(oggi.m / 30);
+    const day = ((j.days || [])[oggi.d] || []).filter(x => x.n >= EST_MIN_N).sort((a, b) => a.slot - b.slot);
+    const nomeG = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'][oggi.d];
+    if (day.length >= 12) {
+      const best = bestSlot(day, slot, 4, EST_MIN_N);
+      html += '<p class="chart-title">Di solito di ' + nomeG + '</p>' +
+        lineChart({ pts: day.map(x => [x.slot, x.avg]), x0: 0, x1: 47, yMax, ticks: [0, 12, 24, 36].map(sx => ({ x: sx, label: slotLabel(sx) })),
+          fmt: 'slot', now: slot, label: 'Posti liberi medi di ' + nomeG + ' per mezz\'ora, linea verticale: adesso', gap: 1 });
+      html += best ? '<p class="pay-note best">' + (best.slot === slot ? 'Di solito adesso è il momento con più posti nelle prossime 4 ore'
+        : 'Nelle prossime 4 ore di solito ci sono più posti verso le <b>' + slotLabel(best.slot) + '</b>') + ' (circa ' + posti(best.avg) + ').</p>' : '';
+      html += '<p class="note">Media per mezz\'ora dei ' + nomeG + ' passati, con almeno ' + EST_MIN_N + ' rilevazioni. Stima, non dato in diretta.</p>';
+    } else html += '<p class="note">Il "di solito di ' + nomeG + '" e il momento migliore per arrivare compaiono dopo circa 2 settimane di rilevazioni.</p>';
+    return html;
+  }
+  async function loadTrend(p) {
+    const t = TREND.get(p.id);
+    if (t && t.loading) return;
+    TREND.set(p.id, Object.assign(t || { at: 0 }, { loading: true }));
+    try {
+      const r = await fetch(LIVE_URL + '/storico?id=' + encodeURIComponent(p.id));
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      TREND.set(p.id, { at: Date.now(), j: await r.json() });
+    } catch (e) { TREND.set(p.id, { at: Date.now(), err: true }); }
+    const t2 = TREND.get(p.id);
+    if (view === 'park' && PARKS[selected] === p && $('trend')) $('trend').innerHTML = t2.err ? '<p class="pay-note">Andamento non disponibile adesso.</p>' : trendBody(p, t2.j);
   }
   async function loadEstimates() {
     try {
@@ -675,7 +796,26 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     if (isMobile()) setSnap('half');
   }
 
-  function renderInfo() {
+  // Stato delle fonti: per ogni fonte in diretta se risponde, quanto è vecchio l'ultimo dato e quanti parcheggi hanno il numero.
+  function sourcesHtml() {
+    const row = (nome, stato, cls, dett) => '<li><span class="tag ' + cls + '">' + stato + '</span><span class="fonte-txt"><b>' + nome + '</b><span>' + dett + '</span></span></li>';
+    const quando = d => ago(d) + ' (' + fmtTime(d) + ')';
+    const rows = Object.keys(LIVE_LABEL).map(src => {
+      const l = LIVE[src] || { state: 'loading', at: null };
+      const ps = PARKS.filter(p => hasLive(p, src)), n = ps.filter(p => p.liberi != null).length;
+      const citta = [...new Set(ps.map(p => CITIES[p.city].nome))].join(', ');
+      const [stato, cls] = l.state === 'on' ? ['Attiva', 'ver'] : l.state === 'stale' ? ['Ferma', 'warn'] : l.state === 'error' ? ['Non risponde', 'err'] : ['Carico', 'inf'];
+      return row(LIVE_LABEL[src] + ' · ' + citta, stato, cls, (l.at ? 'Ultimo dato ' + quando(l.at) : 'Nessun dato') + ' · ' + n + ' parcheggi su ' + ps.length + ' con il numero');
+    });
+    const s0 = EST && Object.values(EST.sinceBy || {}).concat(EST.since || []).filter(Boolean).sort()[0];
+    rows.push(EST ? row('Storico e stime (ponte Cloudflare)', 'Attiva', 'ver', 'Salva i posti liberi ogni 5 minuti' + (s0 ? ', dal ' + new Date(s0).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'Europe/Rome' }) : ''))
+      : row('Storico e stime (ponte Cloudflare)', 'Non risponde', 'err', 'Senza stime e andamento; i posti liberi funzionano lo stesso'));
+    rows.push(trafficAt ? row('Traffico di Torino (sensori 5T)', Date.now() - trafficAt > 15 * 60 * 1000 ? 'Ferma' : 'Attiva', Date.now() - trafficAt > 15 * 60 * 1000 ? 'warn' : 'ver', 'Ultimo dato ' + quando(trafficAt))
+      : row('Traffico di Torino (sensori 5T)', 'Spenta', 'inf', 'Si carica quando accendi il livello Traffico'));
+    rows.push(row('Dati fissi: parcheggi, zone, ZTL, varchi, servizi', 'Ogni lunedì', 'inf', 'Aggiornati in automatico ogni settimana' + (PAY ? '; pagamenti, tariffe e orari verificati il ' + esc(PAY.verificato) : '')));
+    return '<h3 class="sec-title" id="fonti">Stato delle fonti</h3><ul class="fonti">' + rows.join('') + '</ul>';
+  }
+  function renderInfo(focusFonti) {
     view = 'info'; select(-1);
     const pin = (cls, txt) => '<span class="pk ' + cls + '">' + txt + '</span>';
     $('sheet-head').innerHTML = headHtml('Come leggere la mappa', '', true);
@@ -691,7 +831,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<li><span class="dot" style="background:var(--ztl)"></span>Varco ZTL attivo ora (grigio: spento)</li>' +
       '<li><span class="dot" style="background:linear-gradient(90deg,#16a34a 33%,#f59e0b 33% 66%,#dc2626 66%)"></span>Traffico in diretta a Torino: scorrevole, rallentato, coda (dal pannello Livelli)</li>' +
       '<li><span class="area" style="background:linear-gradient(90deg,rgba(22,163,74,.35) 33%,rgba(245,158,11,.35) 33% 66%,rgba(220,38,38,.35) 66%)"></span>Stima della sosta su strada: facile, possibile, difficile (si accende dal pannello Livelli)</li>' +
-      '</ul><h3 class="sec-title">Quanto fidarsi dei dati</h3>' +
+      '</ul>' + sourcesHtml() + '<h3 class="sec-title">Quanto fidarsi dei dati</h3>' +
       '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi in diretta: Torino (5T), Firenze (Firenze Parcheggi), Bologna (3 parcheggi del Comune), Bolzano, Merano, Bressanone e Brunico (Open Data Hub)</dd></div>' +
       '<div><dt><span class="tag est">Stimato</span></dt><dd>Sosta su strada: dall\'occupazione dei parcheggi in struttura entro 1 km (almeno 2 con dato in diretta). Non è un conteggio dei posti in strada</dd></div>' +
       '<div><dt><span class="tag est">Stimato</span></dt><dd>"Di solito": media dei posti liberi nello stesso giorno e alla stessa ora, dallo storico salvato ogni 5 minuti (città con diretta)</dd></div>' +
@@ -704,6 +844,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Orari e prezzi: dai gestori (GTT, ATM, Firenze Parcheggi, ANM) dove li pubblicano. "Aperti ora" nasconde solo i parcheggi sicuramente chiusi; "Più economici" ordina per la prima tariffa indicata</dd></div></dl>' +
       '<p class="note">Fonti: 5T Torino (IODL 2.0) e Città di Torino (open data, CC BY), GTT, Comune di Milano e AMAT (open data, CC BY), ATM, Comuni di Firenze, Bologna, Napoli e Trento (open data), Open Data Hub Alto Adige, OpenStreetMap (ODbL), mappa OpenFreeMap, ricerca indirizzi Nominatim e Photon. App personale e non commerciale. Fanno sempre fede i cartelli in strada.</p></div>';
     if (isMobile()) setSnap('full');
+    if (focusFonti === true) setTimeout(() => $('fonti').scrollIntoView({ block: 'start' }), 60);  // dal chip "In diretta"
   }
 
   function backToList() { renderList(); if (isMobile()) setSnap(origin ? 'half' : 'peek'); }
@@ -1218,7 +1359,8 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
     );
   });
-  $('info').addEventListener('click', renderInfo);
+  $('info').addEventListener('click', () => renderInfo());
+  $('live').addEventListener('click', () => renderInfo(true));
   $('car').addEventListener('click', renderCar);
 
   // ---------- Livelli della mappa ----------

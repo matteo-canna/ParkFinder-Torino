@@ -139,7 +139,7 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 /* Filtri compatti: i quattro stanno in una riga sia su iPhone (375 px) sia nel pannello del PC. */
 .chips { gap: 6px; }
 .chip { padding: 0 10px; gap: 5px; font-size: calc(13.5rem / var(--b)); }
-.chip.live { cursor: default; font-weight: 600; }
+.chip.live { font-weight: 600; } /* tocco: apre lo stato delle fonti */
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
 .live.on .dot { background: var(--ok); box-shadow: 0 0 0 0 rgba(22, 163, 74, .6); animation: pulse 2s infinite; }
 .live.stale .dot { background: var(--warn); }
@@ -434,3 +434,43 @@ select.city-btn {
 .drive-note { margin: 0; font-size: calc(13rem / var(--b)); color: var(--ink-3); text-align: center; }
 .alert-btn { width: 100%; margin-top: 12px; }
 .alert-btn[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+
+/* ---------- Grafici dell'andamento ---------- */
+/* Una serie: linea 2 px nel blu della serie (validato: chiaro #2563eb su bianco, scuro #3b82f6 su #1f2937), area al 10%,
+   griglia sottile e piena, testi negli inchiostri del testo (mai nel colore della serie). */
+:root { --serie: #2563eb; }
+@media (prefers-color-scheme: dark) { :root { --serie: #3b82f6; } }
+.chart-title { margin: 12px 2px 4px; font-size: calc(14rem / var(--b)); font-weight: 600; color: var(--ink-2); }
+.chart { position: relative; margin: 0 -2px; border-radius: 10px; touch-action: pan-y; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .ax { fill: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .ln { fill: none; stroke: var(--serie); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .area { fill: var(--serie); opacity: .1; }
+.chart .end, .chart .cdot { fill: var(--serie); stroke: var(--bg); stroke-width: 2; }
+.chart .endv { fill: var(--ink); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chart .now { stroke: var(--ink-3); stroke-width: 1; }
+.chart .cross { stroke: var(--ink-3); stroke-width: 1; }
+.chart [hidden] { display: none; }
+.chart .tip {
+  position: absolute; top: -6px; padding: 4px 8px; border-radius: 8px; background: var(--ink); color: var(--bg);
+  font-size: calc(12rem / var(--b)); font-weight: 600; white-space: nowrap; pointer-events: none; transform: translateY(-100%);
+}
+.chart:focus-visible { outline-offset: 4px; }
+.chart-sum { margin-top: 4px; }
+.chart-table { margin: 8px 2px 0; font-size: calc(13rem / var(--b)); color: var(--ink-2); }
+.chart-table summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; color: var(--brand); font-weight: 600; }
+.chart-table table { width: 100%; border-collapse: collapse; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.chart-table th, .chart-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.chart-table td + td, .chart-table th + th { text-align: right; }
+.best { margin-top: 8px; }
+
+/* ---------- Stato delle fonti ---------- */
+.tag.warn { background: #fef3c7; color: #78350f; }
+.tag.err { background: #fee2e2; color: #7f1d1d; }
+.fonti { list-style: none; margin: 0; padding: 0; }
+.fonti li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.fonti .tag { flex: none; min-width: 88px; justify-content: center; }
+.fonte-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fonte-txt b { font-size: calc(15rem / var(--b)); }
+.fonte-txt span { font-size: calc(13rem / var(--b)); color: var(--ink-3); }
