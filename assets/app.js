@@ -398,12 +398,24 @@
     const keep = refresh ? $('sheet-body').scrollTop : 0;
     $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big +
       '<dl class="facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
-      navButtons(p.lat, p.lng) + parkPayHtml(p) +
+      navButtons(p.lat, p.lng) + atmAppHtml(p, pay) + parkPayHtml(p) +
       '<p class="note">Posti: ' + esc(p.city === 'milano' ? SRC_PK_MI : SRC_PK) + '. Distanze in linea d\'aria.</p></div>';
     $('sheet-body').scrollTop = keep;
     // Aperta dall'utente: a metà schermo, così il parcheggio resta visibile sulla mappa.
     if (!refresh && isMobile()) setSnap('half');
   }
+  // Parcheggi ATM di Milano: niente posti liberi come dato aperto, quindi un tocco per controllarli nell'app ATM.
+  // Su telefono si apre la scheda dello store (con "Apri" se l'app c'è già), su PC la pagina ATM del parcheggio.
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  function atmAppHtml(p, pay) {
+    if (!pay || pay.gestore !== 'ATM') return '';
+    const url = isIOS ? 'https://apps.apple.com/it/app/atm-milano-official-app/id415637297'
+      : isAndroid ? 'https://play.google.com/store/apps/details?id=it.atm.appmobile' : pay.url;
+    const label = isIOS || isAndroid ? 'Controlla nell\'app ATM' : 'Pagina ATM del parcheggio';
+    return '<div class="actions"><a class="btn sec wide" href="' + url + '" target="_blank" rel="noopener">' + icon('list') + label + '</a></div>' +
+      '<p class="note">ATM non pubblica i posti liberi come dato aperto. Nell\'app ATM apri la mappa e attiva la voce Parcheggi.</p>';
+  }
+
   // ---------- Modalità di pagamento ----------
   // Elenco "come pagare" della sosta in strada (zone blu GTT).
   function streetPayHtml(c) {

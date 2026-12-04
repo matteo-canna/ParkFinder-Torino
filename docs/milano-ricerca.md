@@ -34,3 +34,8 @@ Esempio Lampugnano: pagamento alle casse automatiche con la tessera ritirata all
 2. Gestori e pagamenti dei 53 parcheggi pubblici ("da verificare" dove non pubblicati).
 3. App multi-città: dati per città, cambio città automatico in base alla mappa, regole "ora" per codice ambito, Area C/B e ZTL di Milano.
 4. Provare, pubblicare, aggiornare resoconto e Notion.
+
+## Posti liberi in diretta: verifica del 4/12/2026
+- Nessuna fonte pubblica e riutilizzabile trovata. GiroMilano (mappa web ATM) usa un'interfaccia interna non documentata e senza licenza di riuso: non usata.
+- Restano: API "Stato parcheggi" su E015 (solo accreditati) o una richiesta diretta ad ATM (parcheggi@atm.it).
+- Nell'app: pulsante "Controlla nell'app ATM" nelle schede dei parcheggi ATM (App Store id415637297, Google Play it.atm.appmobile; su PC la pagina ATM del parcheggio).
