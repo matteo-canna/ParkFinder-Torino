@@ -1,0 +1,289 @@
+[
+{
+"id": "2",
+"nome": "Bodoni",
+"posti": 460,
+"lat": 45.063553,
+"lng": 7.683574
+},
+{
+"id": "3",
+"nome": "Bolzano",
+"posti": 858,
+"lat": 45.072478,
+"lng": 7.667162
+},
+{
+"id": "4",
+"nome": "D'Azeglio Galilei",
+"posti": 223,
+"lat": 45.042894,
+"lng": 7.677542
+},
+{
+"id": "5",
+"nome": "Emanuele Filiberto",
+"posti": 110,
+"lat": 45.076661393,
+"lng": 7.68030909027
+},
+{
+"id": "6",
+"nome": "Galileo Ferraris",
+"posti": 276,
+"lat": 45.067451,
+"lng": 7.672192
+},
+{
+"id": "7",
+"nome": "Lingotto",
+"posti": 3100,
+"lat": 45.031625,
+"lng": 7.662682
+},
+{
+"id": "8",
+"nome": "Madama Cristina",
+"posti": 259,
+"lat": 45.058585,
+"lng": 7.683419
+},
+{
+"id": "9",
+"nome": "Nizza",
+"posti": 371,
+"lat": 45.040852,
+"lng": 7.668902
+},
+{
+"id": "10",
+"nome": "Palagiustizia",
+"posti": 616,
+"lat": 45.069353,
+"lng": 7.661091
+},
+{
+"id": "11",
+"nome": "Porta Palazzo",
+"posti": 653,
+"lat": 45.07646,
+"lng": 7.686467
+},
+{
+"id": "12",
+"nome": "Santo Stefano",
+"posti": 344,
+"lat": 45.073845,
+"lng": 7.68372
+},
+{
+"id": "13",
+"nome": "Re Umberto",
+"posti": 125,
+"lat": 45.067,
+"lng": 7.67583
+},
+{
+"id": "14",
+"nome": "Roma S.Carlo Castello",
+"posti": 786,
+"lat": 45.063992,
+"lng": 7.680366
+},
+{
+"id": "15",
+"nome": "Ventimiglia",
+"posti": 303,
+"lat": 45.033647,
+"lng": 7.672969
+},
+{
+"id": "16",
+"nome": "Fontanesi",
+"posti": 358,
+"lat": 45.070346,
+"lng": 7.70501
+},
+{
+"id": "17",
+"nome": "Racconigi",
+"posti": 100,
+"lat": 45.069825,
+"lng": 7.646689
+},
+{
+"id": "18",
+"nome": "Valdo Fusi",
+"posti": 457,
+"lat": 45.065041,
+"lng": 7.687613
+},
+{
+"id": "19",
+"nome": "Stati Uniti",
+"posti": 500,
+"lat": 45.064056,
+"lng": 7.667003
+},
+{
+"id": "23",
+"nome": "Caio Mario",
+"posti": 418,
+"lat": 45.028627,
+"lng": 7.640286
+},
+{
+"id": "24",
+"nome": "Fermi",
+"posti": 300,
+"lat": 45.076464,
+"lng": 7.591056
+},
+{
+"id": "25",
+"nome": "Molinette",
+"posti": 481,
+"lat": 45.038575,
+"lng": 7.675885
+},
+{
+"id": "27",
+"nome": "Sofia",
+"posti": 272,
+"lat": 45.095568,
+"lng": 7.716923
+},
+{
+"id": "28",
+"nome": "Stura",
+"posti": 589,
+"lat": 45.120578,
+"lng": 7.711557
+},
+{
+"id": "30",
+"nome": "Vittorio",
+"posti": 476,
+"lat": 45.064784,
+"lng": 7.695425
+},
+{
+"id": "31",
+"nome": "V Padiglione",
+"posti": 327,
+"lat": 45.050827,
+"lng": 7.682977
+},
+{
+"id": "32",
+"nome": "Cto",
+"posti": 161,
+"lat": 45.033603,
+"lng": 7.67349
+},
+{
+"id": "40",
+"nome": "Unione Sovietica",
+"posti": 150,
+"lat": 45.01192,
+"lng": 7.62291
+},
+{
+"id": "46",
+"nome": "Bacigalupo",
+"posti": 326,
+"lat": 45.036604,
+"lng": 7.672489
+},
+{
+"id": "47",
+"nome": "Bixio",
+"posti": 255,
+"lat": 45.06879,
+"lng": 7.65565
+},
+{
+"id": "48",
+"nome": "Venchi Unica",
+"posti": 437,
+"lat": 45.074104,
+"lng": 7.615765
+},
+{
+"id": "50",
+"nome": "Caio Mario Camper",
+"posti": 57,
+"lat": 45.02803,
+"lng": 7.63973
+},
+{
+"id": "51",
+"nome": "Porta Nuova Fs",
+"posti": 242,
+"lat": 45.06293,
+"lng": 7.67776
+},
+{
+"id": "52",
+"nome": "Porta Susa Fs",
+"posti": 123,
+"lat": 45.07301,
+"lng": 7.66718
+},
+{
+"id": "53",
+"nome": "Ancona",
+"posti": 148,
+"lat": 45.07961,
+"lng": 7.69175
+},
+{
+"id": "54",
+"nome": "Palestro",
+"posti": 113,
+"lat": 45.07339,
+"lng": 7.67184
+},
+{
+"id": "55",
+"nome": "Cernaia",
+"posti": 94,
+"lat": 45.06936,
+"lng": 7.67348
+},
+{
+"id": "56",
+"nome": "Monti",
+"posti": 153,
+"lat": 45.04709,
+"lng": 7.68091
+},
+{
+"id": "57",
+"nome": "Mercato Centrale",
+"posti": 110,
+"lat": 45.07768,
+"lng": 7.68379
+},
+{
+"id": "59",
+"nome": "Richelmy",
+"posti": 115,
+"lat": 45.08301,
+"lng": 7.65785
+},
+{
+"id": "60",
+"nome": "Lancia",
+"posti": 323,
+"lat": 45.061756,
+"lng": 7.642471
+},
+{
+"id": "66",
+"nome": "Palazzo Nuoto",
+"posti": 190,
+"lat": 45.039829,
+"lng": 7.6503
+}
+]

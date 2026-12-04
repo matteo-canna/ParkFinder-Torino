@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ParkFinder Torino</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2962ff">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+  <style>
+    html, body { margin: 0; height: 100%; font-family: -apple-system, system-ui, sans-serif; }
+    #map { position: absolute; inset: 0; }
+    .bar {
+      position: absolute; top: env(safe-area-inset-top, 0); left: 0; right: 0; z-index: 2;
+      margin: 10px; padding: 10px 14px; background: #fff; border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.2); font-size: 14px; line-height: 1.35;
+    }
+    .bar b { font-size: 16px; }
+    .bar small { color: #555; }
+    .row { display: flex; gap: 6px; margin-top: 8px; }
+    .row input { flex: 1; min-width: 0; font-size: 16px; padding: 8px 10px; border: 1px solid #bbb; border-radius: 8px; }
+    .row button { font-size: 14px; padding: 8px 10px; border: 0; border-radius: 8px; background: #2962ff; color: #fff; font-weight: 600; }
+    .row button.sec { background: #e8eefc; color: #1a3fb0; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-size: 12px; color: #333; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .sw { width: 13px; height: 13px; border-radius: 3px; flex: none; }
+    .sw.blu { background: rgba(41,98,255,.30); border: 2px solid #2962ff; }
+    .sw.ztl { background: rgba(213,0,0,.12); border: 2px dashed #d50000; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #999; flex: none; }
+    #live { font-size: 12px; margin-top: 6px; color: #555; }
+    #status { color: #b00020; font-size: 13px; margin-top: 6px; }
+    #status:empty { display: none; }
+
+    #panel {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; margin: 10px; padding: 10px 12px;
+      background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.25);
+      max-height: 42vh; overflow: auto; display: none; font-size: 14px;
+    }
+    #panel .ph { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    #panel .ph button { border: 0; background: #eee; border-radius: 8px; padding: 4px 10px; font-size: 14px; }
+    #panel ul { list-style: none; margin: 8px 0 0; padding: 0; }
+    #panel li { padding: 8px 0; border-top: 1px solid #eee; }
+    #panel .pn { font-weight: 600; }
+    #panel .pm { color: #555; font-size: 13px; margin-top: 2px; }
+    #panel .pa { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+    #panel .pa button { border: 0; background: #e8eefc; color: #1a3fb0; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 600; }
+    #panel .note { margin-top: 8px; font-size: 11px; color: #666; }
+    .nav { display: inline-block; padding: 6px 10px; font-weight: 600; font-size: 13px; border-radius: 8px; text-decoration: none; }
+    .nav.waze { background: #33ccff; color: #000; }
+    .nav.gm { background: #1a73e8; color: #fff; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; }
+    .tag.ver { background: #e5f4e4; color: #1b5e20; }
+    .tag.inf { background: #eceff1; color: #37474f; }
+
+    .maplibregl-ctrl-bottom-right { bottom: var(--panel-h, 0px); }
+    .popup h4 { margin: 0 0 6px; font-size: 15px; }
+    .popup table { border-collapse: collapse; font-size: 13px; }
+    .popup td { padding: 2px 8px 2px 0; vertical-align: top; }
+    .popup td:first-child { color: #555; white-space: nowrap; }
+    .popup .src { margin-top: 8px; font-size: 11px; color: #666; }
+    .popup .pa { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <b>ParkFinder</b> <small>· Torino · uso personale</small>
+    <form id="f" class="row">
+      <input id="q" type="search" placeholder="Dove vai? es. via Po 10" autocomplete="off">
+      <button type="submit">Cerca</button>
+      <button type="button" id="near" class="sec">Vicino a me</button>
+    </form>
+    <div class="legend">
+      <span><i class="sw blu"></i>Zona blu</span>
+      <span><i class="sw ztl"></i>ZTL</span>
+      <span><i class="dot" style="background:#2e7d32"></i>Parcheggio con posti</span>
+      <span><i class="dot" style="background:#f9a825"></i>Quasi pieno</span>
+      <span><i class="dot" style="background:#c62828"></i>Pieno</span>
+      <span><i class="dot" style="background:#78909c"></i>Senza dato in diretta</span>
+    </div>
+    <div id="live"></div>
+    <div id="status"></div>
+  </div>
+  <div id="map"></div>
+  <div id="panel"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    // Indirizzo del proxy che legge i posti liberi in diretta da 5T (vedi worker/README.md).
+    // Finché è vuoto, l'app mostra solo la capienza dei parcheggi, senza posti liberi.
+    const LIVE_URL = '';
+    const LIVE_REFRESH_MS = 2 * 60 * 1000;
+
+    const SRC_BLU = 'Città di Torino · Parcheggi zone blu · CC BY · dato del 2019';
+    const SRC_ZTL = 'Città di Torino · Zone a traffico limitato · CC BY · dato del 2019';
+    const SRC_PK = '5T Torino · Parcheggi in struttura · CC BY';
+    const GTT_SOSTA = 'https://www.gtt.to.it/cms/parcheggi/sosta';
+    const ZTL_INFO = 'https://www.comune.torino.it/servizi/richiedere-permesso-accesso-ad-area-ztl';
+
+    const esc = s => String(s).replace(/[&<>"']/g,
+      c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const $ = id => document.getElementById(id);
+    const setStatus = t => { $('status').textContent = t || ''; };
+    const wazeUrl = (lat, lng) => 'https://waze.com/ul?ll=' + lat.toFixed(6) + ',' + lng.toFixed(6) + '&navigate=yes';
+    const gmUrl = (lat, lng) => 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + lat.toFixed(6) + ',' + lng.toFixed(6);
+    const navLinks = (lat, lng) =>
+      '<a class="nav waze" href="' + wazeUrl(lat, lng) + '" target="_blank" rel="noopener">Waze</a>' +
+      '<a class="nav gm" href="' + gmUrl(lat, lng) + '" target="_blank" rel="noopener">Google Maps</a>';
+    const fmtDist = m => m < 1000 ? (Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1) + ' km';
+    const fmtTime = d => d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+
+    function distance(a, b) {
+      const R = 6371000, rad = x => x * Math.PI / 180;
+      const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+
+    // Parcheggi in struttura: elenco fisso + posti liberi in diretta quando LIVE_URL è impostato.
+    let PARKS = [];
+    let LIVE_AT = null;
+    let destMarker = null;
+
+    function level(p) {
+      if (p.liberi == null) return 'nd';
+      if (p.liberi === 0) return 'pieno';
+      if (p.liberi < Math.max(10, p.posti * 0.1)) return 'quasi';
+      return 'ok';
+    }
+    function freeText(p) {
+      if (p.liberi == null) return 'Capienza ' + p.posti + ' posti · posti liberi non disponibili';
+      return '<b>' + p.liberi + ' liberi</b> su ' + p.posti + ' · rilevati alle ' + fmtTime(LIVE_AT);
+    }
+    function parksGeoJSON() {
+      return {
+        type: 'FeatureCollection',
+        features: PARKS.map((p, i) => ({
+          type: 'Feature', properties: { i, lv: level(p) },
+          geometry: { type: 'Point', coordinates: [p.lng, p.lat] }
+        }))
+      };
+    }
+
+    function parkPopupHtml(p, dist) {
+      const rows = [['Posti', freeText(p)]];
+      if (dist != null) rows.push(['Distanza', fmtDist(dist) + ' in linea d\'aria']);
+      const tag = p.liberi == null
+        ? '<span class="tag inf">Informativo</span>'
+        : '<span class="tag ver">Verificato · sensori 5T</span>';
+      return '<div class="popup"><h4>' + esc(p.nome) + '</h4>' + tag + '<table>' +
+        rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>').join('') +
+        '</table><div class="pa">' + navLinks(p.lat, p.lng) + '</div>' +
+        '<div class="src">Fonte: ' + esc(SRC_PK) + '.</div></div>';
+    }
+
+    async function loadLive() {
+      if (!LIVE_URL) {
+        $('live').textContent = 'Posti liberi in diretta non attivi: per ora vedi solo la capienza dei parcheggi.';
+        return;
+      }
+      try {
+        const res = await fetch(LIVE_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const xml = new DOMParser().parseFromString(await res.text(), 'application/xml');
+        const root = xml.documentElement;
+        const byId = {};
+        for (const el of xml.getElementsByTagName('PK_data')) {
+          const free = el.getAttribute('Free');
+          byId[el.getAttribute('ID')] = el.getAttribute('status') === '1' && free !== null ? parseInt(free, 10) : null;
+        }
+        LIVE_AT = new Date(root.getAttribute('end_time') || Date.now());
+        PARKS.forEach(p => { p.liberi = p.id in byId ? byId[p.id] : null; });
+        if (map.getSource('parcheggi')) map.getSource('parcheggi').setData(parksGeoJSON());
+        $('live').textContent = 'Posti liberi in diretta da 5T · aggiornati alle ' + fmtTime(LIVE_AT);
+      } catch (err) {
+        PARKS.forEach(p => { p.liberi = null; });
+        if (map.getSource('parcheggi')) map.getSource('parcheggi').setData(parksGeoJSON());
+        $('live').textContent = 'Posti liberi in diretta non raggiungibili (' + err.message + '): mostro solo la capienza.';
+      }
+    }
+
+    const map = new maplibregl.Map({
+      container: 'map',
+      center: [7.6869, 45.0703],
+      zoom: 13,
+      style: {
+        version: 8,
+        sources: {
+          osm: {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Zone blu e ZTL: Città di Torino (CC BY) · Parcheggi: 5T (CC BY)'
+          }
+        },
+        layers: [{ id: 'osm', type: 'raster', source: 'osm' }]
+      }
+    });
+    map.addControl(new maplibregl.NavigationControl(), 'bottom-right');
+    map.addControl(new maplibregl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true },
+      trackUserLocation: false
+    }), 'bottom-right');
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    function pointer(id) {
+      map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
+    }
+    function clickedPark(e) {
+      return map.getLayer('parcheggi-circle') &&
+        map.queryRenderedFeatures(e.point, { layers: ['parcheggi-circle'] }).length > 0;
+    }
+
+    async function loadLayers() {
+      try {
+        const [blu, ztl] = await Promise.all([
+          fetch('data/zone_blu.geojson').then(r => r.json()),
+          fetch('data/ztl.geojson').then(r => r.json())
+        ]);
+        map.addSource('blu', { type: 'geojson', data: blu });
+        map.addLayer({ id: 'blu-fill', type: 'fill', source: 'blu', paint: { 'fill-color': '#2962ff', 'fill-opacity': 0.18 } });
+        map.addLayer({ id: 'blu-line', type: 'line', source: 'blu', paint: { 'line-color': '#2962ff', 'line-width': 2 } });
+
+        map.addSource('ztl', { type: 'geojson', data: ztl });
+        map.addLayer({ id: 'ztl-fill', type: 'fill', source: 'ztl', paint: { 'fill-color': '#d50000', 'fill-opacity': 0.06 } });
+        map.addLayer({ id: 'ztl-line', type: 'line', source: 'ztl', paint: { 'line-color': '#d50000', 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
+
+        map.on('click', e => {
+          if (clickedPark(e)) return;
+          const hits = map.queryRenderedFeatures(e.point, { layers: ['ztl-fill', 'blu-fill'] });
+          if (!hits.length) return;
+          let html = '';
+          const z = hits.find(h => h.layer.id === 'ztl-fill');
+          const b = hits.find(h => h.layer.id === 'blu-fill');
+          if (z) {
+            const p = z.properties;
+            const nome = String(p.DENOMINAZI || '').replace(/^./, c => c.toUpperCase());
+            html += '<h4>ZTL ' + esc(nome) + '</h4><span class="tag inf">Informativo</span><table>' +
+              '<tr><td>Orario divieto</td><td>' + esc(p.ORA_INIZIO) + ' – ' + esc(p.ORA_FINE) + '</td></tr>' +
+              '<tr><td>Non attiva</td><td>Domeniche, festivi e 2 settimane centrali di agosto</td></tr></table>' +
+              '<div class="src">Fonte: ' + esc(SRC_ZTL) + '. Orari e giorni possono essere cambiati: ' +
+              '<a href="' + ZTL_INFO + '" target="_blank" rel="noopener">verifica sul sito del Comune</a>.</div>';
+          }
+          if (b) {
+            const p = b.properties;
+            html += (html ? '<hr>' : '') + '<h4>Zona blu · ' + esc(p.ZONA) + '</h4><span class="tag inf">Informativo</span><table>' +
+              '<tr><td>Sottozona</td><td>' + esc(p.SOTTOZONA) + '</td></tr></table>' +
+              '<div class="src">Sosta a pagamento: orari e tariffe su <a href="' + GTT_SOSTA + '" target="_blank" rel="noopener">GTT</a>; ' +
+              'fanno fede i cartelli in strada. Fonte: ' + esc(SRC_BLU) + '.</div>';
+          }
+          html += '<div class="pa">' + navLinks(e.lngLat.lat, e.lngLat.lng) + '</div>';
+          new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(e.lngLat).setHTML('<div class="popup">' + html + '</div>').addTo(map);
+        });
+        ['blu-fill', 'ztl-fill'].forEach(pointer);
+      } catch (err) {
+        setStatus('Zone blu o ZTL non caricate (' + err.message + ').');
+      }
+    }
+
+    async function loadParks() {
+      try {
+        PARKS = (await fetch('data/parcheggi_strutture.json').then(r => r.json()))
+          .map(p => ({ ...p, liberi: null }));
+        map.addSource('parcheggi', { type: 'geojson', data: parksGeoJSON() });
+        map.addLayer({
+          id: 'parcheggi-circle', type: 'circle', source: 'parcheggi',
+          paint: {
+            'circle-radius': 9,
+            'circle-color': ['match', ['get', 'lv'], 'ok', '#2e7d32', 'quasi', '#f9a825', 'pieno', '#c62828', '#78909c'],
+            'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5
+          }
+        });
+        map.on('click', 'parcheggi-circle', e => {
+          const f = e.features && e.features[0];
+          if (!f) return;
+          const p = PARKS[f.properties.i];
+          new maplibregl.Popup({ maxWidth: '300px' }).setLngLat([p.lng, p.lat]).setHTML(parkPopupHtml(p)).addTo(map);
+        });
+        pointer('parcheggi-circle');
+        await loadLive();
+        if (LIVE_URL) setInterval(loadLive, LIVE_REFRESH_MS);
+      } catch (err) {
+        setStatus('Parcheggi non caricati (' + err.message + ').');
+      }
+    }
+
+    map.on('load', async () => { await loadLayers(); loadParks(); });
+
+    function showPanel(html) {
+      const panel = $('panel');
+      panel.innerHTML = html;
+      panel.style.display = 'block';
+      document.documentElement.style.setProperty('--panel-h', (panel.offsetHeight + 20) + 'px');
+    }
+    function hidePanel() {
+      $('panel').style.display = 'none';
+      document.documentElement.style.setProperty('--panel-h', '0px');
+    }
+
+    function showNearest(origin, label) {
+      if (!PARKS.length) { setStatus('I parcheggi non sono ancora caricati: riprova tra un attimo.'); return; }
+      setStatus('');
+      // Con i dati in diretta, i parcheggi pieni scendono in fondo alla lista.
+      const list = PARKS.map((p, i) => ({ p, i, d: distance(origin, p) }))
+        .sort((a, b) => (a.p.liberi === 0) - (b.p.liberi === 0) || a.d - b.d).slice(0, 5);
+
+      if (destMarker) destMarker.remove();
+      destMarker = new maplibregl.Marker({ color: '#d50000' }).setLngLat([origin.lng, origin.lat]).addTo(map);
+
+      const items = list.map(x =>
+        '<li><div class="pn">' + esc(x.p.nome) + ' · ' + fmtDist(x.d) + '</div>' +
+        '<div class="pm">' + freeText(x.p) + '</div>' +
+        '<div class="pa"><button data-i="' + x.i + '">Mostra</button>' + navLinks(x.p.lat, x.p.lng) + '</div></li>'
+      ).join('');
+
+      showPanel(
+        '<div class="ph"><b>Parcheggi vicino a: ' + esc(label) + '</b><button id="closep">Chiudi</button></div>' +
+        '<ul>' + items + '</ul>' +
+        '<div class="note">Distanze in linea d\'aria. Fonte: ' + esc(SRC_PK) + '.</div>'
+      );
+
+      const b = new maplibregl.LngLatBounds([origin.lng, origin.lat], [origin.lng, origin.lat]);
+      list.slice(0, 3).forEach(x => b.extend([x.p.lng, x.p.lat]));
+      map.fitBounds(b, { padding: { top: 220, bottom: $('panel').offsetHeight + 30, left: 30, right: 30 }, maxZoom: 16, duration: 800 });
+    }
+
+    $('panel').addEventListener('click', e => {
+      const t = e.target;
+      if (t.id === 'closep') { hidePanel(); return; }
+      if (t.dataset && t.dataset.i !== undefined) {
+        const p = PARKS[+t.dataset.i];
+        map.flyTo({ center: [p.lng, p.lat], zoom: 17, duration: 700 });
+        new maplibregl.Popup({ maxWidth: '300px' }).setLngLat([p.lng, p.lat]).setHTML(parkPopupHtml(p)).addTo(map);
+      }
+    });
+
+    async function geocode(q) {
+      const query = /torino/i.test(q) ? q : q + ', Torino';
+      const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=it&accept-language=it' +
+        '&viewbox=7.57,45.15,7.78,44.99&bounded=1&q=' + encodeURIComponent(query);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      if (!j.length) return null;
+      return { lat: parseFloat(j[0].lat), lng: parseFloat(j[0].lon) };
+    }
+
+    $('f').addEventListener('submit', async e => {
+      e.preventDefault();
+      const q = $('q').value.trim();
+      if (!q) return;
+      setStatus('Cerco l\'indirizzo…');
+      try {
+        const pos = await geocode(q);
+        if (!pos) { setStatus('Indirizzo non trovato a Torino. Prova con via e numero civico.'); return; }
+        showNearest(pos, q);
+      } catch (err) {
+        setStatus('Ricerca non riuscita (' + err.message + '). Riprova tra poco.');
+      }
+    });
+
+    $('near').addEventListener('click', () => {
+      if (!navigator.geolocation) { setStatus('Posizione non disponibile su questo dispositivo.'); return; }
+      setStatus('Cerco la tua posizione…');
+      navigator.geolocation.getCurrentPosition(
+        pos => showNearest({ lat: pos.coords.latitude, lng: pos.coords.longitude }, 'la tua posizione'),
+        () => setStatus('Non riesco a ottenere la posizione: controlla i permessi del browser.'),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+  </script>
+</body>
+</html>
