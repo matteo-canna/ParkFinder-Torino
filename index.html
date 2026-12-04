@@ -54,6 +54,17 @@
     .tag.ver { background: #e5f4e4; color: #1b5e20; }
     .tag.inf { background: #eceff1; color: #37474f; }
 
+    .pk {
+      min-width: 26px; height: 26px; padding: 0 5px; box-sizing: border-box; border-radius: 13px;
+      border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font: 700 12px/1 -apple-system, system-ui, sans-serif; color: #fff;
+    }
+    .pk.ok { background: #2e7d32; }
+    .pk.quasi { background: #f9a825; color: #000; }
+    .pk.pieno { background: #c62828; }
+    .pk.nd, .pk.vecchio { background: #78909c; }
+
     .maplibregl-ctrl-bottom-right { bottom: var(--panel-h, 0px); }
     .popup h4 { margin: 0 0 6px; font-size: 15px; }
     .popup table { border-collapse: collapse; font-size: 13px; }
@@ -74,10 +85,10 @@
     <div class="legend">
       <span><i class="sw blu"></i>Zona blu</span>
       <span><i class="sw ztl"></i>ZTL</span>
-      <span><i class="dot" style="background:#2e7d32"></i>Parcheggio con posti</span>
+      <span><i class="dot" style="background:#2e7d32"></i>Posti liberi (numero)</span>
       <span><i class="dot" style="background:#f9a825"></i>Quasi pieno</span>
       <span><i class="dot" style="background:#c62828"></i>Pieno</span>
-      <span><i class="dot" style="background:#78909c"></i>Senza dato in diretta</span>
+      <span><i class="dot" style="background:#78909c"></i>P = nessun dato · 🕒 = dato vecchio</span>
     </div>
     <div id="live"></div>
     <div id="status"></div>
@@ -97,6 +108,18 @@
     const SRC_PK = '5T Torino · Parcheggi in struttura · CC BY';
     const GTT_SOSTA = 'https://www.gtt.to.it/cms/parcheggi/sosta';
     const ZTL_INFO = 'https://www.comune.torino.it/servizi/richiedere-permesso-accesso-ad-area-ztl';
+
+    // Orari ZTL verificati il 4/12/2026 (Quotidiano Piemontese); il file del Comune è del 2019.
+    const ZTL_ORARI = {
+      centrale: { quando: 'Lunedì–venerdì 7:30–10:30', libera: 'Sabato, domenica e festivi; fuori orario' },
+      romana: { quando: 'Tutti i giorni 21:00–7:30 (piazza Emanuele Filiberto dalle 19:30)', libera: 'Dalle 7:30 alle 21:00' },
+      valentino: { quando: 'Tutto il giorno secondo il dato 2019 (orario 2026 non verificato)', libera: 'Da verificare' }
+    };
+
+    // Sosta a pagamento GTT, verificata il 4/12/2026 sulla pagina tariffe GTT.
+    const GTT_TARIFFE = 'https://www.gtt.to.it/cms/parcheggi/29-sosta/721-tarpark';
+    const TARIFFE = [['ZTL centrale', '2,80 €'], ['Ordinaria', '1,70 €'], ['Ridotta', '1,50 €'], ['Smart', '1,20 €']];
+    const STALE_MS = 15 * 60 * 1000;
 
     const esc = s => String(s).replace(/[&<>"']/g,
       c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -122,24 +145,41 @@
     let LIVE_AT = null;
     let destMarker = null;
 
+    const isStale = () => !LIVE_AT || Date.now() - LIVE_AT.getTime() > STALE_MS;
     function level(p) {
       if (p.liberi == null) return 'nd';
+      if (isStale()) return 'vecchio';
       if (p.liberi === 0) return 'pieno';
       if (p.liberi < Math.max(10, p.posti * 0.1)) return 'quasi';
       return 'ok';
     }
     function freeText(p) {
       if (p.liberi == null) return 'Capienza ' + p.posti + ' posti · posti liberi non disponibili';
+      if (isStale()) return p.liberi + ' liberi su ' + p.posti + ' · ultimo dato alle ' + fmtTime(LIVE_AT) + ', forse non aggiornato';
       return '<b>' + p.liberi + ' liberi</b> su ' + p.posti + ' · rilevati alle ' + fmtTime(LIVE_AT);
     }
-    function parksGeoJSON() {
-      return {
-        type: 'FeatureCollection',
-        features: PARKS.map((p, i) => ({
-          type: 'Feature', properties: { i, lv: level(p) },
-          geometry: { type: 'Point', coordinates: [p.lng, p.lat] }
-        }))
-      };
+
+    // Segnaposto con il numero di posti liberi scritto sopra (o "P" se manca il dato in diretta).
+    let MARKERS = [];
+    function renderMarkers() {
+      PARKS.forEach((p, i) => {
+        const lv = level(p);
+        const label = lv === 'nd' ? 'P' : (lv === 'vecchio' ? '🕒' : (p.liberi > 999 ? '999+' : String(p.liberi)));
+        let m = MARKERS[i];
+        if (!m) {
+          const el = document.createElement('div');
+          el.addEventListener('click', ev => {
+            ev.stopPropagation();
+            new maplibregl.Popup({ maxWidth: '300px', offset: 14 }).setLngLat([p.lng, p.lat]).setHTML(parkPopupHtml(p)).addTo(map);
+          });
+          m = MARKERS[i] = new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(map);
+        }
+        const el = m.getElement();
+        el.classList.remove('ok', 'quasi', 'pieno', 'nd', 'vecchio');
+        el.classList.add('pk', lv);
+        el.textContent = label;
+        el.title = p.nome;
+      });
     }
 
     function parkPopupHtml(p, dist) {
@@ -147,7 +187,9 @@
       if (dist != null) rows.push(['Distanza', fmtDist(dist) + ' in linea d\'aria']);
       const tag = p.liberi == null
         ? '<span class="tag inf">Informativo</span>'
-        : '<span class="tag ver">Verificato · sensori 5T</span>';
+        : isStale()
+          ? '<span class="tag inf">Dato non aggiornato</span>'
+          : '<span class="tag ver">Verificato · sensori 5T</span>';
       return '<div class="popup"><h4>' + esc(p.nome) + '</h4>' + tag + '<table>' +
         rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>').join('') +
         '</table><div class="pa">' + navLinks(p.lat, p.lng) + '</div>' +
@@ -171,11 +213,13 @@
         }
         LIVE_AT = new Date(root.getAttribute('end_time') || Date.now());
         PARKS.forEach(p => { p.liberi = p.id in byId ? byId[p.id] : null; });
-        if (map.getSource('parcheggi')) map.getSource('parcheggi').setData(parksGeoJSON());
-        $('live').textContent = 'Posti liberi in diretta da 5T · aggiornati alle ' + fmtTime(LIVE_AT);
+        renderMarkers();
+        $('live').textContent = isStale()
+          ? 'Ultimo dato 5T alle ' + fmtTime(LIVE_AT) + ': forse non aggiornato (segnaposto grigi con 🕒).'
+          : 'Posti liberi in diretta da 5T · aggiornati alle ' + fmtTime(LIVE_AT);
       } catch (err) {
         PARKS.forEach(p => { p.liberi = null; });
-        if (map.getSource('parcheggi')) map.getSource('parcheggi').setData(parksGeoJSON());
+        renderMarkers();
         $('live').textContent = 'Posti liberi in diretta non raggiungibili (' + err.message + '): mostro solo la capienza.';
       }
     }
@@ -211,10 +255,6 @@
       map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });
       map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
     }
-    function clickedPark(e) {
-      return map.getLayer('parcheggi-circle') &&
-        map.queryRenderedFeatures(e.point, { layers: ['parcheggi-circle'] }).length > 0;
-    }
 
     async function loadLayers() {
       try {
@@ -231,7 +271,6 @@
         map.addLayer({ id: 'ztl-line', type: 'line', source: 'ztl', paint: { 'line-color': '#d50000', 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
 
         map.on('click', e => {
-          if (clickedPark(e)) return;
           const hits = map.queryRenderedFeatures(e.point, { layers: ['ztl-fill', 'blu-fill'] });
           if (!hits.length) return;
           let html = '';
@@ -239,19 +278,28 @@
           const b = hits.find(h => h.layer.id === 'blu-fill');
           if (z) {
             const p = z.properties;
-            const nome = String(p.DENOMINAZI || '').replace(/^./, c => c.toUpperCase());
+            const key = String(p.DENOMINAZI || '').toLowerCase();
+            const nome = key.replace(/^./, c => c.toUpperCase());
+            const info = ZTL_ORARI[key] || { quando: esc(p.ORA_INIZIO) + ' – ' + esc(p.ORA_FINE), libera: 'Da verificare' };
             html += '<h4>ZTL ' + esc(nome) + '</h4><span class="tag inf">Informativo</span><table>' +
-              '<tr><td>Orario divieto</td><td>' + esc(p.ORA_INIZIO) + ' – ' + esc(p.ORA_FINE) + '</td></tr>' +
-              '<tr><td>Non attiva</td><td>Domeniche, festivi e 2 settimane centrali di agosto</td></tr></table>' +
+              '<tr><td>Divieto</td><td>' + info.quando + '</td></tr>' +
+              '<tr><td>Accesso libero</td><td>' + info.libera + '</td></tr></table>' +
               '<div class="src">Fonte: ' + esc(SRC_ZTL) + '. Orari e giorni possono essere cambiati: ' +
               '<a href="' + ZTL_INFO + '" target="_blank" rel="noopener">verifica sul sito del Comune</a>.</div>';
           }
           if (b) {
             const p = b.properties;
+            const tar = TARIFFE.map(t => {
+              const hl = z && String(z.properties.DENOMINAZI).toLowerCase() === 'centrale' && t[0] === 'ZTL centrale';
+              return (hl ? '<b>' : '') + t[0] + ' ' + t[1] + (hl ? '</b>' : '');
+            }).join('<br>');
             html += (html ? '<hr>' : '') + '<h4>Zona blu · ' + esc(p.ZONA) + '</h4><span class="tag inf">Informativo</span><table>' +
-              '<tr><td>Sottozona</td><td>' + esc(p.SOTTOZONA) + '</td></tr></table>' +
-              '<div class="src">Sosta a pagamento: orari e tariffe su <a href="' + GTT_SOSTA + '" target="_blank" rel="noopener">GTT</a>; ' +
-              'fanno fede i cartelli in strada. Fonte: ' + esc(SRC_BLU) + '.</div>';
+              '<tr><td>Sottozona</td><td>' + esc(p.SOTTOZONA) + '</td></tr>' +
+              '<tr><td>A pagamento</td><td>Lunedì–sabato 8:00–19:30 (vicino agli ospedali fino alle 18:30)</td></tr>' +
+              '<tr><td>Tariffe all\'ora</td><td>' + tar + '</td></tr></table>' +
+              '<div class="pa"><a class="nav gm" href="' + GTT_SOSTA + '" target="_blank" rel="noopener">Paga con SostAPP</a></div>' +
+              '<div class="src">La tariffa della via è sul cartello e sul parcometro. Orari e tariffe: ' +
+              '<a href="' + GTT_TARIFFE + '" target="_blank" rel="noopener">GTT</a>, verificati il 4/12/2026. Zone: ' + esc(SRC_BLU) + '.</div>';
           }
           html += '<div class="pa">' + navLinks(e.lngLat.lat, e.lngLat.lng) + '</div>';
           new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(e.lngLat).setHTML('<div class="popup">' + html + '</div>').addTo(map);
@@ -266,22 +314,7 @@
       try {
         PARKS = (await fetch('data/parcheggi_strutture.json').then(r => r.json()))
           .map(p => ({ ...p, liberi: null }));
-        map.addSource('parcheggi', { type: 'geojson', data: parksGeoJSON() });
-        map.addLayer({
-          id: 'parcheggi-circle', type: 'circle', source: 'parcheggi',
-          paint: {
-            'circle-radius': 9,
-            'circle-color': ['match', ['get', 'lv'], 'ok', '#2e7d32', 'quasi', '#f9a825', 'pieno', '#c62828', '#78909c'],
-            'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5
-          }
-        });
-        map.on('click', 'parcheggi-circle', e => {
-          const f = e.features && e.features[0];
-          if (!f) return;
-          const p = PARKS[f.properties.i];
-          new maplibregl.Popup({ maxWidth: '300px' }).setLngLat([p.lng, p.lat]).setHTML(parkPopupHtml(p)).addTo(map);
-        });
-        pointer('parcheggi-circle');
+        renderMarkers();
         await loadLive();
         if (LIVE_URL) setInterval(loadLive, LIVE_REFRESH_MS);
       } catch (err) {
