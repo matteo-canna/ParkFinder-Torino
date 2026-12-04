@@ -245,7 +245,9 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .note { font-size: 12px; color: var(--ink-3); margin: 14px 2px 0; line-height: 1.45; }
 .note a { color: var(--brand); }
 .tariffe { list-style: none; margin: 0; padding: 0; }
-.tariffe li { display: flex; justify-content: space-between; padding: 3px 0; }
+.tariffe li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; padding: 3px 0; font-variant-numeric: tabular-nums; }
+.tariffe li span + span { text-align: right; min-width: 4.2em; }
+.tariffe li.th { font-size: 12px; font-weight: 400; color: var(--ink-3); padding-bottom: 0; }
 .tariffe li.hl { color: var(--brand); }
 
 /* Come pagare */

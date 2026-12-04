@@ -1,7 +1,7 @@
 // Test della logica pura di ParkFinder. Esegui con: node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { distance, fmtDist, posti, ago, easter, holidayName, romeParts, fromRome, ZTL_TO, paidNowTo, MI_RULES, areaActive, ZTL_BO, varcoActive,
+import { distance, fmtDist, posti, ago, easter, holidayName, romeParts, fromRome, ZTL_TO, paidNowTo, tariffeTo, MI_RULES, areaActive, ZTL_BO, varcoActive,
   stimaFrom, parsePrice, bestSlot, slotLabel } from '../assets/logic.js';
 
 test('Pasqua e Pasquetta', () => {
@@ -34,6 +34,12 @@ test('regole di Torino', () => {
   assert.equal(paidNowTo(6, 12 * 60), true);   // sabato mezzogiorno
   assert.equal(paidNowTo(0, 12 * 60), false);  // domenica
   assert.equal(paidNowTo(2, 19 * 60 + 45), false);
+  assert.equal(ZTL_TO.valentino.active(0, 3 * 60), true); // 24 ore su 24
+  assert.deepEqual(tariffeTo('A3', true), ['ZTL centrale']);
+  assert.deepEqual(tariffeTo('A3', false), ['Ordinaria']);
+  assert.deepEqual(tariffeTo('C2'), ['Ordinaria']);
+  assert.deepEqual(tariffeTo('B2'), ['Ridotta']);
+  assert.deepEqual(tariffeTo('LINGOTTO'), []);
 });
 
 test('regole di Milano', () => {

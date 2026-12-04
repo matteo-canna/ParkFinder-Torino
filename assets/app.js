@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
-import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel } from './logic.js?v=20';
+import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, tariffeTo, paidNowTo as paidNow,
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel } from './logic.js?v=21';
 (() => {
   'use strict';
 
@@ -51,6 +51,8 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
   const SRC_PK = '5T Torino · Parcheggi in struttura · CC BY';
   const GTT_SOSTA = 'https://www.gtt.to.it/cms/parcheggi/sosta';
   const GTT_TARIFFE = 'https://www.gtt.to.it/cms/parcheggi/29-sosta/721-tarpark';
+  const GTT_MAPPA = 'https://www.gtt.to.it/cms/risorse/parcheggi/sosta/schede/mappa_zona_blu.pdf';
+  const VALENTINO_INFO = 'https://www.comune.torino.it/novita/comunicati/ztl-valentino-citta-amplia-larea-traffico-limitato-per-valorizzare-parco';
   const ZTL_INFO = 'https://www.comune.torino.it/servizi/richiedere-permesso-accesso-ad-area-ztl';
 
 
@@ -499,12 +501,14 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       html += '<div class="tagrow">' + st + '<span class="tag inf">Informativo</span></div>' +
         '<dl class="facts"><div><dt>Divieto</dt><dd>' + esc(info.quando) + '</dd></div>' +
         '<div><dt>Accesso libero</dt><dd>' + esc(info.libera) + '</dd></div></dl>' +
-        '<p class="note">"Ora" considera festivi nazionali e patrono.' + holNote(now) + ' Perimetro: ' + esc(SRC_ZTL) + '. <a href="' + ZTL_INFO + '" target="_blank" rel="noopener">Regole sul sito del Comune</a>.</p>';
+        (info.nota ? '<p class="pay-note">' + esc(info.nota) + '</p>' : '') +
+        '<p class="note">"Ora" considera festivi nazionali e patrono.' + holNote(now) + ' Perimetro: ' + esc(SRC_ZTL) + '. <a href="' + (key === 'valentino' ? VALENTINO_INFO : ZTL_INFO) + '" target="_blank" rel="noopener">Regole sul sito del Comune</a>.</p>';
     }
     if (b) {
       const p = b.properties;
       if (!title) title = 'Zona blu · ' + esc(String(p.ZONA).toLowerCase().replace(/(^|\s|-)\S/g, c => c.toUpperCase()));
-      const hl = z && String(z.properties.DENOMINAZI).toLowerCase() === 'centrale';
+      const inZtl = !!z && String(z.properties.DENOMINAZI).toLowerCase() === 'centrale';
+      const qui = tariffeTo(p.SOTTOZONA, inZtl);
       // Festivo straordinario a pagamento (solo sottozone A, in orario).
       const extra = /^A/.test(String(p.SOTTOZONA)) && TO_FESTIVI_PAGAMENTO.includes(now.y + '-' + now.mo + '-' + now.day) && m >= 480 && m < 1170;
       const st = paidNow(d, m) || extra ? '<span class="tag on">A pagamento ora</span>' : '<span class="tag off">Sosta gratuita ora</span>';
@@ -512,7 +516,12 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
         '<div class="tagrow">' + st + '<span class="tag inf">Informativo</span></div>' +
         '<dl class="facts">' + (z ? '' : '<div><dt>Sottozona</dt><dd>' + esc(p.SOTTOZONA) + '</dd></div>') +
         '<div><dt>A pagamento</dt><dd>Lun–sab 8:00–19:30<br><small style="font-weight:400;color:var(--ink-3)">vicino agli ospedali fino alle 18:30</small></dd></div>' +
-        '<div><dt>Tariffe all\'ora</dt><dd><ul class="tariffe">' + TARIFFE.map(t => '<li class="' + (hl && t[0] === 'ZTL centrale' ? 'hl' : '') + '"><span>' + t[0] + '</span>&nbsp;<span>' + t[1] + '</span></li>').join('') + '</ul></dd></div></dl>' +
+        '<div><dt>Tariffe</dt><dd><ul class="tariffe"><li class="th"><span></span><span>1 ora</span><span>giornata</span></li>' +
+        TARIFFE.map(t => '<li class="' + (qui.includes(t[0]) ? 'hl' : '') + '"><span>' + t[0] + '</span><span>' + t[1] + '</span><span>' + t[2] + '</span></li>').join('') + '</ul></dd></div></dl>' +
+        '<p class="pay-note">' + (qui.length ? 'In questa sottozona: tariffa ' + qui.map(c => c === 'ZTL centrale' ? c : c.toLowerCase()).join(' e ') +
+          (/^D/.test(p.SOTTOZONA) ? ' (smart verso ovest)' : '') + (/^(D|B2)/.test(p.SOTTOZONA) ? '; sui corsi principali di solito ordinaria' : '') + '. '
+          : 'Questa sottozona non compare nella mappa GTT di marzo 2026. ') +
+          'Fa fede il cartello della via. <a href="' + GTT_MAPPA + '" target="_blank" rel="noopener">Mappa GTT delle tariffe</a></p>' +
         '<h3 class="sec-title">' + icon('card', 18) + 'Come pagare</h3>' + streetPayHtml('torino') +
         '<div class="actions"><a class="btn wide" href="' + GTT_SOSTA + '" target="_blank" rel="noopener">' + icon('card') + 'Paga con SostAPP</a></div>' +
         (extra ? '<p class="pay-note">Oggi è festivo ma in centro (sottozone A) la sosta è a pagamento per l\'apertura dei negozi (avviso GTT).</p>' : '') +
@@ -637,10 +646,13 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi in diretta: Torino (5T), Firenze (Firenze Parcheggi), Bologna (3 parcheggi del Comune), Bolzano, Merano, Bressanone e Brunico (Open Data Hub)</dd></div>' +
       '<div><dt><span class="tag est">Stimato</span></dt><dd>Sosta su strada: dall\'occupazione dei parcheggi in struttura entro 1 km (almeno 2 con dato in diretta). Non è un conteggio dei posti in strada</dd></div>' +
       '<div><dt><span class="tag est">Stimato</span></dt><dd>"Di solito": media dei posti liberi nello stesso giorno e alla stessa ora, dallo storico salvato ogni 5 minuti (città con diretta)</dd></div>' +
-      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Torino: zone blu e ZTL del Comune (2019), orari e tariffe GTT verificati il 4/12/2026</dd></div>' +
+      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Torino: zone blu e ZTL del Comune (2019), orari e tariffe GTT verificati il 4/12/2026. Rispetto alla mappa GTT di marzo 2026 mancano le vie a pagamento a nord di corso Regina Margherita (verso Aurora) e l\'ampliamento della ZTL Valentino; la sottozona Lingotto non compare più nella mappa GTT</dd></div>' +
+      '<div><dt><span class="tag ver">Verificato</span></dt><dd>Varchi ZTL: Torino (5T) e Area C e B di Milano (Comune). Traffico in diretta a Torino: sensori 5T</dd></div>' +
+      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Bologna: ZTL (7–20 tutti i giorni), area T e zone pedonali dal Comune; strisce blu non disponibili come dati aperti</dd></div>' +
+      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Parcheggi gratuiti, disabili, ricariche, moto e camper: OpenStreetMap, inseriti da volontari</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Milano: ambiti della sosta, ZTL, Area B e Area C del Comune (2026), tariffe ATM verificate il 4/12/2026. Posti liberi in diretta non disponibili come dati aperti</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Pagamenti: dai siti dei gestori, verificati il 4/12/2026. "Da verificare" dove il gestore non li pubblica</dd></div></dl>' +
-      '<p class="note">Fonti: 5T Torino e Città di Torino (open data, CC BY), GTT, Comune di Milano e AMAT (open data, CC BY), ATM, Comuni di Firenze, Bologna, Napoli e Trento (open data), Open Data Hub Alto Adige, mappa OpenFreeMap © OpenStreetMap. App personale e non commerciale. Fanno sempre fede i cartelli in strada.</p></div>';
+      '<p class="note">Fonti: 5T Torino (IODL 2.0) e Città di Torino (open data, CC BY), GTT, Comune di Milano e AMAT (open data, CC BY), ATM, Comuni di Firenze, Bologna, Napoli e Trento (open data), Open Data Hub Alto Adige, OpenStreetMap (ODbL), mappa OpenFreeMap. App personale e non commerciale. Fanno sempre fede i cartelli in strada.</p></div>';
     if (isMobile()) setSnap('full');
   }
 

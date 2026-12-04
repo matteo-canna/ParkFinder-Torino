@@ -71,10 +71,23 @@ export const ZTL_TO = {
     active: (d, m) => d >= 1 && d <= 5 && m >= 450 && m < 630 },
   romana: { nome: 'ZTL Romana', quando: 'Tutti i giorni 21:00–7:30', libera: 'Dalle 7:30 alle 21:00 (piazza Emanuele Filiberto: divieto dalle 19:30)',
     active: (d, m) => m >= 1260 || m < 450 },
-  valentino: { nome: 'ZTL Valentino', quando: 'Tutto il giorno (dato 2019, non verificato)', libera: 'Da verificare', active: null }
+  // Comunicato del Comune n. 112 del 24/3/2026: divieto "tutti i giorni, 24 ore su 24", eccetto i mezzi autorizzati.
+  valentino: { nome: 'ZTL Valentino', quando: 'Tutti i giorni, 24 ore su 24', libera: 'Mai: solo mezzi autorizzati', active: () => true,
+    nota: 'Dal 24/3/2026 la ZTL comprende anche viale Medaglie d\'Oro e il tratto nord di viale Ceppi, che il perimetro sulla mappa (del 2019) non mostra ancora.' }
 };
-// Sosta a pagamento GTT (verificata il 4/12/2026): tariffe orarie per classe.
-export const TARIFFE_TO = [['ZTL centrale', '2,80 €'], ['Ordinaria', '1,70 €'], ['Ridotta', '1,50 €'], ['Smart', '1,20 €']];
+// Sosta a pagamento GTT (verificata il 4/12/2026): classe, 1 ora, biglietto giornaliero.
+export const TARIFFE_TO = [['ZTL centrale', '2,80 €', '19,00 €'], ['Ordinaria', '1,70 €', '11,50 €'], ['Ridotta', '1,50 €', '10,50 €'], ['Smart', '1,20 €', '8,00 €']];
+// Tariffe presenti in ogni sottozona, lette sulla mappa GTT della sosta a pagamento (aggiornamento marzo 2026).
+// La tariffa vale via per via: questa è l'indicazione per la sottozona, il cartello fa fede.
+export function tariffeTo(sz, inZtl) {
+  const z = String(sz || '').toUpperCase();
+  if (/^A\d/.test(z)) return inZtl ? ['ZTL centrale'] : ['Ordinaria'];
+  if (/^[BCE]1$|^C\d$/.test(z)) return ['Ordinaria'];
+  if (z === 'B2') return ['Ridotta'];
+  if (/^D\d$/.test(z)) return ['Ridotta', 'Smart'];
+  if (z === 'VALENTINO') return ['Smart'];
+  return [];
+}
 export const paidNowTo = (d, m) => d >= 1 && d <= 6 && m >= 480 && m < 1170;
 // GTT rende a pagamento le strisce blu dell'area centrale (sottozone A) in alcuni festivi di dicembre.
 export const TO_FESTIVI_PAGAMENTO = ['2026-12-8', '2026-12-13', '2026-12-20'];
