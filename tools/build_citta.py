@@ -72,6 +72,39 @@ for x in bo:
               'url': 'https://opendata.comune.bologna.it/explore/dataset/parcheggi/'}
 save('bologna', parks)
 
+# Bologna: ZTL del centro storico, area T e zone pedonali (perimetri del Comune).
+# Regole dal sito del Comune: ZTL tutti i giorni 7-20; area T e zone pedonali 24 ore su 24.
+def bo_geo(ds):
+    return json.loads(get('https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/%s/exports/geojson' % ds))['features']
+
+def r5(c):  # 5 decimali (circa 1 m): file più leggero
+    return [r5(x) for x in c] if isinstance(c[0], list) else [round(c[0], 5), round(c[1], 5)]
+
+def via(p):
+    v = sorted({p.get('nomevia%d' % i) for i in range(1, 8)} - {None, ''})
+    return ', '.join(x.title() for x in v[:3]) or None
+
+ztl = []
+for tipo, ds in (('ZTL', 'zona-a-traffico-limitato'), ('T', 'zona-t-centro-storico'), ('AP', 'zona-pedonale-centro-storico')):
+    for f in bo_geo(ds):
+        p = f['properties']
+        if p.get('stato') not in (None, 'A'):
+            continue  # solo perimetri attivi
+        ztl.append({'type': 'Feature', 'properties': {'tipo': tipo, 'nome': via(p), 'codice': p.get('codice')},
+                    'geometry': {'type': f['geometry']['type'], 'coordinates': r5(f['geometry']['coordinates'])}})
+ztl.sort(key=lambda f: (f['properties']['tipo'], str(f['properties']['codice']), json.dumps(f['geometry']['coordinates'][:1])[:40]))
+# Bordo tratteggiato solo sul contorno esterno dei pezzi grandi: i "buchi" (zone pedonali) e i pezzetti
+# interni renderebbero il centro illeggibile.
+def area_m2(r):
+    k = 111320 * math.cos(math.radians(r[0][1]))
+    return abs(sum(r[i][0] * k * r[i + 1][1] * 110540 - r[i + 1][0] * k * r[i][1] * 110540 for i in range(len(r) - 1))) / 2
+bordi = [poly[0] for f in ztl if f['properties']['tipo'] == 'ZTL'
+         for poly in (f['geometry']['coordinates'] if f['geometry']['type'] == 'MultiPolygon' else [f['geometry']['coordinates']])
+         if area_m2(poly[0]) > 20000]
+ztl.append({'type': 'Feature', 'properties': {'tipo': 'BORDO'}, 'geometry': {'type': 'MultiLineString', 'coordinates': bordi}})
+json.dump({'type': 'FeatureCollection', 'features': ztl}, open(OUT + 'bologna/ztl.geojson', 'w'), ensure_ascii=False, separators=(',', ':'))
+print('bologna ztl', len(ztl))
+
 # --- Alto Adige (Open Data Hub): parcheggi con dato fresco vicino a Bolzano, Merano, Bressanone, Brunico ---
 CENTRI = {'bolzano': (11.3548, 46.4983), 'merano': (11.1594, 46.6713), 'bressanone': (11.6566, 46.7155), 'brunico': (11.9362, 46.7963)}
 odh = json.loads(get('https://mobility.api.opendatahub.com/v2/flat/ParkingStation/free/latest?limit=-1&select=scode,sname,sorigin,mvalue,mvalidtime,scoordinate,smetadata&where=sactive.eq.true'))['data']

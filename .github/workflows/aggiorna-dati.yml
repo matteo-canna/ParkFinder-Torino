@@ -1,4 +1,4 @@
-# Ogni lunedì: controlla le fonti dei posti liberi e aggiorna i parcheggi delle città aggiunte.
+# Ogni lunedì: controlla le fonti dei posti liberi, aggiorna i parcheggi delle città aggiunte, la ZTL di Bologna e i servizi OpenStreetMap.
 # Se una fonte è ferma il controllo fallisce e GitHub manda una mail al proprietario del repository.
 name: Aggiorna dati
 
@@ -21,6 +21,10 @@ jobs:
       - run: pip install pyproj
       - name: Aggiorna i parcheggi di Firenze, Bologna, Alto Adige, Napoli, Trento
         run: python3 tools/build_citta.py
+      - name: Aggiorna i servizi da OpenStreetMap (parcheggi gratuiti, disabili, ricariche, moto, camper)
+        run: python3 tools/build_osm.py
+      - name: Aggiorna i varchi ZTL (Torino da 5T, Area C e B di Milano)
+        run: python3 tools/build_varchi.py
       - name: Pubblica le modifiche, se ce ne sono
         run: |
           if git diff --quiet; then echo "Nessuna modifica"; exit 0; fi

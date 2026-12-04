@@ -1,6 +1,8 @@
 // ParkFinder – ponte 5T e storico dei posti liberi di Torino.
 // GET /        → feed XML di 5T con l'intestazione CORS (come prima).
 // GET /stime   → medie storiche dei posti liberi per ogni parcheggio, adesso e tra un'ora.
+// GET /storico?id=… → andamento di un parcheggio: medie per giorno e mezz'ora, ultime 24 ore.
+// GET /traffico → velocità medie dei sensori 5T negli ultimi 5 minuti (get_fdt, IODL 2.0).
 // Ogni 5 minuti (cron) salva la rilevazione di 5T nel database D1.
 const UPSTREAM = "https://opendata.5t.torino.it/get_pk";
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET" };
@@ -34,6 +36,22 @@ export function parseFeed(xml: string): { time: number; parks: { id: string; fre
 		if (id && attr("status") === "1" && free != null && free !== "" && !Number.isNaN(Number(free))) parks.push({ id, free: Number(free) });
 	}
 	return { time, parks };
+}
+
+// Velocità dei sensori 5T: solo quelli con dato valido (accuratezza > 0). [lat, lng, km/h, strada]
+const XML_ENT: Record<string, string> = { amp: "&", apos: "'", quot: '"', lt: "<", gt: ">" };
+export function parseTraffic(xml: string): { at: number | null; s: [number, number, number, string][] } {
+	const end = /end_time="([^"]+)"/.exec(xml);
+	const a = (src: string, k: string) => new RegExp(`\\b${k}="([^"]*)"`).exec(src)?.[1];
+	const s: [number, number, number, string][] = [];
+	for (const m of xml.matchAll(/<FDT_data\b([^>]*)>\s*<speedflow\b([^>]*)\/>/g)) {
+		const acc = Number(a(m[1], "accuracy")), v = Number(a(m[2], "speed"));
+		const lat = Number(a(m[1], "lat")), lng = Number(a(m[1], "lng"));
+		if (!(acc > 0) || !(v > 0) || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+		const road = (a(m[1], "Road_name") || "").replace(/&(\w+);/g, (x, e) => XML_ENT[e] ?? x).replace(/\s*\(TO\)$/, "").trim();
+		s.push([lat, lng, Math.round(v), road]);
+	}
+	return { at: end ? Date.parse(end[1]) : null, s };
 }
 
 async function ensureSchema(db: D1Database) {
@@ -144,13 +162,38 @@ async function estimates(env: Env): Promise<Response> {
 	);
 }
 
+// Andamento di un parcheggio: medie per giorno della settimana e mezz'ora, più le rilevazioni delle ultime 24 ore.
+async function history(env: Env, id: string): Promise<Response> {
+	await ensureSchema(env.DB);
+	const { results: st } = await env.DB.prepare("SELECT dow, slot, n, sum FROM stats WHERE id = ?").bind(id)
+		.all<{ dow: number; slot: number; n: number; sum: number }>();
+	const { results: rec } = await env.DB.prepare("SELECT ts, free FROM samples WHERE id = ? AND ts >= ? ORDER BY ts").bind(id, Date.now() - 86400000)
+		.all<{ ts: number; free: number }>();
+	const days: { slot: number; avg: number; n: number }[][] = Array.from({ length: 7 }, () => []);
+	for (const r of st) days[r.dow].push({ slot: r.slot, avg: Math.round(r.sum / r.n), n: r.n });
+	days.forEach((d) => d.sort((x, y) => x.slot - y.slot));
+	return Response.json({ id, days, recent: rec.map((r) => [r.ts, r.free]) }, { headers: { ...CORS, "Cache-Control": "public, max-age=300" } });
+}
+
 export default {
 	async fetch(request, env) {
 		if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
 		if (request.method !== "GET") return new Response("Metodo non consentito", { status: 405, headers: CORS });
-		if (new URL(request.url).pathname === "/stime") {
+		const url = new URL(request.url);
+		if (url.pathname === "/stime") {
 			try { return await estimates(env); }
 			catch { return new Response("Stime non disponibili", { status: 503, headers: CORS }); }
+		}
+		if (url.pathname === "/storico") {
+			const id = url.searchParams.get("id") || "";
+			if (!/^[\w.:-]{1,80}$/.test(id)) return new Response("Parcheggio non valido", { status: 400, headers: CORS });
+			try { return await history(env, id); }
+			catch { return new Response("Storico non disponibile", { status: 503, headers: CORS }); }
+		}
+		if (url.pathname === "/traffico") {
+			const r = await fetch("https://opendata.5t.torino.it/get_fdt", { cf: { cacheTtl: 120, cacheEverything: true } });
+			if (!r.ok) return new Response("5T non disponibile", { status: 502, headers: CORS });
+			return Response.json(parseTraffic(await r.text()), { headers: { ...CORS, "Cache-Control": "public, max-age=120" } });
 		}
 		const upstream = await fetch(UPSTREAM, { cf: { cacheTtl: 60, cacheEverything: true } });
 		if (!upstream.ok) return new Response("5T non disponibile", { status: 502, headers: CORS });

@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel } from './logic.js?v=17';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel } from './logic.js?v=19';
 (() => {
   'use strict';
 
@@ -38,6 +38,8 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
   const SRC_PK_MI = 'Comune di Milano (AMAT) e ATM · Parcheggi · CC BY · solo capienza';
   const SRC_SOSTA_MI = 'Comune di Milano · Ambiti della sosta · CC BY';
   const SRC_ZTL_MI = 'Comune di Milano · Aree pedonali, ZTL, Area B e Area C · CC BY';
+  const SRC_ZTL_BO = 'Comune di Bologna · ZTL e area T (dato del 2021), zone pedonali · CC BY 4.0';
+  const ZTL_BO_INFO = 'https://www.comune.bologna.it/informazioni/zona-traffico-limitato-ztl';
   const ATM_TARIFFE = 'https://www.atm.it/it/AltriServizi/Auto/Documents/tariffe%20e%20aree%20sosta.pdf';
   const AREAC_INFO = 'https://www.atm.it/it/AltriServizi/Auto/Pagine/AreaC.aspx';
 
@@ -65,6 +67,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     car: '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>',
     walk: '<circle cx="13" cy="4" r="2"/><path d="m10 21 2-6 3 3v3M9 12l2-4 4 2 2 3M11 8l-2 5"/>',
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".5"/>',
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
   };
   const icon = (n, s = 20) => '<svg class="i" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" aria-hidden="true">' + P[n] + '</svg>';
@@ -476,6 +479,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
 
   function renderZone(feats, lngLat) {
     if (feats.some(f => /-mi-/.test(f.layer.id))) return renderZoneMilano(feats, lngLat);
+    if (feats.some(f => /-bo-/.test(f.layer.id))) return renderZoneBologna(feats, lngLat);
     const sf = feats.find(f => f.layer.id === 'stima-fill');
     if (!feats.some(f => f.layer.id === 'ztl-fill' || f.layer.id === 'blu-fill')) return renderStima(lngLat, sf);
     view = 'zone'; select(-1);
@@ -572,7 +576,35 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     if (isMobile()) setSnap('half');
   }
 
-  // Punto fuori dalle zone di Torino e Milano: solo la stima della sosta su strada.
+  // Scheda di un punto a Bologna: zona pedonale, area T, ZTL (dalla più restrittiva), poi la stima su strada.
+  function renderZoneBologna(feats, lngLat) {
+    view = 'zone'; select(-1);
+    const now = romeNow('bologna'), { d, m } = now;
+    const order = { AP: 0, T: 1, ZTL: 2 };
+    const areas = feats.filter(f => f.layer.id === 'ztl-bo-fill').map(f => f.properties)
+      .filter((p, i, a) => a.findIndex(q => q.tipo === p.tipo) === i)
+      .sort((a, b) => order[a.tipo] - order[b.tipo]);
+    const sf = feats.find(f => f.layer.id === 'stima-fill');
+    let html = '', title = '';
+    areas.forEach((a, i) => {
+      const info = ZTL_BO[a.tipo];
+      const n = info.nome + (a.tipo === 'AP' && a.nome ? ' · ' + esc(a.nome) : '');
+      if (!title) title = n;
+      const st = info.active(d, m) ? '<span class="tag on">Divieto attivo ora</span>' : '<span class="tag off">Accesso libero ora</span>';
+      html += (i ? '<h3 class="sec-title">' + n + '</h3>' : '') + '<div class="tagrow">' + st + '<span class="tag inf">Informativo</span></div>' +
+        '<dl class="facts"><div><dt>Divieto</dt><dd>' + info.quando + '</dd></div><div><dt>Accesso libero</dt><dd>' + info.libera + '</dd></div></dl>';
+    });
+    html += '<p class="note">Possono entrare, tra gli altri, moto e ciclomotori, clienti di alberghi e autorimesse, e chi ha il ticket o il contrassegno. ' +
+      'Nelle ZTL speciali (Università, San Francesco-Pratello, Moline-Capo di Lucca) e nell\'area T valgono regole in più: guarda il cartello. ' +
+      'La sosta sulle strisce blu di Bologna non è nei dati aperti. Perimetri: ' + esc(SRC_ZTL_BO) + '. <a href="' + ZTL_BO_INFO + '" target="_blank" rel="noopener">Regole sul sito del Comune</a>, verificate il 4/12/2026.</p>';
+    html += stimaHtml(lngLat, sf);
+    html += '<div class="actions"><button type="button" class="btn sec wide" data-act="near" data-lat="' + lngLat.lat + '" data-lng="' + lngLat.lng + '">' + icon('list') + 'Parcheggi vicino a questo punto</button></div>';
+    $('sheet-head').innerHTML = headHtml(title, '', true);
+    $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<div class="detail">' + html + '</div>';
+    if (isMobile()) setSnap('half');
+  }
+
+  // Punto fuori dalle zone di Torino, Milano e Bologna: solo la stima della sosta su strada.
   function renderStima(lngLat, sf) {
     view = 'zone'; select(-1);
     $('sheet-head').innerHTML = headHtml('Sosta su strada', '', true);
@@ -595,7 +627,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<li><span class="area" style="background:rgba(37,99,235,.12);border:2px solid var(--blu)"></span>Zona blu (Torino) o ambito della sosta (Milano)</li>' +
       '<li><span class="area" style="background:rgba(220,38,38,.08);border:2px dashed var(--ztl)"></span>ZTL, Area C e aree pedonali</li>' +
       '<li><span class="area" style="border:2px dotted var(--ztl)"></span>Area B (Milano): quasi tutta la città</li>' +
-      '<li><span class="area" style="background:linear-gradient(90deg,rgba(22,163,74,.35) 33%,rgba(245,158,11,.35) 33% 66%,rgba(220,38,38,.35) 66%)"></span>Stima della sosta su strada: facile, possibile, difficile (pulsante "Strada")</li>' +
+      '<li><span class="area" style="background:linear-gradient(90deg,rgba(22,163,74,.35) 33%,rgba(245,158,11,.35) 33% 66%,rgba(220,38,38,.35) 66%)"></span>Stima della sosta su strada: facile, possibile, difficile (si accende dal pannello Livelli)</li>' +
       '</ul><h3 class="sec-title">Quanto fidarsi dei dati</h3>' +
       '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi in diretta: Torino (5T), Firenze (Firenze Parcheggi), Bologna (3 parcheggi del Comune), Bolzano, Merano, Bressanone e Brunico (Open Data Hub)</dd></div>' +
       '<div><dt><span class="tag est">Stimato</span></dt><dd>Sosta su strada: dall\'occupazione dei parcheggi in struttura entro 1 km (almeno 2 con dato in diretta). Non è un conteggio dei posti in strada</dd></div>' +
@@ -763,7 +795,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
 
   // Raggruppamento: i segnaposto a meno di 60 px uno dall'altro diventano una bolla con il numero di parcheggi.
   // Toccandola la mappa si avvicina. Sopra lo zoom 15 si vedono sempre tutti.
-  let parksOn = true, CLUSTERS = [];
+  let parksOn = recall('pf-layers', {}).parks !== false, CLUSTERS = [];
   function clusterize() {
     CLUSTERS.forEach(m => m.remove()); CLUSTERS = [];
     const show = new Array(PARKS.length).fill(parksOn);
@@ -938,6 +970,20 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     // Aree pedonali solo riempite (sono 110 strade e piazze: col bordo coprirebbero il perimetro dell'Area C).
     map.addLayer({ id: 'ztl-mi-line', type: 'line', source: 'ztl-mi', filter: ['in', ['get', 'tipo'], ['literal', ['AREA_C', 'ZTL']]],
       paint: { 'line-color': ROSSO, 'line-width': ['match', ['get', 'tipo'], 'AREA_C', 2.5, 1.5], 'line-dasharray': [2, 1.5] } });
+    // Bologna: ZTL del centro storico, area T e zone pedonali.
+    const ztlBo = await fetch('data/bologna/ztl.geojson').then(r => r.json()).catch(() => null);
+    if (ztlBo) {
+      map.addSource('ztl-bo', { type: 'geojson', data: ztlBo });
+      map.addLayer({ id: 'ztl-bo-fill', type: 'fill', source: 'ztl-bo', filter: ['!=', ['get', 'tipo'], 'BORDO'], paint: { 'fill-color': ROSSO,
+        'fill-opacity': ['match', ['get', 'tipo'], 'ZTL', dark ? 0.07 : 0.05, dark ? 0.22 : 0.16] } });
+      map.addLayer({ id: 'ztl-bo-line', type: 'line', source: 'ztl-bo', filter: ['in', ['get', 'tipo'], ['literal', ['BORDO', 'T']]],
+        paint: { 'line-color': ROSSO, 'line-width': ['match', ['get', 'tipo'], 'BORDO', 2.5, 1.5], 'line-dasharray': [2, 1.5] } });
+    }
+    map.addSource('osm', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'osm-pt', type: 'circle', source: 'osm', minzoom: 11, filter: NO_OSM, paint: {
+      'circle-color': ['case', ['in', 'ricarica', ['get', 'k']], '#7c3aed', ['in', 'moto', ['get', 'k']], '#ea580c', ['in', 'camper', ['get', 'k']], '#92400e',
+        ['in', 'disabili', ['get', 'k']], '#1d4ed8', '#0d9488'],
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 16, 7.5], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
     map.addLayer({ id: 'ztl-mi-bline', type: 'line', source: 'ztl-mi', filter: ['==', ['get', 'tipo'], 'AREA_B'],
       paint: { 'line-color': ROSSO, 'line-width': 1.8, 'line-dasharray': [0.6, 2], 'line-opacity': 0.8 } });
   }
@@ -996,15 +1042,91 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
   $('info').addEventListener('click', renderInfo);
   $('car').addEventListener('click', renderCar);
 
-  // Livelli on/off
-  document.querySelectorAll('.chip[data-layer]').forEach(btn => btn.addEventListener('click', () => {
-    const on = btn.getAttribute('aria-pressed') !== 'true';
-    btn.setAttribute('aria-pressed', String(on));
-    const layer = btn.dataset.layer;
-    if (layer === 'parks') { parksOn = on; clusterize(); }
-    else [layer + '-fill', layer + '-line', layer + '-mi-fill', layer + '-mi-line', layer + '-mi-bline'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
-  }));
+  // ---------- Livelli della mappa ----------
+  // Servizi da OpenStreetMap (dati inseriti da volontari, © OpenStreetMap ODbL): caricati solo quando si accendono.
+  const OSM_KINDS = {
+    gratuito: { nome: 'Parcheggi gratuiti', uno: 'Parcheggio gratuito', col: '#0d9488' },
+    disabili: { nome: 'Posti per disabili', uno: 'Posto per disabili', col: '#1d4ed8' },
+    ricarica: { nome: 'Ricariche elettriche', uno: 'Ricarica elettrica', col: '#7c3aed' },
+    moto: { nome: 'Parcheggi moto', uno: 'Parcheggio moto', col: '#ea580c' },
+    camper: { nome: 'Aree camper', uno: 'Area camper', col: '#92400e' }
+  };
+  // Valori di OpenStreetMap (in inglese) tradotti per la scheda.
+  const OSM_ACCESS = { yes: 'Pubblico', public: 'Pubblico', permissive: 'Aperto al pubblico', customers: 'Solo clienti', destination: 'Solo per chi va lì',
+    private: 'Privato', no: 'Vietato', permit: 'Con permesso', residents: 'Solo residenti', designated: 'Riservato' };
+  const OSM_YESNO = { yes: 'Sì', no: 'No' };
+  const LAYER_DEF = [
+    { k: 'parks', nome: 'Parcheggi in struttura', sw: 'var(--ok)' },
+    { k: 'blu', nome: 'Zone blu e sosta su strada', sw: 'var(--blu)', note: 'Torino e Milano' },
+    { k: 'ztl', nome: 'ZTL e aree pedonali', sw: 'var(--ztl)', note: 'Torino, Milano (con Area B e C) e Bologna' },
+    { k: 'stima', nome: 'Stima della sosta su strada', sw: 'linear-gradient(90deg,#16a34a 33%,#f59e0b 33% 66%,#dc2626 66%)', note: 'Città con dati in diretta' },
+    ...Object.entries(OSM_KINDS).map(([k, v]) => ({ k: 'osm-' + k, nome: v.nome, sw: v.col, note: 'OpenStreetMap', osm: true }))
+  ];
+  const LAYERS = Object.assign({ parks: true, blu: true, ztl: true, stima: true }, recall('pf-layers', {}));
+  let osmLoaded = false;
+  const NO_OSM = ['==', ['get', 'k'], '-']; // filtro che non mostra nessun punto (espressione, non il vecchio formato)
+  async function loadOsm() {
+    if (osmLoaded || !map.getSource('osm')) return;
+    osmLoaded = true;
+    const all = await Promise.all(Object.keys(CITIES).map(c => fetch('data/' + c + '/osm.json').then(r => r.ok ? r.json() : null).catch(() => null)));
+    map.getSource('osm').setData({ type: 'FeatureCollection', features: all.filter(Boolean).flatMap(x => x.features) });
+  }
+  function updateOsmFilter() {
+    if (!map.getLayer('osm-pt')) return;
+    const on = Object.keys(OSM_KINDS).filter(k => LAYERS['osm-' + k]);
+    map.setFilter('osm-pt', on.length ? ['any', ...on.map(k => ['in', k, ['get', 'k']])] : NO_OSM);
+  }
+  function applyLayer(key) {
+    const on = !!LAYERS[key];
+    document.querySelectorAll('.chip[data-layer="' + key + '"]').forEach(b => b.setAttribute('aria-pressed', String(on)));
+    if (key === 'parks') { parksOn = on; clusterize(); return; }
+    if (key.startsWith('osm-')) { if (on) loadOsm(); updateOsmFilter(); return; }
+    [key + '-fill', key + '-line', key + '-mi-fill', key + '-mi-line', key + '-mi-bline', key + '-bo-fill', key + '-bo-line', key + '-pt'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
+  }
+  function setLayer(key, on) { LAYERS[key] = on; store('pf-layers', LAYERS); applyLayer(key); }
+  document.querySelectorAll('.chip[data-layer]').forEach(btn => btn.addEventListener('click', () => setLayer(btn.dataset.layer, !LAYERS[btn.dataset.layer])));
 
+  // Pannello "Livelli": tutti gli interruttori, compresi quelli che non stanno nella fila di pulsanti.
+  function renderLayers() {
+    view = 'layers'; select(-1);
+    $('sheet-head').innerHTML = headHtml('Livelli della mappa', '', true);
+    $('sheet-body').scrollTop = 0;
+    $('sheet-body').innerHTML = '<div class="detail"><ul class="layer-list">' + LAYER_DEF.map(l =>
+      '<li><button type="button" class="layer-row" role="switch" data-layer-row="' + l.k + '" aria-checked="' + !!LAYERS[l.k] + '">' +
+      '<i class="sw" style="background:' + l.sw + '" aria-hidden="true"></i><span><b>' + l.nome + '</b>' + (l.note ? '<small>' + l.note + '</small>' : '') + '</span>' +
+      '<span class="switch" aria-hidden="true"></span></button></li>').join('') + '</ul>' +
+      '<p class="note">I livelli da OpenStreetMap sono inseriti da volontari: utili, ma possono essere incompleti o non aggiornati. Dati © OpenStreetMap (ODbL).</p></div>';
+    if (isMobile()) setSnap('full');
+  }
+  $('layers').addEventListener('click', renderLayers);
+
+  // Scheda di un punto OpenStreetMap (parcheggio gratuito, posto disabili, ricarica, moto, camper).
+  function renderOsm(f) {
+    view = 'zone'; select(-1);
+    const p = f.properties, kinds = p.k.split(',');
+    const [lng, lat] = f.geometry.coordinates;
+    const title = p.name || OSM_KINDS[kinds[0]].uno;
+    const facts = [['Tipo', kinds.map(k => OSM_KINDS[k].nome).join(', ')]];
+    if (p.capacity) facts.push(['Posti', esc(p.capacity)]);
+    if (p['capacity:disabled'] && p['capacity:disabled'] !== 'yes') facts.push(['Posti per disabili', esc(p['capacity:disabled'])]);
+    if (p.operator || p.network) facts.push(['Gestore', esc(p.operator || p.network)]);
+    if (p.opening_hours) facts.push(['Orari', esc(p.opening_hours)]);
+    if (p.maxstay) facts.push(['Sosta massima', esc(p.maxstay)]);
+    const prese = [['socket:type2', 'Tipo 2'], ['socket:type2_combo', 'CCS'], ['socket:chademo', 'CHAdeMO'], ['socket:schuko', 'Schuko']].filter(x => p[x[0]]).map(x => x[1] + ' (' + p[x[0]] + ')');
+    if (prese.length) facts.push(['Prese', prese.join(', ')]);
+    if (p.charge) facts.push(['Costo', esc(p.charge)]);
+    if (p.fee) facts.push(['A pagamento', OSM_YESNO[p.fee] || esc(p.fee)]);
+    if (p.access) facts.push(['Accesso', OSM_ACCESS[p.access] || esc(p.access)]);
+    if (p.covered) facts.push(['Coperto', OSM_YESNO[p.covered] || esc(p.covered)]);
+    $('sheet-head').innerHTML = headHtml(esc(title), '', true);
+    $('sheet-body').scrollTop = 0;
+    $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow"><span class="tag inf">Informativo · OpenStreetMap</span></div>' +
+      '<dl class="facts">' + facts.map(x => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>' + navButtons(lat, lng) +
+      '<p class="note">Dati © <a href="https://www.openstreetmap.org/' + ({ n: 'node', w: 'way', r: 'relation' })[p.osm[0]] + '/' + p.osm.slice(1) + '" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL), inseriti da volontari: verifica i cartelli sul posto.</p></div>';
+    if (isMobile()) setSnap('half');
+  }
+
+  sheet.addEventListener('click', e => { const r = e.target.closest('[data-layer-row]'); if (r) { setLayer(r.dataset.layerRow, !LAYERS[r.dataset.layerRow]); r.setAttribute('aria-checked', String(!!LAYERS[r.dataset.layerRow])); } });
   // Scelta della città dal menu
   sheet.addEventListener('change', e => {
     if (e.target.id === 'city-select') goCity(e.target.value);
@@ -1049,7 +1171,9 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
 
   // Clic sulla mappa: scheda di zona blu / ZTL
   map.on('click', e => {
-    const layers = ['ztl-fill', 'blu-fill', 'ztl-mi-fill', 'blu-mi-fill', 'stima-fill'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+    const pt = map.getLayer('osm-pt') ? map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: ['osm-pt'] }) : [];
+    if (pt.length) { renderOsm(pt[0]); return; }
+    const layers = ['ztl-fill', 'blu-fill', 'ztl-mi-fill', 'blu-mi-fill', 'ztl-bo-fill', 'stima-fill'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
     const hits = map.queryRenderedFeatures(e.point, { layers });
     if (hits.length) renderZone(hits, e.lngLat);
     else if (view !== 'list') backToList();
@@ -1081,6 +1205,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
   // ---------- Avvio ----------
   $('clear').innerHTML = icon('x');
   $('info').innerHTML = icon('info', 22);
+  $('layers').innerHTML = icon('layers', 22);
   $('locate').innerHTML = icon('locate', 22);
   $('car').innerHTML = icon('car', 22);
   setInterval(checkCarExpiry, 30000);
@@ -1100,6 +1225,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
   map.on('load', async () => {
     drawCar(); checkCarExpiry();
     try { await loadLayers(); } catch (err) { toast('Zone blu e ZTL non caricate.'); }
+    Object.keys(LAYERS).forEach(applyLayer);
     try {
       const lists = await Promise.all(Object.keys(CITIES).map(c =>
         fetch(CITIES[c].data).then(r => r.json()).then(a => a.map(p => ({ ...p, city: c, liberi: null }))).catch(() => [])));

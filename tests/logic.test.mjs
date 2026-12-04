@@ -1,7 +1,7 @@
 // Test della logica pura di ParkFinder. Esegui con: node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { distance, fmtDist, posti, ago, easter, holidayName, romeParts, fromRome, ZTL_TO, paidNowTo, MI_RULES, areaActive,
+import { distance, fmtDist, posti, ago, easter, holidayName, romeParts, fromRome, ZTL_TO, paidNowTo, MI_RULES, areaActive, ZTL_BO, varcoActive,
   stimaFrom, parsePrice, bestSlot, slotLabel } from '../assets/logic.js';
 
 test('Pasqua e Pasquetta', () => {
@@ -43,6 +43,20 @@ test('regole di Milano', () => {
   assert.equal(MI_RULES['27'].paid(0, 10 * 60, 11), false);
   assert.equal(areaActive(5, 19 * 60), true);
   assert.equal(areaActive(6, 10 * 60), false);
+});
+
+test('regole di Bologna', () => {
+  assert.equal(ZTL_BO.ZTL.active(0, 8 * 60), true);    // anche la domenica
+  assert.equal(ZTL_BO.ZTL.active(3, 20 * 60), false);  // dalle 20 libera
+  assert.equal(ZTL_BO.ZTL.active(3, 6 * 60 + 59), false);
+  assert.equal(ZTL_BO.T.active(6, 2 * 60), true);      // area T sempre
+});
+
+test('varchi attivi', () => {
+  assert.equal(varcoActive('TO', 1, 8 * 60), true);   // lunedì 8:00
+  assert.equal(varcoActive('TO', 1, 11 * 60), false); // dopo le 10:30
+  assert.equal(varcoActive('C', 1, 11 * 60), true);
+  assert.equal(varcoActive('B', 0, 11 * 60), false);  // domenica o festivo
 });
 
 test('stima della sosta su strada', () => {

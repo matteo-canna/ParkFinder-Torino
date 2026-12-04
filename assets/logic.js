@@ -98,6 +98,20 @@ export const MI_RULES = {
 // Area C e Area B: lunedì–venerdì 7:30–19:30, non nei festivi.
 export const areaActive = (d, m) => d >= 1 && d <= 5 && m >= 450 && m < 1170;
 
+// Varchi elettronici: Torino = ZTL Centrale, Milano = Area C e Area B. d e m dall'ora italiana (festivi = domenica).
+export const VARCHI_ZONA = { TO: { citta: 'torino', nome: 'ZTL Centrale', quando: 'Lunedì–venerdì 7:30–10:30' },
+  C: { citta: 'milano', nome: 'Area C', quando: 'Lunedì–venerdì 7:30–19:30' }, B: { citta: 'milano', nome: 'Area B', quando: 'Lunedì–venerdì 7:30–19:30' } };
+export const varcoActive = (z, d, m) => z === 'TO' ? ZTL_TO.centrale.active(d, m) : areaActive(d, m);
+
+// ---------- Bologna ----------
+// Dal sito del Comune (verificato il 4/12/2026): ZTL del centro storico "tutti i giorni, dalle 7 alle 20";
+// area T e zone pedonali limitate 24 ore su 24.
+export const ZTL_BO = {
+  ZTL: { nome: 'ZTL centro storico', quando: 'Tutti i giorni 7:00–20:00, festivi compresi', libera: 'Dalle 20:00 alle 7:00', active: (d, m) => m >= 420 && m < 1200 },
+  T: { nome: 'Area T', quando: '24 ore su 24', libera: 'Mai (solo autorizzati)', active: () => true },
+  AP: { nome: 'Zona pedonale', quando: '24 ore su 24', libera: 'Mai (solo autorizzati)', active: () => true }
+};
+
 // ---------- Stima della sosta su strada ----------
 // Ipotesi: se i parcheggi in struttura vicini sono quasi pieni, di solito lo è anche la strada intorno.
 // Media dell'occupazione dei parcheggi con dato in diretta entro 1 km, pesata per vicinanza (almeno 2).
