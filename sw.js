@@ -5,7 +5,7 @@
 // - Mappa (OpenFreeMap): le zone già viste restano sul telefono, così la mappa si vede anche senza rete.
 //   Le tessere hanno la data della versione nell'indirizzo e non cambiano mai: prima la cache.
 //   Stile e indice della versione possono cambiare: prima la rete. Al massimo TILE_MAX tessere (circa 40 MB).
-const CACHE = 'parkfinder-v23';
+const CACHE = 'parkfinder-v24';
 const TILES = 'parkfinder-mappa-v1';
 const TILE_MAX = 1500;
 const SHELL = [

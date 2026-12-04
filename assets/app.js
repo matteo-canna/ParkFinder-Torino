@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, tariffeTo, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=23';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=24';
 (() => {
   'use strict';
 
@@ -68,6 +68,9 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M3.3 10.5h6.6M13.9 10.5h6.8M12 14.2V21"/>',
+    voice: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+    bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
     pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
     car: '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>',
@@ -397,7 +400,8 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     const sw = '<label class="sr-only" for="city-select">Città</label><select id="city-select" class="city-btn" data-act="city">' +
       Object.keys(CITIES).sort((a, b) => CITIES[a].nome.localeCompare(CITIES[b].nome)).map(k =>
         '<option value="' + k + '"' + (k === city ? ' selected' : '') + '>' + CITIES[k].nome + (CITIES[k].live ? (CITIES[k].parziale ? ' · in parte in diretta' : '') : ' · capienza') + '</option>').join('') + '</select>';
-    $('sheet-head').innerHTML = headHtml(title, liveSummary(), false, sw);
+    $('sheet-head').innerHTML = headHtml(title, liveSummary(), false,
+      '<button type="button" class="icon-btn" data-act="drive" aria-label="Modalità guida: numeri grandi e voce">' + icon('wheel', 22) + '</button>' + sw);
     if (!PARKS.length) { $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<p class="empty">Carico i parcheggi…</p>'; return; }
     const keep = refresh ? $('sheet-body').scrollTop : 0;
     const none = !items.length ? '<p class="empty">' + (on('fav') ? 'Nessun preferito qui. Apri un parcheggio e tocca la stella.'
@@ -445,7 +449,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     $('sheet-head').innerHTML = headHtml(esc(p.nome), '', true,
       '<button type="button" class="icon-btn star-btn" data-act="fav" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Togli dai preferiti' : 'Aggiungi ai preferiti') + '">' + icon('star', 22) + '</button>');
     const keep = refresh ? $('sheet-body').scrollTop : 0;
-    $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big +
+    $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big + alertHtml(p) +
       '<dl class="facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
       estimateHtml(p) + navButtons(p.lat, p.lng) + atmAppHtml(p, pay) + parkPayHtml(p) +
       '<p class="note">Posti: ' + esc(p.city === 'milano' ? SRC_PK_MI : p.city === 'torino' ? SRC_PK : CITIES[p.city].src) + '. Distanze in linea d\'aria.</p></div>';
@@ -983,6 +987,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
   // Parcheggi che hanno un dato in diretta: Torino tutti (5T), Bologna solo i tre con sbarre, gli altri secondo la fonte.
   const hasLive = (p, src) => CITIES[p.city].live === src && (src !== 'bologna' || p.live);
   async function loadLive() {
+    const prima = new Map(PARKS.filter(p => ALERT.has(p.id)).map(p => [p.id, level(p)]));
     const srcs = [...new Set(Object.values(CITIES).map(c => c.live).filter(Boolean))];
     await Promise.all(srcs.map(async src => {
       try {
@@ -995,8 +1000,10 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       }
     }));
     setLiveChip(); renderMarkers(); clusterize(); updateStima();
+    checkAlerts(prima);
     if (view === 'list') renderList(true);
     else if (view === 'park') renderPark(selected, true);
+    if (DRIVE) renderDrive(true);
   }
 
   async function loadLayers() {
@@ -1382,6 +1389,123 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
   sheet.addEventListener('input', e => {
     if (e.target.id === 'car-note') { const c = loadCar(); if (c) { c.note = e.target.value; try { localStorage.setItem(CAR_KEY, JSON.stringify(c)); } catch (er) { /* */ } } }
   });
+  // ---------- Avvisi sui preferiti ----------
+  // Quando un preferito passa da "posti" a "quasi pieno" o "pieno": messaggio, vibrazione e, se permesso, notifica.
+  // Funziona mentre l'app è aperta o da poco in sottofondo: non c'è un server che manda notifiche al telefono.
+  let ALERT = new Set(recall('pf-alert', []));
+  function alertHtml(p) {
+    if (!isFav(p) || p.liberi == null) return '';
+    const on = ALERT.has(p.id);
+    return '<button type="button" class="btn sec alert-btn" data-act="alert" aria-pressed="' + on + '">' + icon('bell', 18) +
+      (on ? 'Ti avviso se si riempie' : 'Avvisami se si riempie') + '</button>';
+  }
+  function toggleAlert(p) {
+    ALERT.has(p.id) ? ALERT.delete(p.id) : ALERT.add(p.id);
+    store('pf-alert', [...ALERT]);
+    if (ALERT.has(p.id)) {
+      toast('Ti avviso quando ' + p.nome + ' si riempie, finché l\'app resta aperta.');
+      if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+    } else toast('Avviso tolto per ' + p.nome + '.');
+  }
+  function checkAlerts(prima) {
+    PARKS.forEach(p => {
+      const a = prima.get(p.id), b = level(p);
+      if (!a || a === b || !['ok', 'quasi'].includes(a) || !['quasi', 'pieno'].includes(b) || (a === 'quasi' && b === 'quasi')) return;
+      const msg = b === 'pieno' ? p.nome + ' è pieno.' : p.nome + ' si sta riempiendo: ' + posti(p.liberi) + '.';
+      toast(msg);
+      if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+      if (DRIVE && DRIVE.voce) say(msg);
+      if (document.visibilityState !== 'visible' && 'Notification' in window && Notification.permission === 'granted')
+        navigator.serviceWorker.ready.then(r => r.showNotification('ParkFinder', { body: msg, tag: 'pf-' + p.id })).catch(() => {});
+    });
+  }
+
+  // ---------- Modalità guida ----------
+  // Da guardare di sfuggita (meglio se la usa chi siede accanto): i 3 parcheggi più vicini non pieni, numeri grandi,
+  // un tasto per navigare. Vicino alla meta cercata, altrimenti vicino a te. Voce italiana a richiesta, schermo acceso.
+  let DRIVE = null;   // { watch, lock, voce, pos, primo }
+  function driveOrigin() {
+    if (origin && origin.kind === 'search') return origin;
+    if (DRIVE && DRIVE.pos) return DRIVE.pos;
+    if (origin) return origin;
+    const c = visibleCenter(); return { lat: c.lat, lng: c.lng, kind: 'center' };
+  }
+  function driveList() {
+    const o = driveOrigin(), c = cityAt(o);
+    return PARKS.filter(p => p.city === c && p.liberi !== 0).map(p => ({ p, d: distance(o, p) })).sort((a, b) => a.d - b.d).slice(0, 3);
+  }
+  const spokenDist = d => d < 1000 ? Math.max(50, Math.round(d / 50) * 50) + ' metri' : (d / 1000).toFixed(1).replace('.', ',') + ' chilometri';
+  const spokenPark = x => x.p.nome + ': ' + (x.p.liberi == null ? 'nessun dato in diretta' : x.p.liberi === 1 ? 'un posto libero' : x.p.liberi + ' posti liberi') + ', a ' + spokenDist(x.d);
+  function say(text) {
+    if (!('speechSynthesis' in window)) { toast('La voce non è disponibile su questo dispositivo.'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'it-IT';
+    const v = speechSynthesis.getVoices().find(x => /^it/i.test(x.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+  function renderDrive(update) {
+    if (!DRIVE) return;
+    const o = driveOrigin(), items = driveList();
+    const where = o.kind === 'search' ? 'Vicino a ' + esc(o.label) : o.kind === 'me' ? 'Vicino a te' : 'Vicino al centro della mappa';
+    $('drive').innerHTML = '<div class="drive-top"><h2 id="drive-title">' + where + '</h2>' +
+      '<button type="button" class="drive-x" data-drive="exit">Esci</button></div>' +
+      (items.length ? '<ol class="drive-list">' + items.map(x => {
+        const lv = level(x.p), col = { ok: 'ok', quasi: 'quasi', pieno: 'pieno' }[lv] || 'nd', u = navUrls(x.p.lat, x.p.lng);
+        return '<li class="drive-item"><span class="drive-num" style="color:var(--' + col + '-text)">' + (x.p.liberi == null ? 'P' : x.p.liberi) + '</span>' +
+          '<span class="drive-txt"><b>' + esc(x.p.nome) + '</b><span>' + (x.p.liberi == null ? x.p.posti + ' posti, senza dato in diretta'
+            : (x.p.liberi === 1 ? 'posto libero' : 'posti liberi') + (lv === 'vecchio' ? ' (dato vecchio)' : '')) + ' · ' + fmtDist(x.d) + '</span></span>' +
+          '<a class="drive-go" href="' + (isIOS ? u.apple : u.gmaps) + '" target="_blank" rel="noopener" aria-label="Naviga verso ' + esc(x.p.nome) + '">' + icon('nav', 30) + '</a></li>';
+      }).join('') + '</ol>' : '<p class="drive-empty">Nessun parcheggio con posti qui vicino.</p>') +
+      '<div class="drive-bar"><button type="button" class="drive-btn" data-drive="speak">' + icon('voice', 24) + 'Leggi</button>' +
+      '<button type="button" class="drive-btn" data-drive="voce" aria-pressed="' + DRIVE.voce + '">' + icon('bell', 24) + 'Avvisi a voce</button></div>' +
+      '<p class="drive-note">' + liveSummary() + '. Alla guida non toccare il telefono: lo usi chi è con te, oppure fermati.</p>';
+    // Avvisi a voce: quando cambia il parcheggio più vicino o il suo livello (posti → quasi pieno).
+    const primo = items[0] ? items[0].p.id + ':' + level(items[0].p) : '';
+    if (update && DRIVE.voce && primo !== DRIVE.primo && items[0]) say(spokenPark(items[0]));
+    DRIVE.primo = primo;
+  }
+  async function keepAwake() {
+    try { if (DRIVE && 'wakeLock' in navigator && document.visibilityState === 'visible') DRIVE.lock = await navigator.wakeLock.request('screen'); } catch (e) { /* schermo normale */ }
+  }
+  function openDrive() {
+    DRIVE = { voce: recall('pf-voce', false), pos: null, primo: '' };
+    $('drive').hidden = false;
+    renderDrive();
+    keepAwake();
+    if (navigator.geolocation) DRIVE.watch = navigator.geolocation.watchPosition(pos => {
+      if (!DRIVE) return;
+      const nuovo = { lat: pos.coords.latitude, lng: pos.coords.longitude, kind: 'me', label: 'te' };
+      const mosso = !DRIVE.pos || distance(DRIVE.pos, nuovo) > 80;
+      DRIVE.pos = nuovo;
+      if (mosso) renderDrive(true);
+    }, () => {}, { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 });
+    $('drive').querySelector('[data-drive="exit"]').focus();
+  }
+  function closeDrive() {
+    if (!DRIVE) return;
+    if (DRIVE.watch != null) navigator.geolocation.clearWatch(DRIVE.watch);
+    if (DRIVE.lock) DRIVE.lock.release().catch(() => {});
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    DRIVE = null;
+    $('drive').hidden = true; $('drive').innerHTML = '';
+    const b = document.querySelector('[data-act="drive"]'); if (b) b.focus();
+  }
+  $('drive').addEventListener('click', e => {
+    const b = e.target.closest('[data-drive]');
+    if (!b || !DRIVE) return;
+    if (b.dataset.drive === 'exit') closeDrive();
+    if (b.dataset.drive === 'speak') { const items = driveList(); say(items.length ? items.map(spokenPark).join('. ') : 'Nessun parcheggio con posti qui vicino.'); }
+    if (b.dataset.drive === 'voce') {
+      DRIVE.voce = !DRIVE.voce; store('pf-voce', DRIVE.voce);
+      b.setAttribute('aria-pressed', String(DRIVE.voce));
+      if (DRIVE.voce) { const it = driveList()[0]; say(it ? spokenPark(it) : 'Avvisi a voce attivi.'); } else speechSynthesis.cancel();
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && DRIVE) closeDrive(); });
+  document.addEventListener('visibilitychange', () => { if (DRIVE && document.visibilityState === 'visible') keepAwake(); });
+
   // Clic nel pannello
   sheet.addEventListener('click', e => {
     const f = e.target.closest('[data-filt]');
@@ -1399,6 +1523,8 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     }
     if (act.dataset.act === 'car-ics') carIcs();
     if (act.dataset.act === 'fav' && selected >= 0) { toggleFav(PARKS[selected]); renderPark(selected, true); }
+    if (act.dataset.act === 'alert' && selected >= 0) { toggleAlert(PARKS[selected]); renderPark(selected, true); }
+    if (act.dataset.act === 'drive') openDrive();
     if (act.dataset.act === 'car-clear' && confirm('Cancello la posizione salvata dell\'auto?')) { saveCar(null); backToList(); }
     if (act.dataset.act === 'near') showNear({ lat: +act.dataset.lat, lng: +act.dataset.lng, label: 'questo punto', kind: 'search' });
   });
@@ -1471,7 +1597,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
         fetch(CITIES[c].data).then(r => r.json()).then(a => a.map(p => ({ ...p, city: c, liberi: null }))).catch(() => [])));
       PARKS = lists.flat();
       // Pagamenti: se il file manca, le schede funzionano lo stesso senza la sezione.
-      fetch('data/pagamenti.json').then(r => r.json()).then(j => { PAY = j; if (view === 'park') renderPark(selected, true); }).catch(() => {});
+      fetch('data/pagamenti.json').then(r => r.json()).then(j => { PAY = j; if (view === 'park') renderPark(selected, true); else if (view === 'list') renderList(true); }).catch(() => {});
       renderMarkers(); clusterize(); renderList();
       await loadLive();
       setInterval(loadLive, LIVE_REFRESH_MS);
