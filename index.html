@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-  <link href="assets/app.css?v=5" rel="stylesheet">
+  <link href="assets/app.css?v=6" rel="stylesheet">
 </head>
 <body>
   <div id="map" role="application" aria-label="Mappa dei parcheggi di Torino"></div>
@@ -38,6 +38,7 @@
   </header>
 
   <div class="fabs">
+    <button type="button" id="compass" class="fab compass" aria-label="Riporta la mappa a nord" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2 16 12H8Z" fill="#dc2626"/><path d="M12 22 8 12h8Z" fill="currentColor" opacity=".55"/></svg></button>
     <button type="button" id="locate" class="fab" aria-label="Parcheggi vicino a me"></button>
   </div>
 
@@ -48,6 +49,6 @@
   </section>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="assets/app.js?v=5"></script>
+  <script src="assets/app.js?v=6"></script>
 </body>
 </html>

@@ -93,6 +93,7 @@
 
   // ---------- Stato ----------
   let PARKS = [];
+  let PAY = null;              // data/pagamenti.json: come si paga in ogni parcheggio e in strada
   let LIVE_AT = null;
   let liveState = 'loading';   // loading | on | stale | error
   let origin = null;           // { lat, lng, label, kind: 'center' | 'search' | 'me' }
@@ -116,7 +117,8 @@
   const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const map = new maplibregl.Map({
     container: 'map', center: TORINO, zoom: 13.2, minZoom: 10, maxZoom: 19,
-    attributionControl: false, pitchWithRotate: false, dragRotate: false,
+    // Rotazione libera a 360°: due dita su telefono, tasto destro o Ctrl+trascina su PC. Niente inclinazione 3D.
+    attributionControl: false, pitchWithRotate: false, dragRotate: true, maxPitch: 0,
     style: 'https://tiles.openfreemap.org/styles/' + (dark ? 'dark' : 'positron')
   });
   map.addControl(new maplibregl.AttributionControl({
@@ -168,7 +170,17 @@
   }
   // L'attribuzione compatta parte aperta: la chiudo per non coprire la mappa (resta il pulsante "i").
   map.once('idle', () => document.querySelectorAll('.maplibregl-compact-show').forEach(el => el.classList.remove('maplibregl-compact-show')));
-  map.touchZoomRotate.disableRotation();
+  map.touchPitch.disable();
+
+  // Bussola: compare quando la mappa è ruotata, l'ago segue il nord; un tocco la riporta a nord.
+  function updateCompass() {
+    const b = map.getBearing();
+    const btn = $('compass');
+    btn.hidden = Math.abs(b) < 0.5;
+    btn.firstChild.style.transform = 'rotate(' + (-b) + 'deg)';
+  }
+  map.on('rotate', updateCompass);
+  $('compass').addEventListener('click', () => map.resetNorth({ duration: 400 }));
 
   // Area della mappa non coperta da barra di ricerca e pannello.
   function padding() {
@@ -193,15 +205,22 @@
     const b = new maplibregl.LngLatBounds(lngLats[0], lngLats[0]);
     lngLats.forEach(x => b.extend(x));
     if (c.clientWidth - p.left - p.right < 100) { p.left = 40; } // finestra stretta: niente margine del pannello
-    map.fitBounds(b, { padding: p, maxZoom, duration: 700 });
+    // Mantiene la rotazione scelta dall'utente invece di riportare la mappa a nord.
+    map.fitBounds(b, { padding: p, maxZoom, duration: 700, bearing: map.getBearing() });
   }
 
   // ---------- Pannello (bottom sheet) ----------
   const sheet = $('sheet');
   let snap = 'peek';
+  // mini = solo maniglia e titolo (trascinando in basso), per vedere quasi tutta la mappa.
+  function miniHeight() {
+    const row = $('sheet-head').firstElementChild;
+    const safe = parseFloat(getComputedStyle(sheet).paddingBottom) || 0;
+    return Math.round(document.querySelector('.grab').offsetHeight + 6 + (row ? row.offsetHeight : 26) + 12 + safe);
+  }
   function snapHeights() {
     const vh = window.innerHeight;
-    return { peek: 196, half: Math.round(vh * 0.5), full: Math.round(vh - 120) };
+    return { mini: miniHeight(), peek: 196, half: Math.round(vh * 0.5), full: Math.round(vh - 120) };
   }
   function sheetHeight() { return isMobile() ? sheet.getBoundingClientRect().height : 0; }
   function setSheet(h) {
@@ -211,6 +230,8 @@
   function setSnap(name) {
     if (!isMobile()) { sheet.style.height = ''; document.documentElement.style.removeProperty('--sheet-h'); return; }
     snap = name; setSheet(snapHeights()[name]);
+    sheet.classList.toggle('mini', name === 'mini');
+    sheet.setAttribute('aria-expanded', String(name !== 'mini'));
   }
   (function dragSheet() {
     let startY = 0, startH = 0, lastY = 0, lastT = 0, vel = 0, dragging = false, moved = false;
@@ -218,6 +239,7 @@
       if (!isMobile() || e.target.closest('button, a')) return;
       dragging = true; moved = false; startY = lastY = e.clientY; lastT = performance.now();
       startH = sheet.getBoundingClientRect().height; sheet.classList.add('dragging');
+      sheet.classList.remove('mini'); // durante il trascinamento si vede di nuovo tutto il contenuto
       e.currentTarget.setPointerCapture(e.pointerId);
     };
     const move = e => {
@@ -226,13 +248,14 @@
       if (Math.abs(dy) > 4) moved = true;
       const now = performance.now(); vel = (lastY - e.clientY) / Math.max(1, now - lastT); lastY = e.clientY; lastT = now;
       const s = snapHeights();
-      setSheet(Math.max(s.peek - 40, Math.min(s.full, startH + dy)));
+      setSheet(Math.max(s.mini - 16, Math.min(s.full, startH + dy)));
     };
     const up = () => {
       if (!dragging) return;
       dragging = false; sheet.classList.remove('dragging');
       const s = snapHeights();
-      if (!moved) { setSnap(snap === 'peek' ? 'half' : snap); return; }
+      // Tocco senza trascinare: ridotto → lista, lista → metà schermo.
+      if (!moved) { setSnap(snap === 'mini' ? 'peek' : snap === 'peek' ? 'half' : snap); return; }
       const h = sheet.getBoundingClientRect().height + vel * 180;
       const best = Object.keys(s).reduce((a, k) => Math.abs(s[k] - h) < Math.abs(s[a] - h) ? k : a, 'peek');
       setSnap(best);
@@ -300,13 +323,39 @@
     const facts = [['Tipo', 'Parcheggio in struttura']];
     if (LIVE_AT && p.liberi != null) facts.push(['Rilevato', '<span id="rilevato">' + ago(LIVE_AT) + ' · ' + fmtTime(LIVE_AT) + '</span>']);
     if (origin) facts.push([origin.kind === 'me' ? 'Distanza da te' : 'Distanza', fmtDist(distance(origin, p))]);
+    const pay = PAY && PAY.parcheggi[p.id];
+    facts.push(['Gestore', pay && pay.gestore ? esc(pay.gestore) : 'Da verificare']);
     $('sheet-head').innerHTML = headHtml(esc(p.nome), '', true);
     $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big +
       '<dl class="facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
-      navButtons(p.lat, p.lng) +
-      '<p class="note">Fonte: ' + esc(SRC_PK) + '. Distanze in linea d\'aria.</p></div>';
-    if (isMobile() && snap === 'peek') setSnap('half');
+      navButtons(p.lat, p.lng) + parkPayHtml(p) +
+      '<p class="note">Posti: ' + esc(SRC_PK) + '. Distanze in linea d\'aria.</p></div>';
+    if (isMobile() && (snap === 'peek' || snap === 'mini')) setSnap('half');
   }
+  // ---------- Modalità di pagamento ----------
+  // Elenco "come pagare" della sosta in strada (zone blu GTT).
+  function streetPayHtml() {
+    if (!PAY) return '';
+    return '<ul class="pay-list">' + PAY.strada.map(s => '<li><b>' + esc(s.titolo) + '</b><span>' + esc(s.dettaglio) + '</span></li>').join('') + '</ul>';
+  }
+  // Sezione "Come pagare" di un parcheggio in struttura: metodi confermati dal gestore, poi cosa resta da verificare.
+  function parkPayHtml(p) {
+    if (!PAY) return '';
+    const x = PAY.parcheggi[p.id];
+    let html = '<h3 class="sec-title">' + icon('card', 18) + 'Come pagare</h3>';
+    if (!x) return html + '<p class="pay-todo">Da verificare: nessuna fonte trovata.</p>';
+    if (x.strada) html += '<p class="pay-note">' + esc(x.note) + '</p>' + streetPayHtml();
+    else if (x.metodi.length) html += '<ul class="pay-chips">' + x.metodi.map(k => '<li>' + esc(PAY.metodi[k] || k) + '</li>').join('') + '</ul>';
+    const has = k => x.metodi.includes(k);
+    const todo = has('cassa') && !has('contanti') && !has('carta') && !x.note ? 'Quali monete e carte accetta la cassa: il gestore non lo indica, da verificare.' : '';
+    if (!x.strada && x.note) html += '<p class="' + (x.metodi.length ? 'pay-note' : 'pay-todo') + '">' + esc(x.note) + '</p>';
+    if (todo) html += '<p class="pay-todo">' + todo + '</p>';
+    const g = x.gestore && PAY.gestori[x.gestore];
+    html += '<p class="note">' + (x.url ? '<a href="' + x.url + '" target="_blank" rel="noopener">' + (g ? esc(g.fonte) : 'Fonte') + '</a>, verificato il '
+      : 'Nessuna fonte ufficiale trovata nella ricerca del ') + esc(PAY.verificato) + '. Fanno fede i cartelli alla cassa.</p>';
+    return html;
+  }
+
   // Aggiorna solo la riga "Rilevato", senza ridisegnare la scheda (non perde lo scorrimento).
   function renderParkFacts() {
     const el = $('rilevato');
@@ -340,8 +389,9 @@
         '<dl class="facts">' + (z ? '' : '<div><dt>Sottozona</dt><dd>' + esc(p.SOTTOZONA) + '</dd></div>') +
         '<div><dt>A pagamento</dt><dd>Lun–sab 8:00–19:30<br><small style="font-weight:400;color:var(--ink-3)">vicino agli ospedali fino alle 18:30</small></dd></div>' +
         '<div><dt>Tariffe all\'ora</dt><dd><ul class="tariffe">' + TARIFFE.map(t => '<li class="' + (hl && t[0] === 'ZTL centrale' ? 'hl' : '') + '"><span>' + t[0] + '</span>&nbsp;<span>' + t[1] + '</span></li>').join('') + '</ul></dd></div></dl>' +
+        '<h3 class="sec-title">' + icon('card', 18) + 'Come pagare</h3>' + streetPayHtml() +
         '<div class="actions"><a class="btn wide" href="' + GTT_SOSTA + '" target="_blank" rel="noopener">' + icon('card') + 'Paga con SostAPP</a></div>' +
-        '<p class="note">"Ora" non tiene conto dei festivi. La tariffa della via è sul cartello e sul parcometro. <a href="' + GTT_TARIFFE + '" target="_blank" rel="noopener">Tariffe GTT</a>, verificate il 4/12/2026. Zone: ' + esc(SRC_BLU) + '.</p>';
+        '<p class="note">"Ora" non tiene conto dei festivi. La tariffa della via è sul cartello e sul parcometro. <a href="' + GTT_TARIFFE + '" target="_blank" rel="noopener">Tariffe e pagamenti GTT</a>, verificati il 4/12/2026. Zone: ' + esc(SRC_BLU) + '.</p>';
     }
     html += '<div class="actions"><button type="button" class="btn sec wide" data-act="near" data-lat="' + lngLat.lat + '" data-lng="' + lngLat.lng + '">' + icon('list') + 'Parcheggi vicino a questo punto</button></div>';
     $('sheet-head').innerHTML = headHtml(title, '', true);
@@ -543,6 +593,8 @@
     try { await loadLayers(); } catch (err) { toast('Zone blu e ZTL non caricate.'); }
     try {
       PARKS = (await fetch('data/parcheggi_strutture.json').then(r => r.json())).map(p => ({ ...p, liberi: null }));
+      // Pagamenti: se il file manca, le schede funzionano lo stesso senza la sezione.
+      fetch('data/pagamenti.json').then(r => r.json()).then(j => { PAY = j; if (view === 'park') renderPark(selected); }).catch(() => {});
       renderMarkers(); renderList();
       await loadLive();
       setInterval(loadLive, LIVE_REFRESH_MS);

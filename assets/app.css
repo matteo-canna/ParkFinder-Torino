@@ -127,6 +127,8 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
   box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center;
 }
 .fab.active { color: var(--brand); }
+.fab[hidden] { display: none; }
+.compass svg { transition: transform .1s linear; }
 
 /* ---------- Segnaposto parcheggi ---------- */
 .pk {
@@ -153,6 +155,9 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
   padding-bottom: var(--safe-b);
 }
 .sheet.dragging { transition: none; }
+/* Ridotto: restano maniglia e titolo; il resto è nascosto finché non lo riapri. */
+.sheet.mini { overflow: hidden; cursor: pointer; }
+.sheet.mini .sheet-head p, .sheet.mini .sheet-body { visibility: hidden; }
 .grab { flex: none; padding: 8px 0 2px; touch-action: none; cursor: grab; }
 .grab::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto; }
 .sheet-head { flex: none; padding: 6px 18px 10px; touch-action: none; }
@@ -215,6 +220,24 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .tariffe { list-style: none; margin: 0; padding: 0; }
 .tariffe li { display: flex; justify-content: space-between; padding: 3px 0; }
 .tariffe li.hl { color: var(--brand); }
+
+/* Come pagare */
+.sec-title { display: flex; align-items: center; gap: 8px; margin: 22px 0 10px; font-size: 17px; }
+.sec-title .i { color: var(--brand); }
+.pay-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pay-chips li {
+  padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 650;
+  background: var(--brand-soft); color: var(--brand);
+}
+.pay-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pay-list li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.pay-list b { display: block; font-weight: 650; }
+.pay-list span { display: block; color: var(--ink-3); font-size: 14px; margin-top: 2px; line-height: 1.4; }
+.pay-note { font-size: 14px; color: var(--ink-2); margin: 10px 2px 0; line-height: 1.45; }
+.pay-todo {
+  font-size: 14px; margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; line-height: 1.45;
+  background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--quasi-text);
+}
 
 /* Informazioni e legenda */
 .legend { list-style: none; margin: 4px 0 0; padding: 0; }
