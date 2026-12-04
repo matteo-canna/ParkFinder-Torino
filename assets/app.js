@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel } from './logic.js?v=19';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel } from './logic.js?v=20';
 (() => {
   'use strict';
 
@@ -40,6 +40,9 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
   const SRC_ZTL_MI = 'Comune di Milano · Aree pedonali, ZTL, Area B e Area C · CC BY';
   const SRC_ZTL_BO = 'Comune di Bologna · ZTL e area T (dato del 2021), zone pedonali · CC BY 4.0';
   const ZTL_BO_INFO = 'https://www.comune.bologna.it/informazioni/zona-traffico-limitato-ztl';
+  const SRC_VARCHI = 'Varchi: 5T Torino (IODL 2.0) e Comune di Milano (CC BY 4.0)';
+  const SRC_TRAFFICO = '5T Torino · sensori di traffico · IODL 2.0';
+  const TRAFFIC_URL = LIVE_URL + '/traffico';
   const ATM_TARIFFE = 'https://www.atm.it/it/AltriServizi/Auto/Documents/tariffe%20e%20aree%20sosta.pdf';
   const AREAC_INFO = 'https://www.atm.it/it/AltriServizi/Auto/Pagine/AreaC.aspx';
 
@@ -627,6 +630,8 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<li><span class="area" style="background:rgba(37,99,235,.12);border:2px solid var(--blu)"></span>Zona blu (Torino) o ambito della sosta (Milano)</li>' +
       '<li><span class="area" style="background:rgba(220,38,38,.08);border:2px dashed var(--ztl)"></span>ZTL, Area C e aree pedonali</li>' +
       '<li><span class="area" style="border:2px dotted var(--ztl)"></span>Area B (Milano): quasi tutta la città</li>' +
+      '<li><span class="dot" style="background:var(--ztl)"></span>Varco ZTL attivo ora (grigio: spento)</li>' +
+      '<li><span class="dot" style="background:linear-gradient(90deg,#16a34a 33%,#f59e0b 33% 66%,#dc2626 66%)"></span>Traffico in diretta a Torino: scorrevole, rallentato, coda (dal pannello Livelli)</li>' +
       '<li><span class="area" style="background:linear-gradient(90deg,rgba(22,163,74,.35) 33%,rgba(245,158,11,.35) 33% 66%,rgba(220,38,38,.35) 66%)"></span>Stima della sosta su strada: facile, possibile, difficile (si accende dal pannello Livelli)</li>' +
       '</ul><h3 class="sec-title">Quanto fidarsi dei dati</h3>' +
       '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi in diretta: Torino (5T), Firenze (Firenze Parcheggi), Bologna (3 parcheggi del Comune), Bolzano, Merano, Bressanone e Brunico (Open Data Hub)</dd></div>' +
@@ -986,6 +991,23 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 16, 7.5], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
     map.addLayer({ id: 'ztl-mi-bline', type: 'line', source: 'ztl-mi', filter: ['==', ['get', 'tipo'], 'AREA_B'],
       paint: { 'line-color': ROSSO, 'line-width': 1.8, 'line-dasharray': [0.6, 2], 'line-opacity': 0.8 } });
+    // Traffico di Torino: velocità dei sensori 5T (rosso = coda, arancio = rallentato, verde = scorrevole).
+    map.addSource('traffico', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'traffico-pt', type: 'circle', source: 'traffico', minzoom: 10, paint: {
+      'circle-color': ['step', ['get', 'v'], '#dc2626', 20, '#f59e0b', 35, '#16a34a'],
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 4, 16, 9],
+      'circle-stroke-color': dark ? '#0f172a' : '#fff', 'circle-stroke-width': 2 } });
+    // Varchi ZTL (telecamere): rossi se la zona è attiva ora, grigi se spenta. I 149 dell'Area B solo da vicino.
+    VARCHI = await fetch('data/varchi.geojson').then(r => r.json()).catch(() => null);
+    if (VARCHI) {
+      const fadeB = ['interpolate', ['linear'], ['zoom'], 13, ['case', ['==', ['get', 'z'], 'B'], 0, 1], 14, 1];
+      map.addSource('varchi', { type: 'geojson', data: varchiData() });
+      map.addLayer({ id: 'varchi-pt', type: 'circle', source: 'varchi', minzoom: 12, paint: {
+        'circle-color': ['case', ['get', 'on'], ROSSO, dark ? '#64748b' : '#94a3b8'],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3.5, 16, 7],
+        'circle-stroke-color': dark ? '#0f172a' : '#fff', 'circle-stroke-width': 2,
+        'circle-opacity': fadeB, 'circle-stroke-opacity': fadeB } });
+    }
   }
 
   // ---------- Ricerca e posizione ----------
@@ -1059,10 +1081,35 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     { k: 'parks', nome: 'Parcheggi in struttura', sw: 'var(--ok)' },
     { k: 'blu', nome: 'Zone blu e sosta su strada', sw: 'var(--blu)', note: 'Torino e Milano' },
     { k: 'ztl', nome: 'ZTL e aree pedonali', sw: 'var(--ztl)', note: 'Torino, Milano (con Area B e C) e Bologna' },
+    { k: 'varchi', nome: 'Varchi ZTL (telecamere)', sw: 'var(--ztl)', note: 'Rosso = attivo ora · Torino, Area C e B di Milano' },
+    { k: 'traffico', nome: 'Traffico in diretta', sw: 'linear-gradient(90deg,#16a34a 33%,#f59e0b 33% 66%,#dc2626 66%)', note: 'Torino · sensori 5T sulle strade principali' },
     { k: 'stima', nome: 'Stima della sosta su strada', sw: 'linear-gradient(90deg,#16a34a 33%,#f59e0b 33% 66%,#dc2626 66%)', note: 'Città con dati in diretta' },
     ...Object.entries(OSM_KINDS).map(([k, v]) => ({ k: 'osm-' + k, nome: v.nome, sw: v.col, note: 'OpenStreetMap', osm: true }))
   ];
-  const LAYERS = Object.assign({ parks: true, blu: true, ztl: true, stima: true }, recall('pf-layers', {}));
+  const LAYERS = Object.assign({ parks: true, blu: true, ztl: true, stima: true, varchi: true }, recall('pf-layers', {}));
+  // Varchi: lo stato "attivo ora" si ricalcola ogni minuto con l'ora italiana (festivi come la domenica).
+  let VARCHI = null;
+  function varchiData() {
+    const now = { torino: romeNow('torino'), milano: romeNow('milano') };
+    return { type: 'FeatureCollection', features: VARCHI.features.map(f => {
+      const n = now[VARCHI_ZONA[f.properties.z].citta];
+      return { ...f, properties: { ...f.properties, on: varcoActive(f.properties.z, n.d, n.m) } };
+    }) };
+  }
+  setInterval(() => { if (VARCHI && map.getSource('varchi')) map.getSource('varchi').setData(varchiData()); }, 60000);
+  // Traffico: scaricato solo con il livello acceso, poi ogni 2 minuti (come il dato di 5T).
+  let trafficAt = null, trafficTimer = null;
+  async function loadTraffic() {
+    if (!map.getSource('traffico') || document.visibilityState !== 'visible') return;
+    try {
+      const r = await fetch(TRAFFIC_URL);
+      if (!r.ok) return;
+      const j = await r.json();
+      trafficAt = j.at ? new Date(j.at) : null;
+      map.getSource('traffico').setData({ type: 'FeatureCollection', features: j.s.map(([lat, lng, v, n]) =>
+        ({ type: 'Feature', properties: { v, n }, geometry: { type: 'Point', coordinates: [lng, lat] } })) });
+    } catch (e) { /* senza traffico la mappa funziona lo stesso */ }
+  }
   let osmLoaded = false;
   const NO_OSM = ['==', ['get', 'k'], '-']; // filtro che non mostra nessun punto (espressione, non il vecchio formato)
   async function loadOsm() {
@@ -1081,6 +1128,10 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     document.querySelectorAll('.chip[data-layer="' + key + '"]').forEach(b => b.setAttribute('aria-pressed', String(on)));
     if (key === 'parks') { parksOn = on; clusterize(); return; }
     if (key.startsWith('osm-')) { if (on) loadOsm(); updateOsmFilter(); return; }
+    if (key === 'traffico') {
+      clearInterval(trafficTimer); trafficTimer = null;
+      if (on) { loadTraffic(); trafficTimer = setInterval(loadTraffic, 120000); }
+    }
     [key + '-fill', key + '-line', key + '-mi-fill', key + '-mi-line', key + '-mi-bline', key + '-bo-fill', key + '-bo-line', key + '-pt'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
   }
   function setLayer(key, on) { LAYERS[key] = on; store('pf-layers', LAYERS); applyLayer(key); }
@@ -1099,6 +1150,39 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     if (isMobile()) setSnap('full');
   }
   $('layers').addEventListener('click', renderLayers);
+
+  // Scheda di un varco ZTL.
+  function renderVarco(f) {
+    view = 'zone'; select(-1);
+    const p = f.properties, z = VARCHI_ZONA[p.z];
+    const now = romeNow(z.citta), on = varcoActive(p.z, now.d, now.m);
+    const what = p.z === 'TO' ? 'Chi entra quando il varco è attivo, senza permesso, riceve la multa.'
+      : p.z === 'C' ? 'Quando è attiva serve il ticket di Area C (7,50 € al giorno, su MyAreaC): senza ticket arriva la multa.'
+      : 'Quando è attiva non possono entrare i veicoli più inquinanti; per gli altri non si paga.';
+    $('sheet-head').innerHTML = headHtml('Varco ' + esc(p.n), '', true);
+    $('sheet-body').scrollTop = 0;
+    $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' +
+      (on ? '<span class="tag on">Varco attivo ora</span>' : '<span class="tag off">Varco spento ora</span>') + '<span class="tag inf">Informativo</span></div>' +
+      '<dl class="facts"><div><dt>Zona</dt><dd>' + z.nome + '</dd></div><div><dt>Attivo</dt><dd>' + z.quando + '<br><small style="font-weight:400;color:var(--ink-3)">non sabato e festivi</small></dd></div></dl>' +
+      '<p class="pay-note">' + what + '</p>' +
+      '<p class="note">"Ora" considera festivi nazionali e patrono.' + holNote(now) + ' ' + esc(SRC_VARCHI) + '.</p></div>';
+    if (isMobile()) setSnap('half');
+  }
+
+  // Scheda di un sensore di traffico (Torino).
+  function renderTraffico(f) {
+    view = 'zone'; select(-1);
+    const { v, n } = f.properties;
+    const st = v < 20 ? '<span class="tag on">Coda o forte rallentamento</span>' : v < 35 ? '<span class="tag inf">Traffico rallentato</span>' : '<span class="tag off">Scorrevole</span>';
+    $('sheet-head').innerHTML = headHtml(esc(n || 'Sensore di traffico'), '', true);
+    $('sheet-body').scrollTop = 0;
+    $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + st + (trafficAt && Date.now() - trafficAt < 20 * 60000 ? '<span class="tag inf">In diretta</span>' : '<span class="tag inf">Dato non aggiornato</span>') + '</div>' +
+      '<dl class="facts"><div><dt>Velocità media</dt><dd>' + v + ' km/h</dd></div>' +
+      (trafficAt ? '<div><dt>Rilevato</dt><dd>' + ago(trafficAt) + ' · ' + fmtTime(trafficAt) + '</dd></div>' : '') + '</dl>' +
+      '<p class="note">Velocità media dei veicoli negli ultimi 5 minuti in quel punto, in una direzione. I sensori sono sulle strade principali: ' +
+      'non dicono quanto è trafficata una via laterale. ' + esc(SRC_TRAFFICO) + '.</p></div>';
+    if (isMobile()) setSnap('half');
+  }
 
   // Scheda di un punto OpenStreetMap (parcheggio gratuito, posto disabili, ricarica, moto, camper).
   function renderOsm(f) {
@@ -1171,7 +1255,13 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
 
   // Clic sulla mappa: scheda di zona blu / ZTL
   map.on('click', e => {
-    const pt = map.getLayer('osm-pt') ? map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: ['osm-pt'] }) : [];
+    const box = [[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]];
+    const near = id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none' ? map.queryRenderedFeatures(box, { layers: [id] }) : [];
+    const vc = near('varchi-pt').filter(f => f.properties.z !== 'B' || map.getZoom() >= 14);
+    if (vc.length) { renderVarco(vc[0]); return; }
+    const tr = near('traffico-pt');
+    if (tr.length) { renderTraffico(tr[0]); return; }
+    const pt = near('osm-pt');
     if (pt.length) { renderOsm(pt[0]); return; }
     const layers = ['ztl-fill', 'blu-fill', 'ztl-mi-fill', 'blu-mi-fill', 'ztl-bo-fill', 'stima-fill'].filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
     const hits = map.queryRenderedFeatures(e.point, { layers });

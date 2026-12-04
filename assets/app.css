@@ -273,6 +273,7 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .legend li { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 10px; padding: 8px 4px; font-size: 15px; line-height: 1.4; }
 .legend .pk { pointer-events: none; justify-self: center; }
 .legend .area { width: 30px; height: 22px; border-radius: 6px; justify-self: center; }
+.legend .dot { width: 16px; height: 16px; border-radius: 50%; justify-self: center; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
 .empty { text-align: center; color: var(--ink-3); padding: 24px 12px; font-size: 15px; }
 
 /* ---------- PC e telefono in orizzontale: pannello laterale ---------- */

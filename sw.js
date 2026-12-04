@@ -2,11 +2,11 @@
 // - File dell'app e dati fissi: prima la rete (aggiornamenti subito), la cache solo senza rete.
 // - Posti liberi in diretta e mappe: sempre dalla rete (mai dati vecchi spacciati per freschi).
 // - Servizi OpenStreetMap (data/*/osm.json): non precaricati (sono pesanti), salvati in cache al primo uso.
-const CACHE = 'parkfinder-v19';
+const CACHE = 'parkfinder-v20';
 const SHELL = [
   './', 'index.html', 'assets/app.css', 'assets/app.js', 'assets/logic.js', 'assets/icon.svg', 'manifest.json',
   'data/zone_blu.geojson', 'data/ztl.geojson', 'data/parcheggi_strutture.json', 'data/pagamenti.json',
-  'data/milano/zone_sosta.geojson', 'data/milano/ztl.geojson', 'data/milano/parcheggi.json', 'data/bologna/ztl.geojson',
+  'data/milano/zone_sosta.geojson', 'data/milano/ztl.geojson', 'data/milano/parcheggi.json', 'data/bologna/ztl.geojson', 'data/varchi.geojson',
   ...['firenze', 'bologna', 'bolzano', 'merano', 'bressanone', 'brunico', 'trento', 'napoli'].map(c => 'data/' + c + '/parcheggi.json'),
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'
