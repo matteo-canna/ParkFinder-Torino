@@ -1,4 +1,6 @@
-/* ParkFinder (Torino e Milano) – logica dell'app (uso personale, non commerciale). */
+/* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
+import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, paidNowTo as paidNow,
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel } from './logic.js?v=17';
 (() => {
   'use strict';
 
@@ -38,25 +40,6 @@
   const SRC_ZTL_MI = 'Comune di Milano · Aree pedonali, ZTL, Area B e Area C · CC BY';
   const ATM_TARIFFE = 'https://www.atm.it/it/AltriServizi/Auto/Documents/tariffe%20e%20aree%20sosta.pdf';
   const AREAC_INFO = 'https://www.atm.it/it/AltriServizi/Auto/Pagine/AreaC.aspx';
-  // Sosta su strada a Milano (tabella ATM in vigore dal 1/11/2023, verificata il 4/12/2026).
-  // Il codice sul cartello = numero dell'ambito (2 cifre) + classe di tariffa (2 cifre).
-  // paid(d, m, mese) dice se si paga adesso; "feriali" = lunedì–sabato.
-  const fer = d => d >= 1 && d <= 6;
-  const MI_RULES = {
-    '23': { txt: 'Tutti i giorni 8–19: 3 € l\'ora, max 2 ore al giorno · 19–24: 3 € l\'ora le prime 2 ore, poi gratis', paid: (d, m) => m >= 480 },
-    '11': { txt: 'Lun–sab 8–19: 2 € l\'ora', paid: (d, m) => fer(d) && m >= 480 && m < 1140 },
-    '15': { txt: 'Tutti i giorni 8–24: 2 € l\'ora', paid: (d, m) => m >= 480 },
-    '27': { txt: 'Lun–sab e festivi di dicembre 8–19: 2 € l\'ora', paid: (d, m, mo) => (fer(d) || mo === 12) && m >= 480 && m < 1140 },
-    '12': { txt: 'Lun–sab e festivi di dicembre 10:30–19: 2 €, max 1 ora', paid: (d, m, mo) => (fer(d) || mo === 12) && m >= 630 && m < 1140 },
-    '13': { txt: 'Lun–sab 8–24: 2 € l\'ora', paid: (d, m) => fer(d) && m >= 480 },
-    '19': { txt: 'Lun–sab 8–19: 1,20 € l\'ora', paid: (d, m) => fer(d) && m >= 480 && m < 1140 },
-    '18': { txt: 'Tutti i giorni 8–19: 1,20 € l\'ora', paid: (d, m) => m >= 480 && m < 1140 },
-    '31': { txt: 'Lun–sab 8–19: 1,20 € l\'ora · con eventi a Stadio e Ippodromo fino alle 24, o 10 € al giorno', paid: (d, m) => fer(d) && m >= 480 && m < 1140 },
-    '17': { txt: 'Tutti i giorni 8–19: 1,20 € l\'ora · con eventi a Stadio e Ippodromo fino alle 24, o 10 € al giorno', paid: (d, m) => m >= 480 && m < 1140 },
-    '07': { txt: 'Tutti i giorni 6–1: 1,50 € fino a 5 ore, 2 € fino a 10, 2,50 € fino a 15, 4 € fino a 19', paid: (d, m) => m >= 360 || m < 60 }
-  };
-  // Area C e Area B: lunedì–venerdì 7:30–19:30, non nei festivi (ATM, verificato il 4/12/2026).
-  const areaActive = (d, m) => d >= 1 && d <= 5 && m >= 450 && m < 1170;
 
   const SRC_BLU = 'Città di Torino · Parcheggi zone blu · CC BY · dato del 2019';
   const SRC_ZTL = 'Città di Torino · Zone a traffico limitato · CC BY · dato del 2019';
@@ -65,18 +48,6 @@
   const GTT_TARIFFE = 'https://www.gtt.to.it/cms/parcheggi/29-sosta/721-tarpark';
   const ZTL_INFO = 'https://www.comune.torino.it/servizi/richiedere-permesso-accesso-ad-area-ztl';
 
-  // Orari ZTL verificati il 4/12/2026 (Quotidiano Piemontese); i perimetri del Comune sono del 2019.
-  // active(giorno, minuti) dice se il divieto è in vigore; null = orario non verificato.
-  const ZTL = {
-    centrale: { nome: 'ZTL Centrale', quando: 'Lunedì–venerdì 7:30–10:30', libera: 'Sabato, domenica, festivi e fuori orario',
-      active: (d, m) => d >= 1 && d <= 5 && m >= 450 && m < 630 },
-    romana: { nome: 'ZTL Romana', quando: 'Tutti i giorni 21:00–7:30', libera: 'Dalle 7:30 alle 21:00 (piazza Emanuele Filiberto: divieto dalle 19:30)',
-      active: (d, m) => m >= 1260 || m < 450 },
-    valentino: { nome: 'ZTL Valentino', quando: 'Tutto il giorno (dato 2019, non verificato)', libera: 'Da verificare', active: null }
-  };
-  // Sosta a pagamento GTT, verificata il 4/12/2026.
-  const TARIFFE = [['ZTL centrale', '2,80 €'], ['Ordinaria', '1,70 €'], ['Ridotta', '1,50 €'], ['Smart', '1,20 €']];
-  const paidNow = (d, m) => d >= 1 && d <= 6 && m >= 480 && m < 1170;
 
   // ---------- Icone (SVG) ----------
   const P = {
@@ -102,59 +73,14 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtTime = d => d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
-  const fmtDist = m => m < 1000 ? (Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km';
-  // "adesso", "3 min fa", "2 h fa": quanto è vecchio un dato.
-  function ago(d) {
-    const min = Math.floor((Date.now() - d.getTime()) / 60000);
-    if (min < 1) return 'adesso';
-    if (min < 60) return min + ' min fa';
-    const h = Math.floor(min / 60);
-    return h + (h === 1 ? ' ora fa' : ' ore fa');
-  }
   // Pannello laterale su PC e con il telefono in orizzontale (stessa regola del CSS); pannello dal basso altrimenti.
   const SIDE_MQ = window.matchMedia('(min-width: 900px), (min-width: 600px) and (max-height: 500px)');
   const isMobile = () => !SIDE_MQ.matches;
   // Con "riduci movimento" attivo nel telefono, la mappa salta senza animazioni.
   const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dur = ms => RM.matches ? 0 : ms;
-  const posti = n => n === 1 ? '1 posto libero' : n + ' posti liberi';
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  function distance(a, b) {
-    const R = 6371000, rad = x => x * Math.PI / 180;
-    const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
-    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
-    return 2 * R * Math.asin(Math.sqrt(h));
-  }
-  // Giorno (0 = domenica), data e minuti dalla mezzanotte, ora italiana.
-  // Nei festivi d vale 0: tutte le regole li trattano come la domenica.
-  function romeNow(c) {
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
-      .formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
-    const y = +parts.year, mo = +parts.month, day = +parts.day;
-    const hol = holidayName(y, mo, day, c);
-    const d = hol ? 0 : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
-    return { d, y, mo, day, hol, m: (parseInt(parts.hour, 10) % 24) * 60 + parseInt(parts.minute, 10) };
-  }
-  // Festivi nazionali, Pasquetta (calcolata ogni anno) e patrono della città.
-  const PATRONI = { torino: [6, 24, 'San Giovanni, patrono'], milano: [12, 7, 'Sant\'Ambrogio, patrono'], firenze: [6, 24, 'San Giovanni, patrono'],
-    bologna: [10, 4, 'San Petronio, patrono'], napoli: [9, 19, 'San Gennaro, patrono'], trento: [6, 26, 'San Vigilio, patrono'] };
-  const FESTIVI = { '1-1': 'Capodanno', '1-6': 'Epifania', '4-25': 'Festa della Liberazione', '5-1': 'Festa del lavoro', '6-2': 'Festa della Repubblica',
-    '8-15': 'Ferragosto', '11-1': 'Ognissanti', '12-8': 'Immacolata', '12-25': 'Natale', '12-26': 'Santo Stefano' };
-  function easter(y) { // algoritmo di Gauss (calendario gregoriano)
-    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
-    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
-    const mo = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
-    return new Date(Date.UTC(y, mo - 1, day));
-  }
-  function holidayName(y, mo, day, c) {
-    if (FESTIVI[mo + '-' + day]) return FESTIVI[mo + '-' + day];
-    const pm = new Date(easter(y).getTime() + 86400000);
-    if (pm.getUTCMonth() + 1 === mo && pm.getUTCDate() === day) return 'Lunedì dell\'Angelo';
-    const pt = c && PATRONI[c];
-    return pt && pt[0] === mo && pt[1] === day ? pt[2] : null;
-  }
-  // Torino: GTT rende a pagamento le strisce blu dell'area centrale (sottozone A) in alcuni festivi di dicembre.
-  const TO_FESTIVI_PAGAMENTO = ['2026-12-8', '2026-12-13', '2026-12-20'];
+  const romeNow = c => romeParts(new Date(), c);
   const holNote = n => n.hol ? ' Oggi è festivo (' + n.hol + '): valgono le regole della domenica.' : '';
   const navUrls = (lat, lng) => ({
     waze: 'https://waze.com/ul?ll=' + lat.toFixed(6) + ',' + lng.toFixed(6) + '&navigate=yes',
@@ -799,25 +725,7 @@
   // Ipotesi: se i parcheggi in struttura vicini sono quasi pieni, di solito lo è anche la strada intorno.
   // Per un punto: media dell'occupazione dei parcheggi con dato in diretta entro 1 km, pesata per vicinanza.
   // È una stima (etichetta Stimato), non un dato misurato sulla strada.
-  const STIMA_R = 1000, STIMA_MIN = 2;
-  const STIMA_CLASS = [
-    { k: 'facile', max: 0.6, txt: 'Probabile trovare posto', col: '#16a34a' },
-    { k: 'medio', max: 0.85, txt: 'Possibile, cerca un po\'', col: '#f59e0b' },
-    { k: 'difficile', max: 2, txt: 'Difficile trovare posto', col: '#dc2626' }
-  ];
-  function stimaAt(pt) {
-    let sw = 0, so = 0, n = 0;
-    PARKS.forEach(p => {
-      if (p.liberi == null || !(p.posti > 0) || !CITIES[p.city].live || isStale(p.city)) return;
-      const d = distance(pt, p);
-      if (d > STIMA_R) return;
-      const w = 1 / Math.pow(d + 200, 2);
-      sw += w; so += w * Math.min(1, Math.max(0, 1 - p.liberi / p.posti)); n++;
-    });
-    if (n < STIMA_MIN) return null;
-    const occ = so / sw;
-    return { occ, n, cls: STIMA_CLASS.find(c => occ < c.max) };
-  }
+  const stimaAt = pt => stimaFrom(pt, PARKS.filter(p => p.liberi != null && p.posti > 0 && CITIES[p.city].live && !isStale(p.city)));
   // Griglia di quadrati da circa 280 m sulle città con dati in diretta.
   function stimaGeoJSON() {
     const feats = [], dLat = 0.0025, dLng = 0.0035;
@@ -926,13 +834,6 @@
     }
   }
   let lastAnnounced = 'loading';
-  // Ora "di muro" di Torino/Roma (es. 16:55 del 4/12) → istante vero, tenendo conto di ora solare e legale.
-  function fromRome(y, mo, d, h, mi) {
-    const guess = Date.UTC(y, mo - 1, d, h, mi);
-    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-      .formatToParts(new Date(guess)).reduce((o, x) => (o[x.type] = +x.value, o), {});
-    return new Date(guess - (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - guess));
-  }
   const getJSON = async url => { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
   // Ogni lettore restituisce { at: Date, byId: { idParcheggio: postiLiberi } }.
   const PROVIDERS = {

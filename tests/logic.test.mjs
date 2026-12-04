@@ -1,0 +1,80 @@
+// Test della logica pura di ParkFinder. Esegui con: node --test tests/
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { distance, fmtDist, posti, ago, easter, holidayName, romeParts, fromRome, ZTL_TO, paidNowTo, MI_RULES, areaActive,
+  stimaFrom, parsePrice, bestSlot, slotLabel } from '../assets/logic.js';
+
+test('Pasqua e Pasquetta', () => {
+  assert.equal(easter(2026).toISOString().slice(0, 10), '2026-04-05');
+  assert.equal(holidayName(2026, 4, 6), 'Lunedì dell\'Angelo');
+  assert.equal(holidayName(2027, 3, 29), 'Lunedì dell\'Angelo');
+  assert.equal(holidayName(2026, 12, 4, 'torino'), null);
+});
+
+test('patroni e festivi locali', () => {
+  assert.equal(holidayName(2026, 12, 7, 'milano'), 'Sant\'Ambrogio, patrono');
+  assert.equal(holidayName(2026, 12, 7, 'torino'), null);
+  assert.equal(holidayName(2026, 6, 24, 'torino'), 'San Giovanni, patrono');
+  assert.equal(holidayName(2026, 5, 25, 'merano'), 'Lunedì di Pentecoste'); // Pasqua 5/4 + 50 giorni
+  assert.equal(holidayName(2026, 5, 25, 'torino'), null);
+});
+
+test('ora italiana: solare, legale e festivi come domenica', () => {
+  assert.equal(fromRome(2026, 12, 4, 16, 55).toISOString(), '2026-12-04T15:55:00.000Z');
+  assert.equal(fromRome(2026, 7, 1, 9, 0).toISOString(), '2026-07-01T07:00:00.000Z');
+  const ven = romeParts(new Date('2026-12-04T15:30:00Z'), 'torino');
+  assert.deepEqual([ven.d, ven.m], [5, 16 * 60 + 30]);
+  assert.equal(romeParts(new Date('2026-12-08T10:00:00Z'), 'torino').d, 0); // Immacolata
+});
+
+test('regole di Torino', () => {
+  assert.equal(ZTL_TO.centrale.active(2, 8 * 60), true);   // martedì 8:00
+  assert.equal(ZTL_TO.centrale.active(6, 8 * 60), false);  // sabato
+  assert.equal(ZTL_TO.romana.active(3, 22 * 60), true);
+  assert.equal(paidNowTo(6, 12 * 60), true);   // sabato mezzogiorno
+  assert.equal(paidNowTo(0, 12 * 60), false);  // domenica
+  assert.equal(paidNowTo(2, 19 * 60 + 45), false);
+});
+
+test('regole di Milano', () => {
+  assert.equal(MI_RULES['11'].paid(6, 10 * 60), true);   // feriali = anche sabato
+  assert.equal(MI_RULES['11'].paid(0, 10 * 60), false);
+  assert.equal(MI_RULES['27'].paid(0, 10 * 60, 12), true); // festivi di dicembre
+  assert.equal(MI_RULES['27'].paid(0, 10 * 60, 11), false);
+  assert.equal(areaActive(5, 19 * 60), true);
+  assert.equal(areaActive(6, 10 * 60), false);
+});
+
+test('stima della sosta su strada', () => {
+  const pt = { lat: 45.07, lng: 7.68 };
+  assert.equal(stimaFrom(pt, [{ lat: 45.07, lng: 7.68, liberi: 10, posti: 100 }]), null); // un solo parcheggio
+  const pieni = [{ lat: 45.071, lng: 7.68, liberi: 5, posti: 100 }, { lat: 45.069, lng: 7.681, liberi: 2, posti: 50 }];
+  assert.equal(stimaFrom(pt, pieni).cls.k, 'difficile');
+  const liberi = [{ lat: 45.071, lng: 7.68, liberi: 80, posti: 100 }, { lat: 45.069, lng: 7.681, liberi: 40, posti: 50 }];
+  assert.equal(stimaFrom(pt, liberi).cls.k, 'facile');
+  const lontani = [{ lat: 45.2, lng: 7.68, liberi: 0, posti: 100 }, { lat: 45.2, lng: 7.69, liberi: 0, posti: 100 }];
+  assert.equal(stimaFrom(pt, lontani), null);
+});
+
+test('testi e distanze', () => {
+  assert.equal(posti(1), '1 posto libero');
+  assert.equal(posti(3), '3 posti liberi');
+  assert.equal(fmtDist(1234), '1,2 km');
+  assert.equal(ago(new Date(0), 5 * 60000), '5 min fa');
+  assert.ok(Math.abs(distance({ lat: 45, lng: 7 }, { lat: 45.01, lng: 7 }) - 1112) < 5);
+});
+
+test('prezzi dai testi delle tariffe', () => {
+  assert.equal(parsePrice('Dal Lun al Sab la prima ora o frazione: € 2,80'), 2.8);
+  assert.equal(parsePrice('Fino a 5 h 1,50 € · 5–10 h 2 €'), 1.5);
+  assert.equal(parsePrice('Parcheggio a raso, gratuito'), 0);
+  assert.equal(parsePrice('Aperto 24/24h'), null);
+  assert.equal(parsePrice(null), null);
+});
+
+test('orario migliore dallo storico', () => {
+  const slots = [{ slot: 30, avg: 50, n: 20 }, { slot: 31, avg: 120, n: 20 }, { slot: 32, avg: 200, n: 3 }];
+  assert.equal(bestSlot(slots, 30).slot, 31);  // la 32 ha troppe poche rilevazioni
+  assert.equal(slotLabel(31), '15:30');
+  assert.equal(bestSlot([], 30), null);
+});
