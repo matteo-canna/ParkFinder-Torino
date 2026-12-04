@@ -13,10 +13,26 @@
   const TORINO = [7.6869, 45.0703];
 
   // Città gestite. La città "attiva" è quella più vicina al centro della mappa: cambia da sola spostandosi.
+  // live = fonte dei posti liberi in diretta (null = solo capienza); src = fonte dei parcheggi; data = file dei parcheggi.
+  const SRC_ODH = 'Open Data Hub Alto Adige · posti liberi in diretta';
   const CITIES = {
-    torino: { nome: 'Torino', center: TORINO, viewbox: '7.57,45.15,7.78,44.99', live: true },
-    milano: { nome: 'Milano', center: [9.1900, 45.4642], viewbox: '9.04,45.54,9.30,45.38', live: false }
+    torino: { nome: 'Torino', center: TORINO, viewbox: '7.57,45.15,7.78,44.99', live: '5t', data: 'data/parcheggi_strutture.json' },
+    milano: { nome: 'Milano', center: [9.1900, 45.4642], viewbox: '9.04,45.54,9.30,45.38', live: null, data: 'data/milano/parcheggi.json' },
+    firenze: { nome: 'Firenze', center: [11.2558, 43.7696], viewbox: '11.15,43.84,11.36,43.72', live: 'firenze', data: 'data/firenze/parcheggi.json',
+      src: 'Comune di Firenze (Firenze Parcheggi) · posti liberi in diretta · CC BY 4.0' },
+    bologna: { nome: 'Bologna', center: [11.3426, 44.4949], viewbox: '11.22,44.56,11.46,44.42', live: 'bologna', data: 'data/bologna/parcheggi.json',
+      src: 'Comune di Bologna · parcheggi e disponibilità in diretta · CC BY' },
+    bolzano: { nome: 'Bolzano', center: [11.3548, 46.4983], viewbox: '11.28,46.53,11.42,46.45', live: 'odh', data: 'data/bolzano/parcheggi.json', src: SRC_ODH },
+    merano: { nome: 'Merano', center: [11.1594, 46.6713], viewbox: '11.10,46.70,11.22,46.64', live: 'odh', data: 'data/merano/parcheggi.json', src: SRC_ODH },
+    bressanone: { nome: 'Bressanone', center: [11.6566, 46.7155], viewbox: '11.60,46.75,11.71,46.68', live: 'odh', data: 'data/bressanone/parcheggi.json', src: SRC_ODH },
+    brunico: { nome: 'Brunico', center: [11.9362, 46.7963], viewbox: '11.88,46.83,11.99,46.76', live: 'odh', data: 'data/brunico/parcheggi.json', src: SRC_ODH },
+    trento: { nome: 'Trento', center: [11.1217, 46.0679], viewbox: '11.05,46.13,11.20,46.00', live: null, data: 'data/trento/parcheggi.json',
+      src: 'Comune di Trento · parcheggi di attestamento · CC0 · solo capienza' },
+    napoli: { nome: 'Napoli', center: [14.2681, 40.8518], viewbox: '14.13,40.92,14.36,40.79', live: null, data: 'data/napoli/parcheggi.json',
+      src: 'Comune di Napoli (ANM) · CC BY · solo capienza' }
   };
+  // Etichetta "Verificato" per fonte.
+  const LIVE_LABEL = { '5t': 'sensori 5T', firenze: 'Firenze Parcheggi', bologna: 'Comune di Bologna', odh: 'Open Data Hub' };
   const SRC_PK_MI = 'Comune di Milano (AMAT) e ATM · Parcheggi · CC BY · solo capienza';
   const SRC_SOSTA_MI = 'Comune di Milano · Ambiti della sosta · CC BY';
   const SRC_ZTL_MI = 'Comune di Milano · Aree pedonali, ZTL, Area B e Area C · CC BY';
@@ -136,8 +152,9 @@
   let PARKS = [];
   let PAY = null;
   let EST = null;              // risposta di /stime: { since, parks: { id: { now: {avg, n}, later: {avg, n} } } }              // data/pagamenti.json: come si paga in ogni parcheggio e in strada
-  let LIVE_AT = null;
-  let liveState = 'loading';   // loading | on | stale | error
+  // Diretta per fonte: { at: Date | null, state: loading | on | stale | error }.
+  const LIVE = {};
+  const liveOf = c => CITIES[c] && CITIES[c].live ? (LIVE[CITIES[c].live] || { at: null, state: 'loading' }) : null;
   let origin = null;           // { lat, lng, label, kind: 'center' | 'search' | 'me' }
   let view = 'list';           // list | park | zone | info
   let selected = -1;
@@ -151,10 +168,10 @@
       distance(pt, { lng: CITIES[a].center[0], lat: CITIES[a].center[1] }) ? k : a, 'torino');
   }
 
-  const isStale = () => !LIVE_AT || Date.now() - LIVE_AT.getTime() > STALE_MS;
+  const isStale = c => { const l = liveOf(c); return !l || !l.at || Date.now() - l.at.getTime() > STALE_MS; };
   function level(p) {
     if (p.liberi == null) return 'nd';
-    if (isStale()) return 'vecchio';
+    if (isStale(p.city)) return 'vecchio';
     if (p.liberi === 0) return 'pieno';
     if (p.liberi < Math.max(10, p.posti * 0.1)) return 'quasi';
     return 'ok';
@@ -172,7 +189,7 @@
   });
   map.addControl(new maplibregl.AttributionControl({
     compact: true,
-    customAttribution: '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · Torino: Città di Torino, 5T · Milano: Comune di Milano, ATM'
+    customAttribution: '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · Dati: Comuni di Torino, Milano, Firenze, Bologna, Napoli, Trento · 5T · ATM · Open Data Hub Alto Adige'
   }), 'bottom-right');
   // Nomi di vie e luoghi in italiano quando disponibili ("Torino", non "Turin").
   map.on('style.load', () => {
@@ -343,10 +360,11 @@
       '</div>' + (sub ? '<p>' + sub + '</p>' : '');
   }
   function liveSummary() {
-    if (!CITIES[city].live) return CITIES[city].nome + ': posti liberi in diretta non disponibili, mostro la capienza';
-    if (liveState === 'on') return 'Posti liberi aggiornati alle ' + fmtTime(LIVE_AT);
-    if (liveState === 'stale') return 'Ultimo dato alle ' + fmtTime(LIVE_AT) + ', forse non aggiornato';
-    if (liveState === 'loading') return 'Carico i posti liberi…';
+    const l = liveOf(city);
+    if (!l) return CITIES[city].nome + ': posti liberi in diretta non disponibili, mostro la capienza';
+    if (l.state === 'on') return 'Posti liberi aggiornati alle ' + fmtTime(l.at);
+    if (l.state === 'stale') return 'Ultimo dato alle ' + fmtTime(l.at) + ', forse non aggiornato';
+    if (l.state === 'loading') return 'Carico i posti liberi…';
     return 'Posti liberi non disponibili: mostro la capienza';
   }
 
@@ -360,15 +378,16 @@
       .sort((a, b) => (a.p.liberi === 0) - (b.p.liberi === 0) || a.d - b.d)
       .slice(0, 12);
     const title = o.kind === 'search' ? 'Vicino a ' + esc(o.label) : o.kind === 'me' ? 'Vicino a te' : 'Parcheggi in zona';
-    // Pulsante per passare all'altra città (oltre al cambio automatico spostando la mappa).
-    const other = Object.keys(CITIES).find(k => k !== city);
-    const sw = '<button type="button" class="city-btn" data-act="city" data-city="' + other + '">Vai a ' + CITIES[other].nome + '</button>';
+    // Menu delle città (oltre al cambio automatico spostando la mappa): un <select> nativo, accessibile e comodo sul telefono.
+    const sw = '<label class="sr-only" for="city-select">Città</label><select id="city-select" class="city-btn" data-act="city">' +
+      Object.keys(CITIES).sort((a, b) => CITIES[a].nome.localeCompare(CITIES[b].nome)).map(k =>
+        '<option value="' + k + '"' + (k === city ? ' selected' : '') + '>' + CITIES[k].nome + (CITIES[k].live ? '' : ' · capienza') + '</option>').join('') + '</select>';
     $('sheet-head').innerHTML = headHtml(title, liveSummary(), false, sw);
     if (!PARKS.length) { $('sheet-body').scrollTop = 0; $('sheet-body').innerHTML = '<p class="empty">Carico i parcheggi…</p>'; return; }
     const keep = refresh ? $('sheet-body').scrollTop : 0;
     $('sheet-body').innerHTML = '<ul class="list">' + items.map(x => {
       const lv = level(x.p);
-      const pct = x.p.liberi == null ? 0 : Math.round(100 * x.p.liberi / x.p.posti);
+      const pct = x.p.liberi == null ? 0 : Math.min(100, Math.round(100 * x.p.liberi / Math.max(1, x.p.posti)));
       const badge = x.p.liberi == null ? 'P<small>' + x.p.posti + '</small>' : (lv === 'vecchio' ? x.p.liberi + '<small>vecchio</small>' : x.p.liberi + '<small>' + (x.p.liberi === 1 ? 'libero' : 'liberi') + '</small>');
       const walk = o.kind === 'search' ? ' · ' + Math.max(1, Math.round(x.d / 80)) + ' min a piedi' : '';
       const meta = fmtDist(x.d) + walk + (x.p.liberi == null ? ' · ' + x.p.posti + ' posti' : ' · su ' + x.p.posti);
@@ -387,13 +406,14 @@
     const lv = level(p);
     const tag = p.liberi == null ? '<span class="tag inf">Informativo · capienza</span>'
       : lv === 'vecchio' ? '<span class="tag inf">Dato non aggiornato</span>'
-      : '<span class="tag ver">Verificato · sensori 5T</span>';
+      : '<span class="tag ver">Verificato · ' + LIVE_LABEL[CITIES[p.city].live] + '</span>';
     const big = p.liberi == null
       ? '<div class="big"><b>' + p.posti + '</b><span>posti totali</span></div>'
       : '<div class="big"><b style="color:var(--' + (lv === 'vecchio' ? 'nd' : lv) + '-text)">' + p.liberi + '</b><span>' + (p.liberi === 1 ? 'posto libero' : 'posti liberi') + ' su ' + p.posti + '</span></div>' +
-        '<div class="bar"><i style="width:' + Math.round(100 * p.liberi / p.posti) + '%;background:' + LV_COLOR[lv] + '"></i></div>';
+        '<div class="bar"><i style="width:' + Math.min(100, Math.round(100 * p.liberi / Math.max(1, p.posti))) + '%;background:' + LV_COLOR[lv] + '"></i></div>';
     const facts = [['Città', CITIES[p.city].nome], ['Tipo', 'Parcheggio in struttura']];
-    if (LIVE_AT && p.liberi != null) facts.push(['Rilevato', '<span id="rilevato">' + ago(LIVE_AT) + ' · ' + fmtTime(LIVE_AT) + '</span>']);
+    const lv0 = liveOf(p.city);
+    if (lv0 && lv0.at && p.liberi != null) facts.push(['Rilevato', '<span id="rilevato">' + ago(lv0.at) + ' · ' + fmtTime(lv0.at) + '</span>']);
     if (origin) facts.push([origin.kind === 'me' ? 'Distanza da te' : 'Distanza', fmtDist(distance(origin, p))]);
     const pay = PAY && PAY.parcheggi[p.id];
     facts.push(['Gestore', pay && pay.gestore ? esc(pay.gestore) : 'Da verificare']);
@@ -403,7 +423,7 @@
     $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big +
       '<dl class="facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
       estimateHtml(p) + navButtons(p.lat, p.lng) + atmAppHtml(p, pay) + parkPayHtml(p) +
-      '<p class="note">Posti: ' + esc(p.city === 'milano' ? SRC_PK_MI : SRC_PK) + '. Distanze in linea d\'aria.</p></div>';
+      '<p class="note">Posti: ' + esc(p.city === 'milano' ? SRC_PK_MI : p.city === 'torino' ? SRC_PK : CITIES[p.city].src) + '. Distanze in linea d\'aria.</p></div>';
     $('sheet-body').scrollTop = keep;
     // Aperta dall'utente: a metà schermo, così il parcheggio resta visibile sulla mappa.
     if (!refresh && isMobile()) setSnap('half');
@@ -471,7 +491,8 @@
   // Aggiorna solo la riga "Rilevato", senza ridisegnare la scheda (non perde lo scorrimento).
   function renderParkFacts() {
     const el = $('rilevato');
-    if (el && LIVE_AT) el.textContent = ago(LIVE_AT) + ' · ' + fmtTime(LIVE_AT);
+    const l = PARKS[selected] && liveOf(PARKS[selected].city);
+    if (el && l && l.at) el.textContent = ago(l.at) + ' · ' + fmtTime(l.at);
   }
 
   function renderZone(feats, lngLat) {
@@ -575,17 +596,17 @@
       '<li>' + pin('quasi', '6') + 'Quasi pieno</li>' +
       '<li>' + pin('pieno', '0') + 'Pieno</li>' +
       '<li>' + pin('vecchio', icon('clock', 16)) + 'Dato più vecchio di 15 minuti</li>' +
-      '<li>' + pin('nd', 'P') + 'Nessun dato in diretta: solo capienza (tutti i parcheggi di Milano)</li>' +
+      '<li>' + pin('nd', 'P') + 'Nessun dato in diretta: solo capienza (Milano, Napoli, Trento e parte di Bologna)</li>' +
       '<li><span class="area" style="background:rgba(37,99,235,.12);border:2px solid var(--blu)"></span>Zona blu (Torino) o ambito della sosta (Milano)</li>' +
       '<li><span class="area" style="background:rgba(220,38,38,.08);border:2px dashed var(--ztl)"></span>ZTL, Area C e aree pedonali</li>' +
       '<li><span class="area" style="border:2px dotted var(--ztl)"></span>Area B (Milano): quasi tutta la città</li>' +
       '</ul><h3 class="sec-title">Quanto fidarsi dei dati</h3>' +
-      '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi misurati dai sensori 5T, ogni 5 minuti</dd></div>' +
+      '<dl class="facts stack"><div><dt><span class="tag ver">Verificato</span></dt><dd>Posti liberi in diretta: Torino (5T), Firenze (Firenze Parcheggi), Bologna (3 parcheggi del Comune), Bolzano, Merano, Bressanone e Brunico (Open Data Hub)</dd></div>' +
       '<div><dt><span class="tag est">Stimato</span></dt><dd>Torino, "Di solito": media dei posti liberi nello stesso giorno e alla stessa ora, dallo storico 5T salvato ogni 5 minuti</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Torino: zone blu e ZTL del Comune (2019), orari e tariffe GTT verificati il 4/12/2026</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Milano: ambiti della sosta, ZTL, Area B e Area C del Comune (2026), tariffe ATM verificate il 4/12/2026. Posti liberi in diretta non disponibili come dati aperti</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Pagamenti: dai siti dei gestori, verificati il 4/12/2026. "Da verificare" dove il gestore non li pubblica</dd></div></dl>' +
-      '<p class="note">Fonti: 5T Torino e Città di Torino (open data, CC BY), GTT, Comune di Milano e AMAT (open data, CC BY), ATM, mappa OpenFreeMap © OpenStreetMap. App personale e non commerciale. Fanno sempre fede i cartelli in strada.</p></div>';
+      '<p class="note">Fonti: 5T Torino e Città di Torino (open data, CC BY), GTT, Comune di Milano e AMAT (open data, CC BY), ATM, Comuni di Firenze, Bologna, Napoli e Trento (open data), Open Data Hub Alto Adige, mappa OpenFreeMap © OpenStreetMap. App personale e non commerciale. Fanno sempre fede i cartelli in strada.</p></div>';
     if (isMobile()) setSnap('full');
   }
 
@@ -627,11 +648,10 @@
   // ---------- Dati ----------
   function setLiveChip() {
     const c = $('live');
-    c.classList.toggle('on', liveState === 'on');
-    c.classList.toggle('stale', liveState === 'stale');
-    const t = LIVE_AT ? fmtTime(LIVE_AT) : '';
+    const l = liveOf(city);
+    const mi = !l, liveState = l ? l.state : 'none';
+    const t = l && l.at ? fmtTime(l.at) : '';
     // Testo lungo su PC, corto sul telefono (così i quattro filtri stanno in una riga).
-    const mi = !CITIES[city].live;
     c.classList.toggle('on', !mi && liveState === 'on');
     c.classList.toggle('stale', !mi && liveState === 'stale');
     const long = mi ? CITIES[city].nome + ' · capienza' : liveState === 'on' ? 'In diretta · ' + t : liveState === 'stale' ? 'Dato delle ' + t
@@ -650,8 +670,18 @@
     }
   }
   let lastAnnounced = 'loading';
-  async function loadLive() {
-    try {
+  // Ora "di muro" di Torino/Roma (es. 16:55 del 4/12) → istante vero, tenendo conto di ora solare e legale.
+  function fromRome(y, mo, d, h, mi) {
+    const guess = Date.UTC(y, mo - 1, d, h, mi);
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(guess)).reduce((o, x) => (o[x.type] = +x.value, o), {});
+    return new Date(guess - (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - guess));
+  }
+  const getJSON = async url => { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+  // Ogni lettore restituisce { at: Date, byId: { idParcheggio: postiLiberi } }.
+  const PROVIDERS = {
+    // Torino: 5T tramite il ponte Cloudflare (aggiunge l'intestazione CORS).
+    '5t': async () => {
       const res = await fetch(LIVE_URL, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const xml = new DOMParser().parseFromString(await res.text(), 'application/xml');
@@ -660,13 +690,58 @@
         const free = el.getAttribute('Free');
         byId[el.getAttribute('ID')] = el.getAttribute('status') === '1' && free !== null ? parseInt(free, 10) : null;
       }
-      LIVE_AT = new Date(xml.documentElement.getAttribute('end_time') || Date.now());
-      PARKS.forEach(p => { if (p.city === 'torino') p.liberi = p.id in byId ? byId[p.id] : null; });
-      liveState = isStale() ? 'stale' : 'on';
-    } catch (err) {
-      PARKS.forEach(p => { if (p.city === 'torino') p.liberi = null; });
-      liveState = 'error';
+      return { at: new Date(xml.documentElement.getAttribute('end_time') || Date.now()), byId };
+    },
+    // Firenze: GeoJSON del Comune (Firenze Parcheggi); "aggiornamento" è nell'ora di Firenze, es. "04-12-2026 16:55".
+    firenze: async () => {
+      const j = await getJSON('https://datigis.comune.fi.it/resources/open-data/dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze-posti-liberi/fipark_posti_liberi.geojson');
+      const byId = {}; let at = null;
+      j.features.forEach(f => {
+        const p = f.properties; byId['fi-' + p.id] = Number.isFinite(p.posti_liberi) ? p.posti_liberi : null;
+        const m = /(\d+)-(\d+)-(\d+) (\d+):(\d+)/.exec(p.aggiornamento || '');
+        if (m) { const t = fromRome(+m[3], +m[2], +m[1], +m[4], +m[5]); if (!at || t > at) at = t; }
+      });
+      return { at, byId };
+    },
+    // Bologna: tre parcheggi con sbarre. Il campo "data" porta l'ora di Bologna anche se dichiara +00:00.
+    bologna: async () => {
+      const j = await getJSON('https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/disponibilita-parcheggi-vigente/records?limit=20');
+      const byName = {}; let at = null;
+      j.results.forEach(x => {
+        byName[x.parcheggio] = x.posti_liberi;
+        const m = /(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(x.data || '');
+        if (m) { const t = fromRome(+m[1], +m[2], +m[3], +m[4], +m[5]); if (!at || t > at) at = t; }
+      });
+      const byId = {};
+      PARKS.forEach(p => { if (p.city === 'bologna' && p.live && p.live in byName) byId[p.id] = byName[p.live]; });
+      return { at, byId };
+    },
+    // Alto Adige: Open Data Hub (Bolzano, Merano, Bressanone, Brunico), orari in UTC.
+    odh: async () => {
+      const j = await getJSON('https://mobility.api.opendatahub.com/v2/flat/ParkingStation/free/latest?limit=-1&select=scode,mvalue,mvalidtime&where=sactive.eq.true');
+      const byId = {}; let at = null;
+      j.data.forEach(x => {
+        const t = new Date(x.mvalidtime.replace(' ', 'T').replace(/\.\d+/, '').replace('+0000', 'Z'));
+        // Solo dati recenti: una stazione ferma da giorni non deve sembrare in diretta.
+        if (Date.now() - t.getTime() < STALE_MS * 4) { byId['odh-' + x.scode] = x.mvalue; if (!at || t > at) at = t; }
+      });
+      return { at, byId };
     }
+  };
+  // Parcheggi che hanno un dato in diretta: Torino tutti (5T), Bologna solo i tre con sbarre, gli altri secondo la fonte.
+  const hasLive = (p, src) => CITIES[p.city].live === src && (src !== 'bologna' || p.live);
+  async function loadLive() {
+    const srcs = [...new Set(Object.values(CITIES).map(c => c.live).filter(Boolean))];
+    await Promise.all(srcs.map(async src => {
+      try {
+        const r = await PROVIDERS[src]();
+        PARKS.forEach(p => { if (hasLive(p, src)) p.liberi = p.id in r.byId ? r.byId[p.id] : null; });
+        LIVE[src] = { at: r.at, state: r.at && Date.now() - r.at.getTime() <= STALE_MS ? 'on' : 'stale' };
+      } catch (err) {
+        PARKS.forEach(p => { if (hasLive(p, src)) p.liberi = null; });
+        LIVE[src] = { at: null, state: 'error' };
+      }
+    }));
     setLiveChip(); renderMarkers();
     if (view === 'list') renderList(true);
     else if (view === 'park') renderPark(selected, true);
@@ -767,6 +842,8 @@
     else [layer + '-fill', layer + '-line', layer + '-mi-fill', layer + '-mi-line', layer + '-mi-bline'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
   }));
 
+  // Scelta della città dal menu
+  sheet.addEventListener('change', e => { if (e.target.id === 'city-select') goCity(e.target.value); });
   // Clic nel pannello
   sheet.addEventListener('click', e => {
     const card = e.target.closest('[data-park]');
@@ -774,7 +851,6 @@
     const act = e.target.closest('[data-act]');
     if (!act) return;
     if (act.dataset.act === 'back') backToList();
-    if (act.dataset.act === 'city') goCity(act.dataset.city);
     if (act.dataset.act === 'near') showNear({ lat: +act.dataset.lat, lng: +act.dataset.lng, label: 'questo punto', kind: 'search' });
   });
 
@@ -828,11 +904,9 @@
   map.on('load', async () => {
     try { await loadLayers(); } catch (err) { toast('Zone blu e ZTL non caricate.'); }
     try {
-      const [to, mi] = await Promise.all([
-        fetch('data/parcheggi_strutture.json').then(r => r.json()),
-        fetch('data/milano/parcheggi.json').then(r => r.json()).catch(() => [])
-      ]);
-      PARKS = to.map(p => ({ ...p, city: 'torino', liberi: null })).concat(mi.map(p => ({ ...p, city: 'milano', liberi: null })));
+      const lists = await Promise.all(Object.keys(CITIES).map(c =>
+        fetch(CITIES[c].data).then(r => r.json()).then(a => a.map(p => ({ ...p, city: c, liberi: null }))).catch(() => [])));
+      PARKS = lists.flat();
       // Pagamenti: se il file manca, le schede funzionano lo stesso senza la sezione.
       fetch('data/pagamenti.json').then(r => r.json()).then(j => { PAY = j; if (view === 'park') renderPark(selected, true); }).catch(() => {});
       renderMarkers(); renderList();

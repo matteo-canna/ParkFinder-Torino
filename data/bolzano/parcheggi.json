@@ -1,0 +1,114 @@
+[
+{
+"id": "odh-104",
+"nome": "P04 - Luna via Molini",
+"posti": 150,
+"lat": 46.500551,
+"lng": 11.358216
+},
+{
+"id": "odh-112",
+"nome": "P12 – Piazza Tribunale",
+"posti": 174,
+"lat": 46.49781,
+"lng": 11.33851
+},
+{
+"id": "odh-106",
+"nome": "P06 - Lauben Parking Portici",
+"posti": 459,
+"lat": 46.497134,
+"lng": 11.358907
+},
+{
+"id": "odh-103",
+"nome": "P03 - Piazza Walther",
+"posti": 403,
+"lat": 46.497805,
+"lng": 11.355115
+},
+{
+"id": "odh-115",
+"nome": "P15 - Palasport via Resia",
+"posti": 425,
+"lat": 46.491603,
+"lng": 11.318078
+},
+{
+"id": "odh-108",
+"nome": "P08 - BZ Centro via Mayr Nusser",
+"posti": 1055,
+"lat": 46.494402,
+"lng": 11.356716
+},
+{
+"id": "odh-116",
+"nome": "P16 - Fiera via Marco Polo/Buozzi",
+"posti": 770,
+"lat": 46.472249,
+"lng": 11.327066
+},
+{
+"id": "odh-urn:parking:skidata:bc3ff09e-7f70-5ca1-9c6d-7b990d86fa7a",
+"nome": "Parcheggio Habitat Adriano",
+"posti": 972,
+"lat": 46.496199,
+"lng": 11.339201
+},
+{
+"id": "odh-parking-bz:8:0",
+"nome": "TURIST-PARKING",
+"posti": 370,
+"lat": 46.496233,
+"lng": 11.367795
+},
+{
+"id": "odh-urn:parking:skidata:a9630202-657f-5e7c-afb0-21af08999558",
+"nome": "Parcheggio Mareccio",
+"posti": 154,
+"lat": 46.502928,
+"lng": 11.351782
+},
+{
+"id": "odh-urn:parking:skidata:ccae26b2-9148-540f-9d5c-0fb0921ac596",
+"nome": "Parcheggio Bestparking",
+"posti": 75,
+"lat": 46.503049,
+"lng": 11.333372
+},
+{
+"id": "odh-urn:parking:skidata:f6adca81-3959-5990-af45-b03bac5fe9b4",
+"nome": "Parcheggio My Mondschein",
+"posti": 138,
+"lat": 46.500527,
+"lng": 11.358156
+},
+{
+"id": "odh-urn:parking:skidata:f383171a-0ec4-5371-b4f6-8ba7b866a55d",
+"nome": "Parcheggio NOI Techpark",
+"posti": 245,
+"lat": 46.479567,
+"lng": 11.3308
+},
+{
+"id": "odh-609883_0",
+"nome": "Parcheggio Waltherpark",
+"posti": 514,
+"lat": 46.49458,
+"lng": 11.35497
+},
+{
+"id": "odh-105",
+"nome": "P05 - Laurin",
+"posti": 90,
+"lat": 46.498174,
+"lng": 11.357255
+},
+{
+"id": "odh-urn:parking:skidata:1aad1eaf-4854-5048-8c71-f1a1751e1a34",
+"nome": "Parcheggio Ribo Skyline",
+"posti": 150,
+"lat": 46.50013,
+"lng": 11.36476
+}
+]

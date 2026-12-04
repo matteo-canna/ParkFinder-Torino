@@ -44,6 +44,18 @@
     "Parcheggi Bicocca": {
       "fonte": "Sito Parcheggi Bicocca",
       "url": "https://www.bicoccaparcheggi.it/"
+    },
+    "Firenze Parcheggi": {
+      "fonte": "Open data Comune di Firenze (Firenze Parcheggi)",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "ANM": {
+      "fonte": "Open data Comune di Napoli (ANM)",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "Comune di Trento": {
+      "fonte": "Open data Comune di Trento",
+      "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
     }
   },
   "parcheggi": {
@@ -675,6 +687,730 @@
       "gestore": null,
       "metodi": [],
       "note": "Parcheggio pubblico del Comune (dati AMAT): gestore e modalità di pagamento non pubblicati, da verificare."
+    },
+    "fi-1": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "Prima ora non frazionabile: € 4,00",
+      "note": "Aperto 24/24h. Piazza della Stazione, 13 50123 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-13": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "La prima ora non frazionabile: € 1,00",
+      "note": "Aperto 24/24h. Via Virgilio 4 50127 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-11": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "Dalle ore 00:00 alle ore 12:30 ogni 30 minuti o frazione: € 0,50",
+      "note": "Aperto 24/24h. Viale Gaetano Pieraccini, 4 50139 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-2": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "Dalle ore 00:00 alle ore 12:30 ogni 30 minuti o frazione: € 0,50",
+      "note": "Aperto 24/24h. Viale Gaetano Pieraccini, 24 50139 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-10": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "La prima ora non frazionabile: € 3,00",
+      "note": "Aperto 24/24h. Piazza della Calza 50125 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-9": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "La prima ora non frazionabile: € 2,00",
+      "note": "Aperto 24/24h. Via Gabbuggiani, 2/4 50126 Firenze - nei pressi del Teatro del Maggio Musicale Fiorentino. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-3": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "Ogni ora non frazionabile: € 2,00",
+      "note": "Aperto 24/24h. Fortezza da Basso, Piazzale Caduti nei Lager 50129 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-5": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "Dalle ore 8.00 alle ore 20.00 ogni ora non frazionabile: € 2,00",
+      "note": "Aperto 24/24h. Piazza Alberti, 46 50136 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-7": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "La prima ora non frazionabile: € 2,00",
+      "note": "Aperto 24/24h. Via del Ponte Rosso, 4 50129 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-8": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "Ogni ora non frazionabile: € 2,00",
+      "note": "Aperto 24/24h. Viale Amendola, 7 50121 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-6": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "Dalle ore 07:00 alle ore 14:00 la prima ora o frazione, non frazionabile: € 2,00",
+      "note": "Aperto 24/24h. Piazza Annigoni, 9 50122 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-4": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "Ogni ora non frazionabile: € 2,00",
+      "note": "Aperto 24/24h. Piazzale Montelungo, 2 50129 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "fi-999": {
+      "gestore": "Firenze Parcheggi",
+      "metodi": [],
+      "tariffa": "Dal Lun al Sab dalle ore 07:00 alle ore 14:00 la prima ora o frazione: € 2,80",
+      "note": "Aperto 24/24h. Piazza del Mercato Centrale, 1 50121 Firenze. Modalità di pagamento non indicate nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze"
+    },
+    "bo-fiera-manifattura": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, a pagamento (zona Bolognina Ovest). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-quick-policlinico": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Cirenaica - Massarenti - Scandellara). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-metropark": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Bolognina Ovest). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-battindarno": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, gratuito (zona Barca). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-vasco-de-gama": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, gratuito (zona Beverara). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-lercaro": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, gratuito (zona Murri). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-tanari": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Saffi). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-michelino": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona San Donato Vecchio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-896ad2cd-1b1c-489d-a1f4-18497f196ba0": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Irnerio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-certosa-nord": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, gratuito (zona Barca). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-87e4078d-36d2-4f1a-b088-92483e0cbf90": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Marconi). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-ghisello": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, gratuito (zona Barca). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-sferisterio": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, sosta su righe blu (zona Irnerio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-5c32b457-b2bd-4769-ba47-2f1eafa276ac": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Irnerio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-prati-di-caprara": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, sosta su righe blu (zona Saffi). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-stadio-falchi": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, gratuito (zona Lungo Savena). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-staveco": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Osservanza - Paderno). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-casanova": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, gratuito (zona Murri). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-ex-panigal": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Santa Viola). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-nuovo-parcheggio-stazione": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Bolognina Ovest). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-minganti": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Bolognina Est). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-ex-fiat": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, gratuito (zona Cirenaica - Massarenti - Scandellara). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-santorsola": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Cirenaica - Massarenti - Scandellara). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-fiera-parco-nord": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona Corticella - Dozza). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-costituzione": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio in struttura, a pagamento (zona San Donato Vecchio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-fiera-dozza": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, a pagamento (zona Corticella - Dozza). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "bo-antistadio": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Parcheggio a raso, a pagamento (zona Saragozza - San Luca). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
+      "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/"
+    },
+    "odh-urn:parking:skidata:67e21073-e04e-5316-8d5e-c3d5028da811": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-104": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: FAMAS). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-112": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: FAMAS). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-106": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: FAMAS). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-103": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: FAMAS). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-115": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: FAMAS). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-108": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: FAMAS). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-116": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: FAMAS). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-608612_0": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:ed0e3000-b88b-5273-9523-f988f59be3e7": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:bc3ff09e-7f70-5ca1-9c6d-7b990d86fa7a": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-me:parkhuber": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Merano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-me:parkkellereialgund": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Merano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-me:parkkarlwolf": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Merano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-me:parkplaza": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Merano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-me:parkterme": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Merano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-parking-bz:8:0": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: Municipality Bolzano). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:a9630202-657f-5e7c-afb0-21af08999558": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:ccae26b2-9148-540f-9d5c-0fb0921ac596": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:bd292e7b-166b-5f8f-89c0-fe7e841644fc": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:47aefd8c-2f2f-503d-ade9-a5717c95536f": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:416a76f5-fa00-5fad-bbf3-c2b1cfda21b8": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:79569d40-024f-5b87-be1c-2f62bfd985ac": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:f6adca81-3959-5990-af45-b03bac5fe9b4": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:41ab52a2-e591-5311-9212-63378cd0ca29": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:1c822dd3-ef03-599a-9180-7dfa60ae4e07": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:e2b593f2-6e24-5682-8710-8e2878498554": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:f383171a-0ec4-5371-b4f6-8ba7b866a55d": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-609883_0": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-105": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:1aad1eaf-4854-5048-8c71-f1a1751e1a34": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-parking-sta-marlengo": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: STA). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:06f2ea6f-5b91-57f8-a41c-bf5c2d0ad175": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:878bf2bc-8a82-50e4-8b7c-61d0575fda71": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "odh-urn:parking:skidata:05cc47f5-24d8-5d41-8cc3-3567bebe75f8": {
+      "gestore": null,
+      "metodi": [],
+      "note": "Dati Open Data Hub dell'Alto Adige (fonte: skidata_dynamicdata). Gestore e modalità di pagamento non indicati: da verificare.",
+      "url": "https://opendatahub.com/"
+    },
+    "na-1": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (06.30 - 21.00 lun. – sabato) € 5,00",
+      "note": "Orario: lunedì – sabato 6.30 – 24.00 domenica e festivi chiuso. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-2": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (06.30 - 21.00 lun. – sabato) € 5,00",
+      "note": "Orario: lunedì – sabato 6.30 – 24.00 domenica e festivi chiuso. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-3": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (lun. – ven. 06.30 - 20.00; sabato 6.30 – 13.30) € 5,00",
+      "note": "Orario: Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi ). Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-4": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 2,50 prima ora o frazione",
+      "note": "Orario: Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi ). Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-5": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "solo abbonati",
+      "note": "Orario: Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi ). Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-6": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (lun. – ven. 06.30 - 20.00; sabato 6.30 – 13.30) € 5,00",
+      "note": "Orario: lunedì – venerdì 6.30 - 20.00; sabato 6.30 – 13.30 domenica e festivi chiuso. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-7": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (lun. – ven. 06.30 - 20.00; sabato 6.30 – 13.30) € 5,00",
+      "note": "Orario: lunedì – venerdì 6.30 - 20.00; sabato 6.30 – 13.30 domenica e festivi chiuso. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-8": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 2,50 prima ora o frazione Intera giornata (06.30 - 21.00 lun. – sabato) € 5,00",
+      "note": "Orario: Lunedi - Sabato 06.30 - 21.00 ( Festivi esclusi ). Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-9": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 2,00 prima ora o frazione Intera giornata (lun. – ven. 07.00 - 20.00; sabato 7.00 – 13.30) € 6,00",
+      "note": "Orario: Lunedi - Venerdi 07:00 20:00 ( Festivi esclusi ); Sabato 07:00 13:00 ( Festivi esclusi ). Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-10": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "€ 1,00 ora e frazione; ° 3,00 da minimo di 3 a max 7 ore di sosta; € 4,00 intera giornata;° 5,00 notturno",
+      "note": "Orario: lunedì – sabato 6.00 – 21.00 domenica e festivi chiuso; tutti i giorni H24 per gli utenti in abbonamento. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-11": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 1,00 per la prima ora Euro 2 per le prime 4 ore Euro 3 per l'intera giornata (dalle ore 06.00 alle ore 21.00) Euro 5 dalle ore 21.00 alle ore 06.00 (tariffa applicata qualora non si ritirasse l'auto prima della chiusura del parcheggio)",
+      "note": "Orario: Lunedi - sabato 06:30 21:30 ( Festivi esclusi ); H24 solo per utenti in abbonamento. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-12": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Le prime 4 ore di sosta € 2,00; Intera giornata (dalle ore 06.00 alle 24.00) € 3,00; Tariffa notturna (dalle ore 24.00 alle 06.00) € 5,00",
+      "note": "Orario: Dal Lunedì al Giovedì 6.00 – 24.00 Venerdì e Sabato 6.00 – 02.00 Domenica e festivi chiuso. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-13": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Dalle ore 6.00 alle ore 24.00: € 0,50/H e frazione (minimo di € 2,00 e massimo di € 5,00) Dalle ore 24.00 alle ore 06.00: tariffa unica di € 5,00",
+      "note": "Orario: H24. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-14": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 2,00 prime 4 ore di sosta Euro 0,50 per ora o frazione successiva",
+      "note": "Orario: H24. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-15": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 2,00 prime 4 ore di sosta Euro 0,50 per ora o frazione successiva",
+      "note": "Orario: H24. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-16": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Le prime 4 ore di sosta € 2,00; Intera giornata (dalle ore 06.00 alle 24.00) € 3,00; Tariffa notturna (dalle ore 24.00 alle 06.00) € 5,00",
+      "note": "Orario: lunedì - sabato 6.30 - 24.00 (domenica chiuso) (aperto solo abbonati H24). Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-17": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "dalle 6.00 alle 21.00: € 1,00 per durata della sosta fino a 4 ore € 2,00 per durata della sosta superiore a 4 ore dalle 21.00 alle 06.00: 0,50 €/ora e frazione",
+      "note": "Orario: lunedì - sabato 6.00 - 24.00 domenica e festivi chiuso; per abbonati H24. Parcheggio di struttura non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-18": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 3,00/ora e frazione la prima ora Euro 2,50/ora e frazione successiva alla prima",
+      "note": "Orario: Dal Lunedì al Giovedì e Domenica apertura dalle 07:20 -:- 01:00 del giorno successivo. Venerdì e Sabato apertura dalle 07:20 -:- 02:00 del giorno successivo.. Napoli parcheggiafacile include servizio di custodia. inoltre dei 120 posti, 80 sono riservati al comune.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-19": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 1,50/ora e frazione la prima ora Euro 1,00/ora e frazione successiva alla prima",
+      "note": "Orario: Feriali e festivi 7.20 – 20.20. Napoli parcheggiafacile non custodito.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-20": {
+      "gestore": "ANM",
+      "metodi": [
+        "cassa"
+      ],
+      "tariffa": "Euro 3,00 prima ora o frazione Euro 2,50 per ora o frazione successiva Fascia oraria 22.30 -08.00 1,5 all'ora fino ad un max di 10,00 Tariffa moto Euro 1,00 ora e frazione",
+      "note": "Orario: Feriali e festivi 7.20 - 20.20. Napoli parcheggiafacile include servizio di custodia.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-21": {
+      "gestore": "ANM",
+      "metodi": [
+        "parcometro"
+      ],
+      "tariffa": "Euro 1,50 dalle 6.00 alle 20.00 - Euro 3.00 dalle 20.00 alle 6.00",
+      "note": "Orario: da lunedì a venerdì 6.00 - 20.00 chiuso sabato, domenica e festivi. Area di sosta a raso regolamentata con stalli blu.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-22": {
+      "gestore": "ANM",
+      "metodi": [
+        "parcometro"
+      ],
+      "tariffa": "Euro 1,50 dalle 6.00 alle 20.00 - Euro 3.00 dalle 20.00 alle 6.00",
+      "note": "Orario: feriale e festivo 6.00 - 20.00. Area di sosta a raso regolamentata con stalli blu.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "na-23": {
+      "gestore": "ANM",
+      "metodi": [
+        "parcometro"
+      ],
+      "tariffa": "Euro 1,50 intera giornata",
+      "note": "Orario: 06:00 20:00 tutti i giorni. Area di sosta a raso regolamentata con stalli blu.",
+      "url": "https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita"
+    },
+    "tn-9": {
+      "gestore": "Comune di Trento",
+      "metodi": [],
+      "note": "Parcheggio di attestamento e scambio, sosta gratuita.",
+      "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
+    },
+    "tn-6": {
+      "gestore": "Comune di Trento",
+      "metodi": [],
+      "note": "Parcheggio di attestamento e scambio, sosta gratuita.",
+      "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
+    },
+    "tn-4": {
+      "gestore": "Comune di Trento",
+      "metodi": [],
+      "note": "Parcheggio di attestamento e scambio, sosta gratuita.",
+      "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
+    },
+    "tn-10": {
+      "gestore": "Comune di Trento",
+      "metodi": [],
+      "note": "Parcheggio di attestamento e scambio, sosta gratuita.",
+      "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
+    },
+    "tn-1": {
+      "gestore": "Comune di Trento",
+      "metodi": [],
+      "note": "Parcheggio di attestamento e scambio, sosta pagamento. Modalità di pagamento non indicate: da verificare.",
+      "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
+    },
+    "tn-3": {
+      "gestore": "Comune di Trento",
+      "metodi": [],
+      "note": "Parcheggio di attestamento e scambio, sosta gratuita.",
+      "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
+    },
+    "tn-2": {
+      "gestore": "Comune di Trento",
+      "metodi": [],
+      "note": "Parcheggio di attestamento e scambio, sosta gratuita.",
+      "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
+    },
+    "tn-5": {
+      "gestore": "Comune di Trento",
+      "metodi": [],
+      "note": "Parcheggio di attestamento e scambio, sosta gratuita.",
+      "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
+    },
+    "tn-8": {
+      "gestore": "Comune di Trento",
+      "metodi": [],
+      "note": "Parcheggio di attestamento e scambio, sosta gratuita.",
+      "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
     }
   },
   "strada": {

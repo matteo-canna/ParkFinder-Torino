@@ -1,0 +1,127 @@
+"""Genera i dati delle città aggiunte il 4/12/2026 (Firenze, Bologna, Alto Adige, Napoli, Trento).
+
+Uso: python3 tools/build_citta.py <cartella con trento/parcheggi_attestamento.geojson e napoli.csv>
+Richiede pyproj solo per Trento (coordinate UTM 32N). Scarica il resto dalle fonti ufficiali.
+"""
+import csv, io, json, math, sys, urllib.request, datetime
+
+SRC = sys.argv[1]
+OUT = 'data/'
+
+
+def get(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'ParkFinder-personal-app/1.0'}), timeout=40) as r:
+        return r.read()
+
+
+def dist(a, b):
+    r = math.pi / 180
+    x = (b[0] - a[0]) * r * math.cos((a[1] + b[1]) / 2 * r)
+    return 6371 * math.hypot(x, (b[1] - a[1]) * r)
+
+
+def save(city, parks):
+    import os
+    os.makedirs(OUT + city, exist_ok=True)
+    json.dump(parks, open(OUT + city + '/parcheggi.json', 'w'), ensure_ascii=False, indent=0)
+    print(city, len(parks))
+
+
+pay = json.load(open(OUT + 'pagamenti.json'))
+P = pay['parcheggi']
+pay['gestori'].update({
+    'Firenze Parcheggi': {'fonte': 'Open data Comune di Firenze (Firenze Parcheggi)', 'url': 'https://opendata.comune.fi.it/page_dataset_show?id=dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze'},
+    'ANM': {'fonte': 'Open data Comune di Napoli (ANM)', 'url': 'https://dati.comune.napoli.it/dataset/parcheggi-azienda-napoletana-di-mobilita'},
+    'Comune di Trento': {'fonte': 'Open data Comune di Trento', 'url': 'https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data'},
+})
+pay['metodi'].setdefault('parcometro', 'Parcometro')
+
+# --- Firenze: 13 parcheggi Firenze Parcheggi, posti liberi in diretta (GeoJSON, CORS aperto) ---
+fi = json.loads(get('https://datigis.comune.fi.it/resources/open-data/dati-in-tempo-reale-sui-posti-liberi-nei-parcheggi-di-firenze-posti-liberi/fipark_posti_liberi.geojson'))
+parks = []
+for f in fi['features']:
+    p = f['properties']; lng, lat = f['geometry']['coordinates'][:2]
+    pid = 'fi-%s' % p['id']
+    parks.append({'id': pid, 'nome': p['nome'], 'posti': int(p.get('posti_disponibili') or 0), 'lat': round(lat, 6), 'lng': round(lng, 6)})
+    lines = [l.strip(' -') for l in (p.get('tariffe') or '').split('\n') if l.strip().startswith('-')]
+    P[pid] = {'gestore': 'Firenze Parcheggi', 'metodi': [], 'tariffa': lines[0] if lines else None,
+              'note': 'Aperto ' + (p.get('orario_apertura') or '?') + '. ' + (p.get('indirizzo') or '') + '. Modalità di pagamento non indicate nei dati aperti: da verificare.',
+              'url': pay['gestori']['Firenze Parcheggi']['url']}
+save('firenze', parks)
+
+# --- Bologna: parcheggi pubblici del Comune; 3 con posti liberi in diretta ---
+bo = json.loads(get('https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/parcheggi/records?limit=100'))['results']
+live = json.loads(get('https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/disponibilita-parcheggi-vigente/records?limit=20'))['results']
+alias = {'Piazza otto agosto': 'VIII Agosto'}  # nome nel dataset dei parcheggi → nome nel dataset in diretta
+livebyname = {x['parcheggio']: x for x in live}
+parks = []
+for x in bo:
+    if x['tariffa'] not in ('pagamento', 'gratuito', 'righe blu'):
+        continue  # esclusi i parcheggi per residenti (pertinenziali) e solo in abbonamento
+    name = x['name']; lv = livebyname.get(alias.get(name, name))
+    pid = 'bo-' + (lv['guid'] if lv else name.lower().replace(' ', '-').replace("'", ''))
+    c = lv['coordinate'] if lv else x['geo_point_2d']
+    parks.append({'id': pid, 'nome': name, 'posti': int(lv['posti_totali'] if lv else x['posti']), 'lat': round(c['lat'], 6), 'lng': round(c['lon'], 6),
+                  **({'live': lv['parcheggio']} if lv else {})})
+    tipo = {'pagamento': 'a pagamento', 'gratuito': 'gratuito', 'righe blu': 'sosta su righe blu'}[x['tariffa']]
+    P[pid] = {'gestore': None, 'metodi': [], 'note': 'Parcheggio ' + ('in struttura' if x['tipologia'] == 'struttura' else 'a raso') + ', ' + tipo +
+              ' (zona ' + x['nomezona'].title() + '). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.',
+              'url': 'https://opendata.comune.bologna.it/explore/dataset/parcheggi/'}
+save('bologna', parks)
+
+# --- Alto Adige (Open Data Hub): parcheggi con dato fresco vicino a Bolzano, Merano, Bressanone, Brunico ---
+CENTRI = {'bolzano': (11.3548, 46.4983), 'merano': (11.1594, 46.6713), 'bressanone': (11.6566, 46.7155), 'brunico': (11.9362, 46.7963)}
+odh = json.loads(get('https://mobility.api.opendatahub.com/v2/flat/ParkingStation/free/latest?limit=-1&select=scode,sname,sorigin,mvalue,mvalidtime,scoordinate,smetadata&where=sactive.eq.true'))['data']
+now = datetime.datetime.now(datetime.timezone.utc)
+bycity = {k: [] for k in CENTRI}
+for x in odh:
+    t = datetime.datetime.strptime(x['mvalidtime'][:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=datetime.timezone.utc)
+    if (now - t).total_seconds() > 6 * 3600:
+        continue  # stazioni ferme: niente segnaposto con dati vecchi di anni
+    name = x['sname']
+    if any(w in name.lower() for w in ('bici', 'privato')):
+        continue
+    c = x.get('scoordinate') or {}
+    pt = (c.get('x'), c.get('y'))
+    city, d = min(((k, dist(v, pt)) for k, v in CENTRI.items()), key=lambda z: z[1])
+    if d > 4:
+        continue
+    cap = int((x.get('smetadata') or {}).get('capacity') or 0) or int(x['mvalue'])
+    pid = 'odh-' + x['scode']
+    bycity[city].append({'id': pid, 'nome': name, 'posti': cap, 'lat': round(pt[1], 6), 'lng': round(pt[0], 6)})
+    P[pid] = {'gestore': None, 'metodi': [], 'note': 'Dati Open Data Hub dell\'Alto Adige (fonte: ' + x['sorigin'] + '). Gestore e modalità di pagamento non indicati: da verificare.',
+              'url': 'https://opendatahub.com/'}
+for k, v in bycity.items():
+    save(k, v)
+
+# --- Napoli: parcheggi ANM (solo capienza), con orari, tariffe e pagamento ---
+t = open(SRC + '/napoli.csv', 'rb').read().decode('cp1252')
+parks = []
+for i, r in enumerate(csv.DictReader(io.StringIO(t), delimiter=';')):
+    num = lambda s: float(s.replace("'", ',').replace(',', '.', 1).replace(',', ''))
+    lat, lng = num(r['Coordinate google maps latitudine']), num(r['Coordinate google maps longitudine'])
+    pid = 'na-%d' % (i + 1)
+    parks.append({'id': pid, 'nome': r['Denominazione'].strip(), 'posti': int(r['Posti auto']), 'lat': round(lat, 6), 'lng': round(lng, 6)})
+    metodo = 'parcometro' if 'parcometro' in r['Pagamento '].lower() else 'cassa'
+    P[pid] = {'gestore': 'ANM', 'metodi': [metodo], 'tariffa': ' '.join(r['Tariffa'].split()),
+              'note': 'Orario: ' + ' '.join(r['Orario'].split()) + '. ' + r['Tipologia'].strip().capitalize() + '.', 'url': pay['gestori']['ANM']['url']}
+save('napoli', parks)
+
+# --- Trento: parcheggi di attestamento e scambio (EPSG:25832) ---
+from pyproj import Transformer
+tr = Transformer.from_crs('EPSG:25832', 'EPSG:4326', always_xy=True)
+d = json.load(open(SRC + '/trento/parcheggi_attestamento.geojson'))
+parks = []
+for f in d['features']:
+    p = f['properties']; ring = f['geometry']['coordinates'][0]
+    if f['geometry']['type'] == 'MultiPolygon':
+        ring = ring[0]
+    x = sum(c[0] for c in ring) / len(ring); y = sum(c[1] for c in ring) / len(ring)
+    lng, lat = tr.transform(x, y)
+    pid = 'tn-%s' % p['id']
+    parks.append({'id': pid, 'nome': p['fumetto'][0].upper() + p['fumetto'][1:], 'posti': int(p['stalli auto'] or 0), 'lat': round(lat, 6), 'lng': round(lng, 6)})
+    P[pid] = {'gestore': 'Comune di Trento', 'metodi': [], 'note': 'Parcheggio di attestamento e scambio, sosta ' + p['sosta'] + '.' +
+              (' Modalità di pagamento non indicate: da verificare.' if p['sosta'] != 'gratuita' else ''), 'url': pay['gestori']['Comune di Trento']['url']}
+save('trento', parks)
+
+json.dump(pay, open(OUT + 'pagamenti.json', 'w'), ensure_ascii=False, indent=2)

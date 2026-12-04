@@ -1,0 +1,194 @@
+[
+{
+"id": "bo-fiera-manifattura",
+"nome": "Fiera Manifattura",
+"posti": 253,
+"lat": 44.52257,
+"lng": 11.361042
+},
+{
+"id": "bo-quick-policlinico",
+"nome": "Quick policlinico",
+"posti": 500,
+"lat": 44.494601,
+"lng": 11.36017
+},
+{
+"id": "bo-metropark",
+"nome": "Metropark",
+"posti": 683,
+"lat": 44.507403,
+"lng": 11.340386
+},
+{
+"id": "bo-battindarno",
+"nome": "Battindarno",
+"posti": 163,
+"lat": 44.500787,
+"lng": 11.296133
+},
+{
+"id": "bo-vasco-de-gama",
+"nome": "Vasco de gama",
+"posti": 200,
+"lat": 44.522221,
+"lng": 11.32668
+},
+{
+"id": "bo-lercaro",
+"nome": "Lercaro",
+"posti": 240,
+"lat": 44.47906,
+"lng": 11.37246
+},
+{
+"id": "bo-tanari",
+"nome": "Tanari",
+"posti": 450,
+"lat": 44.505954,
+"lng": 11.329113
+},
+{
+"id": "bo-michelino",
+"nome": "Michelino",
+"posti": 5500,
+"lat": 44.515036,
+"lng": 11.370693
+},
+{
+"id": "bo-896ad2cd-1b1c-489d-a1f4-18497f196ba0",
+"nome": "Piazza otto agosto",
+"posti": 625,
+"lat": 44.500297,
+"lng": 11.345368,
+"live": "VIII Agosto"
+},
+{
+"id": "bo-certosa-nord",
+"nome": "Certosa Nord",
+"posti": 325,
+"lat": 44.49761,
+"lng": 11.310002
+},
+{
+"id": "bo-87e4078d-36d2-4f1a-b088-92483e0cbf90",
+"nome": "Riva Reno",
+"posti": 470,
+"lat": 44.501153,
+"lng": 11.336062,
+"live": "Riva Reno"
+},
+{
+"id": "bo-ghisello",
+"nome": "Ghisello",
+"posti": 115,
+"lat": 44.493482,
+"lng": 11.303197
+},
+{
+"id": "bo-sferisterio",
+"nome": "Sferisterio",
+"posti": 74,
+"lat": 44.501067,
+"lng": 11.3464
+},
+{
+"id": "bo-5c32b457-b2bd-4769-ba47-2f1eafa276ac",
+"nome": "Autostazione",
+"posti": 257,
+"lat": 44.504422,
+"lng": 11.346514,
+"live": "Autostazione"
+},
+{
+"id": "bo-prati-di-caprara",
+"nome": "Prati di caprara",
+"posti": 180,
+"lat": 44.506771,
+"lng": 11.310522
+},
+{
+"id": "bo-stadio-falchi",
+"nome": "Stadio Falchi",
+"posti": 120,
+"lat": 44.4625,
+"lng": 11.380151
+},
+{
+"id": "bo-staveco",
+"nome": "Staveco",
+"posti": 180,
+"lat": 44.485331,
+"lng": 11.344315
+},
+{
+"id": "bo-casanova",
+"nome": "Casanova",
+"posti": 40,
+"lat": 44.47904,
+"lng": 11.375907
+},
+{
+"id": "bo-ex-panigal",
+"nome": "Ex Panigal",
+"posti": 76,
+"lat": 44.508702,
+"lng": 11.296342
+},
+{
+"id": "bo-nuovo-parcheggio-stazione",
+"nome": "Nuovo Parcheggio Stazione",
+"posti": 900,
+"lat": 44.508919,
+"lng": 11.33943
+},
+{
+"id": "bo-minganti",
+"nome": "Minganti",
+"posti": 320,
+"lat": 44.511545,
+"lng": 11.351882
+},
+{
+"id": "bo-ex-fiat",
+"nome": "Ex Fiat",
+"posti": 123,
+"lat": 44.484315,
+"lng": 11.375623
+},
+{
+"id": "bo-santorsola",
+"nome": "Sant'Orsola",
+"posti": 450,
+"lat": 44.489543,
+"lng": 11.363178
+},
+{
+"id": "bo-fiera-parco-nord",
+"nome": "Fiera Parco Nord",
+"posti": 750,
+"lat": 44.523512,
+"lng": 11.366899
+},
+{
+"id": "bo-costituzione",
+"nome": "Costituzione",
+"posti": 369,
+"lat": 44.511458,
+"lng": 11.359917
+},
+{
+"id": "bo-fiera-dozza",
+"nome": "Fiera Dozza",
+"posti": 297,
+"lat": 44.526446,
+"lng": 11.365021
+},
+{
+"id": "bo-antistadio",
+"nome": "Antistadio",
+"posti": 280,
+"lat": 44.493617,
+"lng": 11.307575
+}
+]

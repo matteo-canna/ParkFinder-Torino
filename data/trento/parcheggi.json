@@ -1,0 +1,65 @@
+[
+{
+"id": "tn-9",
+"nome": "Parcheggio via Fersina - via Bartali",
+"posti": 137,
+"lat": 46.04041,
+"lng": 11.124552
+},
+{
+"id": "tn-6",
+"nome": "Parcheggio Ghiaie (area esterna alle mura)",
+"posti": 59,
+"lat": 46.038317,
+"lng": 11.123998
+},
+{
+"id": "tn-4",
+"nome": "Via Ragazzi del 99",
+"posti": 141,
+"lat": 46.034629,
+"lng": 11.127098
+},
+{
+"id": "tn-10",
+"nome": "Parcheggio via Asiago - Villazzano Stazione FS",
+"posti": 96,
+"lat": 46.044591,
+"lng": 11.139226
+},
+{
+"id": "tn-1",
+"nome": "Parcheggio Monte Baldo",
+"posti": 203,
+"lat": 46.057325,
+"lng": 11.113167
+},
+{
+"id": "tn-3",
+"nome": "Parcheggio via Lidorno",
+"posti": 155,
+"lat": 46.033543,
+"lng": 11.125789
+},
+{
+"id": "tn-2",
+"nome": "Parcheggio ex Zuffo",
+"posti": 781,
+"lat": 46.07609,
+"lng": 11.110102
+},
+{
+"id": "tn-5",
+"nome": "Area ex Italcementi",
+"posti": 596,
+"lat": 46.069007,
+"lng": 11.112909
+},
+{
+"id": "tn-8",
+"nome": "Parcheggio retro Motorizzazione Civile",
+"posti": 91,
+"lat": 46.067928,
+"lng": 11.112225
+}
+]
