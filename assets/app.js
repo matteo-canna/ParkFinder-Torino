@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, tariffeTo, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=26';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=27';
 (() => {
   'use strict';
 
@@ -100,12 +100,13 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     gmaps: 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + lat.toFixed(6) + ',' + lng.toFixed(6),
     apple: 'https://maps.apple.com/?daddr=' + lat.toFixed(6) + ',' + lng.toFixed(6) + '&dirflg=d'
   });
-  function navButtons(lat, lng) {
+  // mini = versione compatta nell'intestazione della scheda, sotto il nome (resta visibile scorrendo).
+  function navButtons(lat, lng, mini) {
     const u = navUrls(lat, lng);
-    return '<div class="actions">' +
+    return '<div class="actions' + (mini ? ' nav-mini' : '') + '">' +
       '<a class="btn" href="' + u.gmaps + '" target="_blank" rel="noopener">' + icon('nav') + 'Google Maps</a>' +
       '<a class="btn sec" href="' + u.waze + '" target="_blank" rel="noopener">' + icon('nav') + 'Waze</a>' +
-      (isIOS ? '<a class="btn sec wide" href="' + u.apple + '" target="_blank" rel="noopener">' + icon('nav') + 'Mappe di Apple</a>' : '') +
+      (isIOS ? '<a class="btn sec' + (mini ? '' : ' wide') + '" href="' + u.apple + '" target="_blank" rel="noopener">' + icon('nav') + 'Mappe di Apple</a>' : '') +
       '</div>';
   }
   let toastTimer = null;
@@ -451,11 +452,11 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     }
     const fav = isFav(p);
     $('sheet-head').innerHTML = headHtml(esc(p.nome), '', true,
-      '<button type="button" class="icon-btn star-btn" data-act="fav" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Togli dai preferiti' : 'Aggiungi ai preferiti') + '">' + icon('star', 22) + '</button>');
+      '<button type="button" class="icon-btn star-btn" data-act="fav" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Togli dai preferiti' : 'Aggiungi ai preferiti') + '">' + icon('star', 22) + '</button>') + navButtons(p.lat, p.lng, true);
     const keep = refresh ? $('sheet-body').scrollTop : 0;
     $('sheet-body').innerHTML = '<div class="detail"><div class="tagrow">' + tag + '</div>' + big + alertHtml(p) +
       '<dl class="facts">' + facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
-      estimateHtml(p) + trendHtml(p) + navButtons(p.lat, p.lng) + atmAppHtml(p, pay) + parkPayHtml(p) +
+      estimateHtml(p) + trendHtml(p) + atmAppHtml(p, pay) + parkPayHtml(p) +
       '<p class="note">Posti: ' + esc(p.city === 'milano' ? SRC_PK_MI : p.city === 'torino' ? SRC_PK : CITIES[p.city].src) + '. Distanze in linea d\'aria.</p></div>';
     $('sheet-body').scrollTop = keep;
     // Aperta dall'utente: a metà schermo, così il parcheggio resta visibile sulla mappa.
