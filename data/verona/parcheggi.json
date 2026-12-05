@@ -1,0 +1,58 @@
+[
+{
+"id": "osm-w680778176",
+"nome": "Arsenale",
+"posti": 209,
+"lat": 45.442606,
+"lng": 10.988812
+},
+{
+"id": "osm-w24895019",
+"nome": "Cittadella",
+"posti": 750,
+"lat": 45.436552,
+"lng": 10.992768
+},
+{
+"id": "osm-w138825310",
+"nome": "Parcheggio Arena",
+"posti": 870,
+"lat": 45.435205,
+"lng": 10.992015
+},
+{
+"id": "osm-w26144964",
+"nome": "Parcheggio Centro",
+"posti": 439,
+"lat": 45.433619,
+"lng": 11.002296
+},
+{
+"id": "osm-w23936263",
+"nome": "Parcheggio Ospedale Borgo Trento",
+"posti": 348,
+"lat": 45.449808,
+"lng": 10.983883
+},
+{
+"id": "osm-w307319224",
+"nome": "Piazza Isolo",
+"posti": 489,
+"lat": 45.443821,
+"lng": 11.00368
+},
+{
+"id": "osm-w955633877",
+"nome": "San Zeno",
+"posti": 428,
+"lat": 45.441622,
+"lng": 10.979527
+},
+{
+"id": "osm-w24893636",
+"nome": "Tribunale",
+"posti": 340,
+"lat": 45.432318,
+"lng": 10.994427
+}
+]

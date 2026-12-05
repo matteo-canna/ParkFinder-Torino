@@ -1,0 +1,163 @@
+[
+{
+"id": "osm-w732165243",
+"nome": "Dinegro 1",
+"posti": 145,
+"lat": 44.41397,
+"lng": 8.912921
+},
+{
+"id": "osm-w732165239",
+"nome": "Dinegro 2",
+"posti": 30,
+"lat": 44.414695,
+"lng": 8.915491
+},
+{
+"id": "osm-w85984973",
+"nome": "FS Park Genova Brignole",
+"posti": 122,
+"lat": 44.407373,
+"lng": 8.945721
+},
+{
+"id": "osm-n5315594420",
+"nome": "Garage Lampo",
+"posti": 0,
+"lat": 44.41451,
+"lng": 8.928999
+},
+{
+"id": "osm-n2412647235",
+"nome": "Garage Minerva",
+"posti": 0,
+"lat": 44.414104,
+"lng": 8.928772
+},
+{
+"id": "osm-n6929604867",
+"nome": "Garage Olimpo",
+"posti": 0,
+"lat": 44.415582,
+"lng": 8.928106
+},
+{
+"id": "osm-w19733933",
+"nome": "Marina Park",
+"posti": 0,
+"lat": 44.402973,
+"lng": 8.931487
+},
+{
+"id": "osm-r8046329",
+"nome": "Multisala",
+"posti": 750,
+"lat": 44.413596,
+"lng": 8.880036
+},
+{
+"id": "osm-w235217760",
+"nome": "P2 - Parcheggio Lunghe Soste",
+"posti": 202,
+"lat": 44.417756,
+"lng": 8.854697
+},
+{
+"id": "osm-w176924137",
+"nome": "Palazzo ex Ortec",
+"posti": 0,
+"lat": 44.397305,
+"lng": 8.934004
+},
+{
+"id": "osm-w143669560",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 44.402656,
+"lng": 8.954456
+},
+{
+"id": "osm-w625029375",
+"nome": "Parcheggio Canevari",
+"posti": 90,
+"lat": 44.41051,
+"lng": 8.951452
+},
+{
+"id": "osm-w173867853",
+"nome": "Parcheggio centro commerciale",
+"posti": 0,
+"lat": 44.411882,
+"lng": 8.881945
+},
+{
+"id": "osm-n310430015",
+"nome": "Parcheggio interrato",
+"posti": 0,
+"lat": 44.425888,
+"lng": 8.850918
+},
+{
+"id": "osm-n880486972",
+"nome": "Parcheggio interrato",
+"posti": 0,
+"lat": 44.415418,
+"lng": 8.919827
+},
+{
+"id": "osm-w91423645",
+"nome": "Parcheggio interrato · AncifaParking",
+"posti": 0,
+"lat": 44.422125,
+"lng": 8.85566
+},
+{
+"id": "osm-w1012036173",
+"nome": "Parcheggio multipiano · Parcheggio Mercato di Corso Sardegna",
+"posti": 200,
+"lat": 44.408259,
+"lng": 8.954823
+},
+{
+"id": "osm-n302322931",
+"nome": "Park Oriani",
+"posti": 0,
+"lat": 44.426108,
+"lng": 8.849927
+},
+{
+"id": "osm-w43590808",
+"nome": "Parking Autosilo Porto Antico",
+"posti": 0,
+"lat": 44.40769,
+"lng": 8.921287
+},
+{
+"id": "osm-w232931381",
+"nome": "Parking Columbia",
+"posti": 0,
+"lat": 44.417687,
+"lng": 8.922469
+},
+{
+"id": "osm-w109778884",
+"nome": "Piazzale Edoardo Malachina",
+"posti": 0,
+"lat": 44.424083,
+"lng": 8.820661
+},
+{
+"id": "osm-n11140855821",
+"nome": "Royal Park Corvetto",
+"posti": 0,
+"lat": 44.411429,
+"lng": 8.937582
+},
+{
+"id": "osm-w1098338264",
+"nome": "San Martino park",
+"posti": 422,
+"lat": 44.407196,
+"lng": 8.969896
+}
+]

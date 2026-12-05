@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, tariffeTo, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=28';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=29';
 (() => {
   'use strict';
 
@@ -16,6 +16,8 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
 
   // Città gestite. La città "attiva" è quella più vicina al centro della mappa: cambia da sola spostandosi.
   // live = fonte dei posti liberi in diretta (null = solo capienza); src = fonte dei parcheggi; data = file dei parcheggi.
+  // Città senza dati aperti ufficiali sui parcheggi: garage e grandi parcheggi mappati in OpenStreetMap (tools/build_osm_citta.py).
+  const SRC_OSM = 'OpenStreetMap (contributori OSM, ODbL) · mappa fatta dagli utenti · solo capienza, da verificare';
   const SRC_ODH = 'Open Data Hub Alto Adige · posti liberi in diretta';
   const CITIES = {
     torino: { nome: 'Torino', center: TORINO, viewbox: '7.57,45.15,7.78,44.99', live: '5t', data: 'data/parcheggi_strutture.json' },
@@ -32,7 +34,18 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
     trento: { nome: 'Trento', center: [11.1217, 46.0679], viewbox: '11.05,46.13,11.20,46.00', live: null, data: 'data/trento/parcheggi.json',
       src: 'Comune di Trento · parcheggi di attestamento · CC0 · solo capienza' },
     napoli: { nome: 'Napoli', center: [14.2681, 40.8518], viewbox: '14.13,40.92,14.36,40.79', live: null, data: 'data/napoli/parcheggi.json',
-      src: 'Comune di Napoli (ANM) · CC BY · solo capienza' }
+      src: 'Comune di Napoli (ANM) · CC BY · solo capienza' },
+    roma: { nome: 'Roma', center: [12.4964, 41.9028], viewbox: '12.38,41.99,12.62,41.79', live: null, data: 'data/roma/parcheggi.json', src: SRC_OSM },
+    genova: { nome: 'Genova', center: [8.9463, 44.4056], viewbox: '8.82,44.45,9.03,44.38', live: null, data: 'data/genova/parcheggi.json', src: SRC_OSM },
+    venezia: { nome: 'Venezia', center: [12.3155, 45.4408], viewbox: '12.20,45.51,12.38,45.42', live: null, data: 'data/venezia/parcheggi.json', src: SRC_OSM },
+    verona: { nome: 'Verona', center: [10.9916, 45.4384], viewbox: '10.93,45.47,11.05,45.40', live: null, data: 'data/verona/parcheggi.json', src: SRC_OSM },
+    padova: { nome: 'Padova', center: [11.8768, 45.4064], viewbox: '11.83,45.44,11.93,45.37', live: null, data: 'data/padova/parcheggi.json', src: SRC_OSM },
+    bergamo: { nome: 'Bergamo', center: [9.6773, 45.6983], viewbox: '9.62,45.73,9.72,45.67', live: null, data: 'data/bergamo/parcheggi.json', src: SRC_OSM },
+    brescia: { nome: 'Brescia', center: [10.2118, 45.5416], viewbox: '10.17,45.58,10.28,45.50', live: null, data: 'data/brescia/parcheggi.json', src: SRC_OSM },
+    bari: { nome: 'Bari', center: [16.8719, 41.1171], viewbox: '16.80,41.14,16.92,41.08', live: null, data: 'data/bari/parcheggi.json', src: SRC_OSM },
+    palermo: { nome: 'Palermo', center: [13.3615, 38.1157], viewbox: '13.29,38.16,13.40,38.08', live: null, data: 'data/palermo/parcheggi.json', src: SRC_OSM },
+    catania: { nome: 'Catania', center: [15.0873, 37.5079], viewbox: '15.04,37.54,15.12,37.48', live: null, data: 'data/catania/parcheggi.json', src: SRC_OSM },
+    cagliari: { nome: 'Cagliari', center: [9.1217, 39.2238], viewbox: '9.07,39.25,9.16,39.19', live: null, data: 'data/cagliari/parcheggi.json', src: SRC_OSM },
   };
   // Etichetta "Verificato" per fonte.
   const LIVE_LABEL = { '5t': 'sensori 5T', firenze: 'Firenze Parcheggi', bologna: 'Comune di Bologna', odh: 'Open Data Hub' };
@@ -829,7 +842,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<li>' + pin('quasi', '6') + 'Quasi pieno</li>' +
       '<li>' + pin('pieno', '0') + 'Pieno</li>' +
       '<li>' + pin('vecchio', icon('clock', 16)) + 'Dato più vecchio di 15 minuti</li>' +
-      '<li>' + pin('nd', 'P') + 'Nessun dato in diretta: solo capienza (Milano, Napoli, Trento e parte di Bologna)</li>' +
+      '<li>' + pin('nd', 'P') + 'Nessun dato in diretta: solo capienza (Milano, Napoli, Trento, parte di Bologna e le città prese da OpenStreetMap)</li>' +
       '<li><span class="area" style="background:rgba(37,99,235,.12);border:2px solid var(--blu)"></span>Zona blu (Torino) o ambito della sosta (Milano)</li>' +
       '<li><span class="area" style="background:rgba(220,38,38,.08);border:2px dashed var(--ztl)"></span>ZTL, Area C e aree pedonali</li>' +
       '<li><span class="area" style="border:2px dotted var(--ztl)"></span>Area B (Milano): quasi tutta la città</li>' +
@@ -842,6 +855,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<div><dt><span class="tag est">Stimato</span></dt><dd>"Di solito": media dei posti liberi nello stesso giorno e alla stessa ora, dallo storico salvato ogni 5 minuti (città con diretta)</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Torino: zone blu e ZTL del Comune (2019), orari e tariffe GTT verificati il 4/12/2026. Rispetto alla mappa GTT di marzo 2026 mancano le vie a pagamento a nord di corso Regina Margherita (verso Aurora) e l\'ampliamento della ZTL Valentino; la sottozona Lingotto non compare più nella mappa GTT</dd></div>' +
       '<div><dt><span class="tag ver">Verificato</span></dt><dd>Varchi ZTL: Torino (5T) e Area C e B di Milano (Comune). Traffico in diretta a Torino: sensori 5T</dd></div>' +
+      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Roma, Genova, Venezia, Verona, Padova, Bergamo, Brescia, Bari, Palermo, Catania e Cagliari: i Comuni non pubblicano i parcheggi come dati aperti. Garage e grandi parcheggi vengono da OpenStreetMap, la mappa fatta dagli utenti: posizione e capienza da verificare, niente posti liberi in diretta, niente zone di sosta e ZTL</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Bologna: ZTL (7–20 tutti i giorni), area T e zone pedonali dal Comune; strisce blu non disponibili come dati aperti</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Parcheggi gratuiti, disabili, ricariche, moto e camper: OpenStreetMap, inseriti da volontari</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Milano: ambiti della sosta, ZTL, Area B e Area C del Comune (2026), tariffe ATM verificate il 4/12/2026. Posti liberi in diretta non disponibili come dati aperti</dd></div>' +

@@ -1,0 +1,170 @@
+[
+{
+"id": "osm-r21522319",
+"nome": "Area di Sosta \"Rossani\"",
+"posti": 200,
+"lat": 41.114736,
+"lng": 16.871703
+},
+{
+"id": "osm-w417998760",
+"nome": "Autosilo Poggiofranco",
+"posti": 0,
+"lat": 41.103775,
+"lng": 16.862494
+},
+{
+"id": "osm-w418008186",
+"nome": "Autosilo Polipark",
+"posti": 0,
+"lat": 41.109354,
+"lng": 16.856719
+},
+{
+"id": "osm-n11829061339",
+"nome": "Garage Jolly",
+"posti": 35,
+"lat": 41.124802,
+"lng": 16.86981
+},
+{
+"id": "osm-n13290238807",
+"nome": "Garage Nicholas",
+"posti": 0,
+"lat": 41.115613,
+"lng": 16.89068
+},
+{
+"id": "osm-n12438808850",
+"nome": "Garage San Pasquale",
+"posti": 0,
+"lat": 41.113829,
+"lng": 16.876597
+},
+{
+"id": "osm-n12017251401",
+"nome": "Garage Tiemme",
+"posti": 0,
+"lat": 41.119554,
+"lng": 16.869298
+},
+{
+"id": "osm-n616872081",
+"nome": "Gestipark \"Giulio Cesare\"",
+"posti": 0,
+"lat": 41.112079,
+"lng": 16.862465
+},
+{
+"id": "osm-n11814068669",
+"nome": "Gestipark Battisti",
+"posti": 699,
+"lat": 41.119921,
+"lng": 16.867854
+},
+{
+"id": "osm-w40223531",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 41.116176,
+"lng": 16.895777
+},
+{
+"id": "osm-n1602421925",
+"nome": "Parcheggio interrato",
+"posti": 0,
+"lat": 41.10464,
+"lng": 16.879675
+},
+{
+"id": "osm-n12818821230",
+"nome": "Parcheggio interrato · Gran Garage",
+"posti": 0,
+"lat": 41.121101,
+"lng": 16.866376
+},
+{
+"id": "osm-n7374858924",
+"nome": "Parcheggio multipiano",
+"posti": 0,
+"lat": 41.118536,
+"lng": 16.875545
+},
+{
+"id": "osm-w345754091",
+"nome": "Parcheggio multipiano",
+"posti": 0,
+"lat": 41.128385,
+"lng": 16.859356
+},
+{
+"id": "osm-w560788256",
+"nome": "Parcheggio multipiano",
+"posti": 0,
+"lat": 41.116826,
+"lng": 16.879908
+},
+{
+"id": "osm-w30705929",
+"nome": "Parcheggio Quick - Bari Garrone",
+"posti": 0,
+"lat": 41.108624,
+"lng": 16.865241
+},
+{
+"id": "osm-n639263401",
+"nome": "Parcheggio Quick Bari San Francesco",
+"posti": 0,
+"lat": 41.125661,
+"lng": 16.859741
+},
+{
+"id": "osm-w36254024",
+"nome": "Park & Ride \"Largo 2 Giugno\"",
+"posti": 287,
+"lat": 41.105488,
+"lng": 16.874388
+},
+{
+"id": "osm-w29504407",
+"nome": "Park & Ride \"Pane e Pomodoro\"",
+"posti": 0,
+"lat": 41.116793,
+"lng": 16.897326
+},
+{
+"id": "osm-w1123132953",
+"nome": "Park & Ride \"Vittorio Veneto - Lato Mare\"",
+"posti": 0,
+"lat": 41.12851,
+"lng": 16.855213
+},
+{
+"id": "osm-w1196318475",
+"nome": "Park & Ride \"Vittorio Veneto - Lato Terra\"",
+"posti": 0,
+"lat": 41.127928,
+"lng": 16.852304
+},
+{
+"id": "osm-w29342247",
+"nome": "Park&Ride temporaneo del Lunedì",
+"posti": 0,
+"lat": 41.134333,
+"lng": 16.835144
+},
+{
+"id": "osm-w1274260032",
+"nome": "Polipark Policlinico",
+"posti": 0,
+"lat": 41.109315,
+"lng": 16.856706
+},
+{
+"id": "osm-w1418349114",
+"nome": "Silopark Sonnino",
+"posti": 0,
+"lat": 41.121017,
+"lng": 16.877109
+}
+]

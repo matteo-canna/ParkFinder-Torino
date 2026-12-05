@@ -1,0 +1,79 @@
+[
+{
+"id": "osm-n11497212439",
+"nome": "Europarking H24",
+"posti": 0,
+"lat": 37.508897,
+"lng": 15.06727
+},
+{
+"id": "osm-w186777001",
+"nome": "Multipiano Palmanova",
+"posti": 0,
+"lat": 37.513867,
+"lng": 15.10148
+},
+{
+"id": "osm-n10763995796",
+"nome": "Parcheggio Attilio Basile",
+"posti": 0,
+"lat": 37.532581,
+"lng": 15.068342
+},
+{
+"id": "osm-r21123542",
+"nome": "Parcheggio Europa",
+"posti": 0,
+"lat": 37.517231,
+"lng": 15.107149
+},
+{
+"id": "osm-w78357800",
+"nome": "Parcheggio Fontanarossa",
+"posti": 1300,
+"lat": 37.479817,
+"lng": 15.068544
+},
+{
+"id": "osm-n10763995795",
+"nome": "Parcheggio Giuseppe Muscatello",
+"posti": 0,
+"lat": 37.530059,
+"lng": 15.06889
+},
+{
+"id": "osm-w164760401",
+"nome": "Parcheggio Salvatore Tomaselli",
+"posti": 0,
+"lat": 37.528696,
+"lng": 15.066802
+},
+{
+"id": "osm-n12976907426",
+"nome": "Parcheggio Torino",
+"posti": 0,
+"lat": 37.514778,
+"lng": 15.09024
+},
+{
+"id": "osm-w403380518",
+"nome": "Parcheggio · AMTS",
+"posti": 0,
+"lat": 37.507094,
+"lng": 15.100062
+},
+{
+"id": "osm-w409634125",
+"nome": "Parcheggio · AMTS",
+"posti": 0,
+"lat": 37.507723,
+"lng": 15.092185
+},
+{
+"id": "osm-w1241780545",
+"nome": "Pollina Park",
+"posti": 0,
+"lat": 37.497438,
+"lng": 15.080243
+}
+]

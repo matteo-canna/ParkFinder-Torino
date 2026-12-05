@@ -5,14 +5,15 @@
 // - Mappa (OpenFreeMap): le zone già viste restano sul telefono, così la mappa si vede anche senza rete.
 //   Le tessere hanno la data della versione nell'indirizzo e non cambiano mai: prima la cache.
 //   Stile e indice della versione possono cambiare: prima la rete. Al massimo TILE_MAX tessere (circa 40 MB).
-const CACHE = 'parkfinder-v28';
+const CACHE = 'parkfinder-v29';
 const TILES = 'parkfinder-mappa-v1';
 const TILE_MAX = 1500;
 const SHELL = [
   './', 'index.html', 'assets/app.css', 'assets/app.js', 'assets/logic.js', 'assets/icon.svg', 'manifest.json',
   'data/zone_blu.geojson', 'data/ztl.geojson', 'data/parcheggi_strutture.json', 'data/pagamenti.json',
   'data/milano/zone_sosta.geojson', 'data/milano/ztl.geojson', 'data/milano/parcheggi.json', 'data/bologna/ztl.geojson', 'data/varchi.geojson',
-  ...['firenze', 'bologna', 'bolzano', 'merano', 'bressanone', 'brunico', 'valgardena', 'trento', 'napoli'].map(c => 'data/' + c + '/parcheggi.json'),
+  ...['firenze', 'bologna', 'bolzano', 'merano', 'bressanone', 'brunico', 'valgardena', 'trento', 'napoli',
+      'roma', 'genova', 'venezia', 'verona', 'padova', 'bergamo', 'brescia', 'bari', 'palermo', 'catania', 'cagliari'].map(c => 'data/' + c + '/parcheggi.json'),
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'
 ];

@@ -1,0 +1,51 @@
+[
+{
+"id": "osm-w154879717",
+"nome": "Amat",
+"posti": 572,
+"lat": 39.216547,
+"lng": 9.127108
+},
+{
+"id": "osm-w138427464",
+"nome": "Metropark Cagliari",
+"posti": 652,
+"lat": 39.215388,
+"lng": 9.106938
+},
+{
+"id": "osm-w235277769",
+"nome": "Parcheggio Coperto Via Manzoni",
+"posti": 0,
+"lat": 39.221586,
+"lng": 9.122735
+},
+{
+"id": "osm-w118608012",
+"nome": "Parcheggio multipiano",
+"posti": 0,
+"lat": 39.224524,
+"lng": 9.121984
+},
+{
+"id": "osm-w804231458",
+"nome": "Parcheggio multipiano",
+"posti": 0,
+"lat": 39.219113,
+"lng": 9.117557
+},
+{
+"id": "osm-w32369060",
+"nome": "Parcheggio Via Cammino Nuovo",
+"posti": 117,
+"lat": 39.219325,
+"lng": 9.114392
+},
+{
+"id": "osm-w1422648356",
+"nome": "Piazza Giuseppe Nazareno Sterzi",
+"posti": 117,
+"lat": 39.220533,
+"lng": 9.114386
+}
+]

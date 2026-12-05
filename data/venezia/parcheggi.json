@@ -1,0 +1,72 @@
+[
+{
+"id": "osm-w138843473",
+"nome": "Autorimessa Comunale",
+"posti": 0,
+"lat": 45.43842,
+"lng": 12.31736
+},
+{
+"id": "osm-w43710122",
+"nome": "P1",
+"posti": 0,
+"lat": 45.502049,
+"lng": 12.338095
+},
+{
+"id": "osm-w597861335",
+"nome": "Parcheggio multipiano",
+"posti": 0,
+"lat": 45.470253,
+"lng": 12.256789
+},
+{
+"id": "osm-n5631920280",
+"nome": "Parcheggio Sant'Andrea",
+"posti": 100,
+"lat": 45.438005,
+"lng": 12.317273
+},
+{
+"id": "osm-w88289867",
+"nome": "Park Costa",
+"posti": 305,
+"lat": 45.490462,
+"lng": 12.242474
+},
+{
+"id": "osm-w694516955",
+"nome": "Parking APCOA",
+"posti": 0,
+"lat": 45.481602,
+"lng": 12.236246
+},
+{
+"id": "osm-w183259990",
+"nome": "Piazzale Leonardo da Vinci",
+"posti": 0,
+"lat": 45.488489,
+"lng": 12.238577
+},
+{
+"id": "osm-w202415523",
+"nome": "Porta Rossa",
+"posti": 200,
+"lat": 45.475641,
+"lng": 12.26865
+},
+{
+"id": "osm-w138843184",
+"nome": "San Marco",
+"posti": 0,
+"lat": 45.437457,
+"lng": 12.316781
+},
+{
+"id": "osm-w23243985",
+"nome": "Tronchetto Parking",
+"posti": 4000,
+"lat": 45.442535,
+"lng": 12.306692
+}
+]

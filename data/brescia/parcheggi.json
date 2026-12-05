@@ -1,0 +1,107 @@
+[
+{
+"id": "osm-w58855086",
+"nome": "Autosilo",
+"posti": 350,
+"lat": 45.533248,
+"lng": 10.221702
+},
+{
+"id": "osm-w415045009",
+"nome": "Benedetto Croce",
+"posti": 62,
+"lat": 45.534602,
+"lng": 10.219644
+},
+{
+"id": "osm-n249244825",
+"nome": "Coop",
+"posti": 0,
+"lat": 45.53159,
+"lng": 10.235182
+},
+{
+"id": "osm-w46696302",
+"nome": "Fossa Bagni",
+"posti": 0,
+"lat": 45.544605,
+"lng": 10.222414
+},
+{
+"id": "osm-w58836459",
+"nome": "Ospedale SUD",
+"posti": 500,
+"lat": 45.55473,
+"lng": 10.230644
+},
+{
+"id": "osm-w58855082",
+"nome": "Palagiustizia",
+"posti": 570,
+"lat": 45.530593,
+"lng": 10.222577
+},
+{
+"id": "osm-r19583628",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 45.516796,
+"lng": 10.235798
+},
+{
+"id": "osm-w58851545",
+"nome": "Parcheggio Arnaldo",
+"posti": 270,
+"lat": 45.537042,
+"lng": 10.231625
+},
+{
+"id": "osm-w58851531",
+"nome": "Parcheggio Goito",
+"posti": 215,
+"lat": 45.535085,
+"lng": 10.230276
+},
+{
+"id": "osm-w668977490",
+"nome": "Parcheggio interrato",
+"posti": 72,
+"lat": 45.535293,
+"lng": 10.219297
+},
+{
+"id": "osm-w476901207",
+"nome": "Parcheggio Sant'Eufemia-Buffalora",
+"posti": 395,
+"lat": 45.512088,
+"lng": 10.280259
+},
+{
+"id": "osm-w59132343",
+"nome": "Randaccio",
+"posti": 180,
+"lat": 45.544473,
+"lng": 10.214087
+},
+{
+"id": "osm-n729201196",
+"nome": "Stazione Pullman",
+"posti": 1000,
+"lat": 45.533328,
+"lng": 10.214678
+},
+{
+"id": "osm-n729200936",
+"nome": "Stazione · 1000 posti",
+"posti": 1000,
+"lat": 45.532556,
+"lng": 10.215
+},
+{
+"id": "osm-n770168139",
+"nome": "Stazione · 2",
+"posti": 0,
+"lat": 45.532652,
+"lng": 10.214422
+}
+]

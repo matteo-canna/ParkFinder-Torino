@@ -1,0 +1,716 @@
+[
+{
+"id": "osm-w463846002",
+"nome": "Anagnina A",
+"posti": 512,
+"lat": 41.844273,
+"lng": 12.586649
+},
+{
+"id": "osm-w111036336",
+"nome": "Anagnina B",
+"posti": 301,
+"lat": 41.844462,
+"lng": 12.584647
+},
+{
+"id": "osm-w463846003",
+"nome": "Anagnina C",
+"posti": 983,
+"lat": 41.843254,
+"lng": 12.586616
+},
+{
+"id": "osm-n11871524167",
+"nome": "Annibaliano",
+"posti": 262,
+"lat": 41.92346,
+"lng": 12.515408
+},
+{
+"id": "osm-w239452265",
+"nome": "Arco di Travertino",
+"posti": 986,
+"lat": 41.866562,
+"lng": 12.536451
+},
+{
+"id": "osm-n726614933",
+"nome": "Auditorium",
+"posti": 1005,
+"lat": 41.928551,
+"lng": 12.476498
+},
+{
+"id": "osm-n12046547275",
+"nome": "Autorimessa Belsiana",
+"posti": 0,
+"lat": 41.906376,
+"lng": 12.478955
+},
+{
+"id": "osm-n4897293212",
+"nome": "Autorimessa Esquilino",
+"posti": 0,
+"lat": 41.896384,
+"lng": 12.496588
+},
+{
+"id": "osm-n1386067942",
+"nome": "Autorimessa Rendry",
+"posti": 0,
+"lat": 41.910033,
+"lng": 12.44016
+},
+{
+"id": "osm-n1303776718",
+"nome": "Autosilo Prestinari",
+"posti": 0,
+"lat": 41.918892,
+"lng": 12.468547
+},
+{
+"id": "osm-w65288268",
+"nome": "Battistini",
+"posti": 177,
+"lat": 41.907507,
+"lng": 12.418764
+},
+{
+"id": "osm-n3527007937",
+"nome": "Blue Car · 1",
+"posti": 0,
+"lat": 41.86123,
+"lng": 12.564625
+},
+{
+"id": "osm-n929046872",
+"nome": "Blue Car · 2",
+"posti": 0,
+"lat": 41.861437,
+"lng": 12.566168
+},
+{
+"id": "osm-w1350734922",
+"nome": "Concordia Parking",
+"posti": 0,
+"lat": 41.877062,
+"lng": 12.508758
+},
+{
+"id": "osm-n4709930446",
+"nome": "Garage",
+"posti": 0,
+"lat": 41.883691,
+"lng": 12.500512
+},
+{
+"id": "osm-n5514727798",
+"nome": "Garage Aniene",
+"posti": 0,
+"lat": 41.913259,
+"lng": 12.571107
+},
+{
+"id": "osm-n10116760682",
+"nome": "Garage Barberini",
+"posti": 0,
+"lat": 41.904217,
+"lng": 12.491989
+},
+{
+"id": "osm-n2574719110",
+"nome": "Garage Colombo",
+"posti": 0,
+"lat": 41.865388,
+"lng": 12.495797
+},
+{
+"id": "osm-n5371227658",
+"nome": "Garage Palatino",
+"posti": 0,
+"lat": 41.894849,
+"lng": 12.493
+},
+{
+"id": "osm-n4880298595",
+"nome": "Garage Posteggio Troiano",
+"posti": 0,
+"lat": 41.908228,
+"lng": 12.468149
+},
+{
+"id": "osm-w354700907",
+"nome": "Giardinetti",
+"posti": 0,
+"lat": 41.864666,
+"lng": 12.609102
+},
+{
+"id": "osm-w27306727",
+"nome": "La Giustiniana",
+"posti": 236,
+"lat": 41.985326,
+"lng": 12.404523
+},
+{
+"id": "osm-w32787209",
+"nome": "Labaro",
+"posti": 209,
+"lat": 41.988079,
+"lng": 12.494942
+},
+{
+"id": "osm-w27104429",
+"nome": "Laurentina",
+"posti": 1268,
+"lat": 41.826072,
+"lng": 12.481187
+},
+{
+"id": "osm-w107179047",
+"nome": "Magliana",
+"posti": 962,
+"lat": 41.837999,
+"lng": 12.462719
+},
+{
+"id": "osm-w42722183",
+"nome": "Marconi",
+"posti": 0,
+"lat": 41.849577,
+"lng": 12.475349
+},
+{
+"id": "osm-n1562842142",
+"nome": "Mercato Trionfale-Musei Vaticani",
+"posti": 0,
+"lat": 41.908712,
+"lng": 12.45287
+},
+{
+"id": "osm-w374745470",
+"nome": "Nomentana",
+"posti": 105,
+"lat": 41.934235,
+"lng": 12.523461
+},
+{
+"id": "osm-w98068910",
+"nome": "Nuovo Salario",
+"posti": 222,
+"lat": 41.955282,
+"lng": 12.511455
+},
+{
+"id": "osm-w228492822",
+"nome": "Ostiense Adiac. Magliana",
+"posti": 151,
+"lat": 41.839645,
+"lng": 12.462893
+},
+{
+"id": "osm-w1173652446",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 41.826139,
+"lng": 12.481594
+},
+{
+"id": "osm-w127612040",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 41.819518,
+"lng": 12.437947
+},
+{
+"id": "osm-w157084397",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 41.795577,
+"lng": 12.403436
+},
+{
+"id": "osm-w157084402",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 41.795944,
+"lng": 12.405822
+},
+{
+"id": "osm-w27104865",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 41.826588,
+"lng": 12.47962
+},
+{
+"id": "osm-w98068903",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 41.955598,
+"lng": 12.510666
+},
+{
+"id": "osm-n10308611066",
+"nome": "Parcheggio A",
+"posti": 0,
+"lat": 41.816228,
+"lng": 12.46003
+},
+{
+"id": "osm-w1062607317",
+"nome": "Parcheggio Buonvisi",
+"posti": 0,
+"lat": 41.853155,
+"lng": 12.422969
+},
+{
+"id": "osm-n13507398199",
+"nome": "Parcheggio Cola di Rienzo",
+"posti": 0,
+"lat": 41.906956,
+"lng": 12.468128
+},
+{
+"id": "osm-n11717266311",
+"nome": "Parcheggio Conca d'Oro",
+"posti": 198,
+"lat": 41.939388,
+"lng": 12.528621
+},
+{
+"id": "osm-r18422392",
+"nome": "Parcheggio di scambio Ponte Mammolo · 1",
+"posti": 0,
+"lat": 41.920117,
+"lng": 12.562906
+},
+{
+"id": "osm-w65580901",
+"nome": "Parcheggio di scambio Ponte Mammolo · 271 posti",
+"posti": 271,
+"lat": 41.919704,
+"lng": 12.566287
+},
+{
+"id": "osm-n13275372109",
+"nome": "Parcheggio interrato",
+"posti": 0,
+"lat": 41.854277,
+"lng": 12.48088
+},
+{
+"id": "osm-n13388346709",
+"nome": "Parcheggio interrato",
+"posti": 0,
+"lat": 41.852992,
+"lng": 12.488176
+},
+{
+"id": "osm-n3152690413",
+"nome": "Parcheggio interrato",
+"posti": 0,
+"lat": 41.896073,
+"lng": 12.506696
+},
+{
+"id": "osm-n5409882746",
+"nome": "Parcheggio interrato",
+"posti": 0,
+"lat": 41.878153,
+"lng": 12.466983
+},
+{
+"id": "osm-n14049997744",
+"nome": "Parcheggio interrato Circonvallazione Nomentana",
+"posti": 50,
+"lat": 41.911267,
+"lng": 12.528213
+},
+{
+"id": "osm-n7719534385",
+"nome": "Parcheggio interrato Circonvallazione Ostiense",
+"posti": 0,
+"lat": 41.867443,
+"lng": 12.49404
+},
+{
+"id": "osm-n4862225443",
+"nome": "Parcheggio interrato Via dei Monti Tiburtini",
+"posti": 0,
+"lat": 41.915748,
+"lng": 12.546735
+},
+{
+"id": "osm-n12310338157",
+"nome": "Parcheggio interrato Via Properzio",
+"posti": 0,
+"lat": 41.906661,
+"lng": 12.461447
+},
+{
+"id": "osm-n2695634358",
+"nome": "Parcheggio interrato Viale dell'Arte",
+"posti": 0,
+"lat": 41.832576,
+"lng": 12.476486
+},
+{
+"id": "osm-r9217656",
+"nome": "Parcheggio interrato · Interparking Italia Srl",
+"posti": 0,
+"lat": 41.928886,
+"lng": 12.428375
+},
+{
+"id": "osm-n1924360563",
+"nome": "Parcheggio interrato · Parcheggio LAGO EUR | APCOA",
+"posti": 0,
+"lat": 41.829972,
+"lng": 12.465745
+},
+{
+"id": "osm-n7709659836",
+"nome": "Parcheggio interrato · Parking Albizzie",
+"posti": 0,
+"lat": 41.884001,
+"lng": 12.561559
+},
+{
+"id": "osm-n14377969368",
+"nome": "Parcheggio interrato · ROMA PARKING",
+"posti": 0,
+"lat": 41.908538,
+"lng": 12.49261
+},
+{
+"id": "osm-n14377969369",
+"nome": "Parcheggio interrato · ROMA PARKING",
+"posti": 0,
+"lat": 41.908503,
+"lng": 12.493148
+},
+{
+"id": "osm-w1466510062",
+"nome": "Parcheggio Lungotevere Arnaldo da Brescia",
+"posti": 156,
+"lat": 41.911105,
+"lng": 12.472639
+},
+{
+"id": "osm-r5374311",
+"nome": "Parcheggio multipiano",
+"posti": 0,
+"lat": 41.911973,
+"lng": 12.502189
+},
+{
+"id": "osm-w1277656972",
+"nome": "Parcheggio multipiano",
+"posti": 0,
+"lat": 41.920396,
+"lng": 12.562906
+},
+{
+"id": "osm-w1466744654",
+"nome": "Parcheggio multipiano",
+"posti": 0,
+"lat": 41.88316,
+"lng": 12.471835
+},
+{
+"id": "osm-w68830207",
+"nome": "Parcheggio multipiano",
+"posti": 0,
+"lat": 41.928238,
+"lng": 12.426056
+},
+{
+"id": "osm-w99848118",
+"nome": "Parcheggio multipiano · 200 posti",
+"posti": 200,
+"lat": 41.884078,
+"lng": 12.510562
+},
+{
+"id": "osm-r9561371",
+"nome": "Parcheggio Stazione FS Piazza Kennedy",
+"posti": 40,
+"lat": 41.804633,
+"lng": 12.599837
+},
+{
+"id": "osm-w685130014",
+"nome": "Parcheggio Stazione FS Piazza Luigi Rizzo",
+"posti": 40,
+"lat": 41.804009,
+"lng": 12.598824
+},
+{
+"id": "osm-n12818740743",
+"nome": "Parcheggio Trastevere",
+"posti": 0,
+"lat": 41.88892,
+"lng": 12.476388
+},
+{
+"id": "osm-w250953140",
+"nome": "Parcheggio Via Aretusa",
+"posti": 0,
+"lat": 41.909927,
+"lng": 12.603434
+},
+{
+"id": "osm-w194284514",
+"nome": "Parcheggio Via Salcito",
+"posti": 0,
+"lat": 41.91064,
+"lng": 12.612207
+},
+{
+"id": "osm-w194284513",
+"nome": "Parcheggio Via Sileno · 1",
+"posti": 0,
+"lat": 41.910459,
+"lng": 12.608401
+},
+{
+"id": "osm-w275986875",
+"nome": "Parcheggio Via Sileno · 2",
+"posti": 0,
+"lat": 41.910382,
+"lng": 12.608736
+},
+{
+"id": "osm-w106752937",
+"nome": "Parcheggio Villa Borghese",
+"posti": 2010,
+"lat": 41.909995,
+"lng": 12.484978
+},
+{
+"id": "osm-w370364041",
+"nome": "Parcheggio visitatori",
+"posti": 0,
+"lat": 41.86674,
+"lng": 12.454963
+},
+{
+"id": "osm-n12581796773",
+"nome": "Parcheggio XXI aprile",
+"posti": 0,
+"lat": 41.917153,
+"lng": 12.520018
+},
+{
+"id": "osm-w463440673",
+"nome": "Park Giolitti",
+"posti": 443,
+"lat": 41.896757,
+"lng": 12.505983
+},
+{
+"id": "osm-w366965664",
+"nome": "Parking Faravelli",
+"posti": 0,
+"lat": 41.919783,
+"lng": 12.453396
+},
+{
+"id": "osm-r20239088",
+"nome": "Parking Ludovisi",
+"posti": 0,
+"lat": 41.905856,
+"lng": 12.486558
+},
+{
+"id": "osm-w203857560",
+"nome": "Parking Via Giulia",
+"posti": 0,
+"lat": 41.896743,
+"lng": 12.467
+},
+{
+"id": "osm-n5732680976",
+"nome": "Parlamento Parking",
+"posti": 0,
+"lat": 41.90248,
+"lng": 12.475645
+},
+{
+"id": "osm-w45261594",
+"nome": "Partigiani",
+"posti": 0,
+"lat": 41.873822,
+"lng": 12.484148
+},
+{
+"id": "osm-n1995457675",
+"nome": "Piazza Cavour",
+"posti": 374,
+"lat": 41.905424,
+"lng": 12.470136
+},
+{
+"id": "osm-w24195546",
+"nome": "Piazzale della Stazione Cipro",
+"posti": 282,
+"lat": 41.906625,
+"lng": 12.447847
+},
+{
+"id": "osm-r3437808",
+"nome": "Ponte Mammolo 1",
+"posti": 1317,
+"lat": 41.920117,
+"lng": 12.562906
+},
+{
+"id": "osm-n10089412004",
+"nome": "Public Parking Garage",
+"posti": 0,
+"lat": 41.903815,
+"lng": 12.501304
+},
+{
+"id": "osm-w141874166",
+"nome": "Rebibbia",
+"posti": 465,
+"lat": 41.926564,
+"lng": 12.573218
+},
+{
+"id": "osm-w1046157451",
+"nome": "Roma Termini Piastra",
+"posti": 1364,
+"lat": 41.89918,
+"lng": 12.50513
+},
+{
+"id": "osm-r2404251",
+"nome": "Roma Tuscolana · 2",
+"posti": 0,
+"lat": 41.87826,
+"lng": 12.521329
+},
+{
+"id": "osm-r2404226",
+"nome": "Roma Tuscolana · 42 posti",
+"posti": 42,
+"lat": 41.87974,
+"lng": 12.522966
+},
+{
+"id": "osm-w34586003",
+"nome": "S. Maria del Soccorso",
+"posti": 575,
+"lat": 41.914577,
+"lng": 12.557999
+},
+{
+"id": "osm-r3381025",
+"nome": "Saxa Rubra",
+"posti": 499,
+"lat": 41.975598,
+"lng": 12.495623
+},
+{
+"id": "osm-w184713285",
+"nome": "Selex",
+"posti": 0,
+"lat": 41.936751,
+"lng": 12.60615
+},
+{
+"id": "osm-n2580046037",
+"nome": "Stazione San Pietro",
+"posti": 148,
+"lat": 41.895862,
+"lng": 12.455405
+},
+{
+"id": "osm-w338470925",
+"nome": "Stazione Tiburtina",
+"posti": 100,
+"lat": 41.908961,
+"lng": 12.527572
+},
+{
+"id": "osm-n10117170000",
+"nome": "Super Garage",
+"posti": 0,
+"lat": 41.905798,
+"lng": 12.495251
+},
+{
+"id": "osm-n309883858",
+"nome": "Terminal Gianicolo, Parcheggio Bus",
+"posti": 0,
+"lat": 41.900215,
+"lng": 12.459606
+},
+{
+"id": "osm-n7500651140",
+"nome": "Terminal Gianicolo, Parking Garage",
+"posti": 836,
+"lat": 41.900215,
+"lng": 12.459324
+},
+{
+"id": "osm-w344660606",
+"nome": "Terminal Park",
+"posti": 0,
+"lat": 41.902974,
+"lng": 12.50182
+},
+{
+"id": "osm-w354701958",
+"nome": "Torrenova MC",
+"posti": 0,
+"lat": 41.863242,
+"lng": 12.617883
+},
+{
+"id": "osm-w217019247",
+"nome": "Trastevere",
+"posti": 221,
+"lat": 41.88378,
+"lng": 12.471302
+},
+{
+"id": "osm-w23921349",
+"nome": "Tripoli",
+"posti": 400,
+"lat": 41.929383,
+"lng": 12.517506
+},
+{
+"id": "osm-n4696826275",
+"nome": "Ubaldi 62",
+"posti": 46,
+"lat": 41.898444,
+"lng": 12.431709
+},
+{
+"id": "osm-w1070550263",
+"nome": "Valle Aurelia",
+"posti": 0,
+"lat": 41.903448,
+"lng": 12.443154
+},
+{
+"id": "osm-w32694170",
+"nome": "Villa Bonelli",
+"posti": 329,
+"lat": 41.847257,
+"lng": 12.455551
+},
+{
+"id": "osm-r3391828",
+"nome": "Vitinia",
+"posti": 150,
+"lat": 41.795762,
+"lng": 12.404665
+}
+]

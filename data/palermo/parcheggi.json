@@ -1,0 +1,114 @@
+[
+{
+"id": "osm-n1818951219",
+"nome": "Garage Sciuti",
+"posti": 200,
+"lat": 38.13648,
+"lng": 13.340528
+},
+{
+"id": "osm-n11540383349",
+"nome": "Maqueda",
+"posti": 0,
+"lat": 38.11768,
+"lng": 13.359343
+},
+{
+"id": "osm-w1023057469",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 38.155813,
+"lng": 13.321951
+},
+{
+"id": "osm-w330997404",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 38.126556,
+"lng": 13.363255
+},
+{
+"id": "osm-w564111334",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 38.135535,
+"lng": 13.358275
+},
+{
+"id": "osm-n268886942",
+"nome": "Parcheggio interrato",
+"posti": 0,
+"lat": 38.125861,
+"lng": 13.35105
+},
+{
+"id": "osm-n2895374310",
+"nome": "Parcheggio interrato",
+"posti": 0,
+"lat": 38.119373,
+"lng": 13.351655
+},
+{
+"id": "osm-n5411081649",
+"nome": "Parcheggio interrato · Garage Zisa",
+"posti": 0,
+"lat": 38.1155,
+"lng": 13.344611
+},
+{
+"id": "osm-n10947505633",
+"nome": "Parcheggio interrato · Giuseppe Perlongo",
+"posti": 0,
+"lat": 38.108161,
+"lng": 13.348224
+},
+{
+"id": "osm-n5112567041",
+"nome": "Parcheggio interrato · Royal Parking",
+"posti": 0,
+"lat": 38.10208,
+"lng": 13.326581
+},
+{
+"id": "osm-n8259074250",
+"nome": "Parcheggio interrato · The Prince",
+"posti": 0,
+"lat": 38.114968,
+"lng": 13.340413
+},
+{
+"id": "osm-w225917784",
+"nome": "Parcheggio Martines",
+"posti": 0,
+"lat": 38.100405,
+"lng": 13.321023
+},
+{
+"id": "osm-n3428278633",
+"nome": "Parcheggio · Metropark",
+"posti": 0,
+"lat": 38.107711,
+"lng": 13.370729
+},
+{
+"id": "osm-n11749876913",
+"nome": "park&go",
+"posti": 0,
+"lat": 38.119909,
+"lng": 13.352185
+},
+{
+"id": "osm-n2008186068",
+"nome": "Parking Duomo",
+"posti": 0,
+"lat": 38.084091,
+"lng": 13.293443
+},
+{
+"id": "osm-n8047354670",
+"nome": "Parking Tumminello",
+"posti": 0,
+"lat": 38.125559,
+"lng": 13.352792
+}
+]

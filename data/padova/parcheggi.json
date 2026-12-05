@@ -1,0 +1,72 @@
+[
+{
+"id": "osm-w182451378",
+"nome": "Centralpark",
+"posti": 228,
+"lat": 45.419235,
+"lng": 11.8766
+},
+{
+"id": "osm-w46970554",
+"nome": "Padova Centro",
+"posti": 780,
+"lat": 45.411891,
+"lng": 11.883805
+},
+{
+"id": "osm-w54607752",
+"nome": "Parcheggio",
+"posti": 0,
+"lat": 45.417602,
+"lng": 11.878618
+},
+{
+"id": "osm-w132001038",
+"nome": "Parcheggio dell'Ospedale",
+"posti": 300,
+"lat": 45.401635,
+"lng": 11.891448
+},
+{
+"id": "osm-w760833729",
+"nome": "Parcheggio Piazza Rabin (Autovetture)",
+"posti": 489,
+"lat": 45.396286,
+"lng": 11.876157
+},
+{
+"id": "osm-w60775047",
+"nome": "Park dei Colli",
+"posti": 286,
+"lat": 45.397667,
+"lng": 11.839211
+},
+{
+"id": "osm-w723611090",
+"nome": "Park Pace",
+"posti": 0,
+"lat": 45.415886,
+"lng": 11.886979
+},
+{
+"id": "osm-w654572069",
+"nome": "Park Prandina",
+"posti": 250,
+"lat": 45.409972,
+"lng": 11.865374
+},
+{
+"id": "osm-w23446708",
+"nome": "Park Sarpi",
+"posti": 238,
+"lat": 45.417923,
+"lng": 11.875205
+},
+{
+"id": "osm-w30275897",
+"nome": "Piazza dell'Insurrezione 28 Aprile 1945",
+"posti": 122,
+"lat": 45.409489,
+"lng": 11.87502
+}
+]

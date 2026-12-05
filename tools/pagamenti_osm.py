@@ -19,7 +19,7 @@ VUOTE = {'parcheggio', 'parking', 'park', 'piazza', 'piazzale', 'via', 'viale', 
 pay = json.load(open('data/pagamenti.json'))
 P = pay['parcheggi']
 parks = [p for f in sorted(glob.glob('data/*/parcheggi.json')) for p in json.load(open(f))
-         if p['id'] in P and not P[p['id']].get('gestore') and not P[p['id']].get('metodi') and not P[p['id']].get('strada')]
+         if p['id'] in P and not p['id'].startswith('osm-') and not P[p['id']].get('gestore') and not P[p['id']].get('metodi') and not P[p['id']].get('strada')]
 
 
 def parole(s):
@@ -67,7 +67,8 @@ else:
     json.dump(cache, open(CACHE, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 
 for pid, x in P.items():
-    x.pop('osm', None)
+    if not pid.startswith('osm-'):  # i parcheggi presi da OSM (build_osm_citta.py) hanno già il loro campo "osm"
+        x.pop('osm', None)
 for pid, o in cache.items():
     if pid in P and not P[pid].get('gestore') and not P[pid].get('metodi'):
         P[pid]['osm'] = {k: v for k, v in o.items() if v}
