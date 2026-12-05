@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, tariffeTo, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=27';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=28';
 (() => {
   'use strict';
 
@@ -397,7 +397,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       .slice(0, FILT.fav ? 50 : 12);
     const filt = (k, lab) => '<button type="button" class="filt" data-filt="' + k + '" aria-pressed="' + !!FILT[k] + '">' + lab + '</button>';
     const filters = '<div class="filters" role="group" aria-label="Filtri della lista">' +
-      (live ? filt('free', 'Con posti liberi') : '') + (hasOpen ? filt('open', 'Aperti ora') : '') + (hasFree ? filt('gratis', 'Gratuiti') : '') +
+      (live ? filt('free', 'Posti liberi') : '') + (hasOpen ? filt('open', 'Aperti ora') : '') + (hasFree ? filt('gratis', 'Gratuiti') : '') +
       (hasPrice ? filt('cheap', 'Più economici') : '') + filt('fav', icon('star', 14) + 'Preferiti' + (favN ? ' · ' + favN : '')) + '</div>';
     const title = o.kind === 'search' ? 'Vicino a ' + esc(o.label) : o.kind === 'me' ? 'Vicino a te' : 'Parcheggi in zona';
     // Menu delle città (oltre al cambio automatico spostando la mappa): un <select> nativo, accessibile e comodo sul telefono.

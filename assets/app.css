@@ -362,14 +362,17 @@ select.city-btn {
 .field[hidden] { display: none; }
 
 /* Filtri della lista e preferiti */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 6px 8px; }
+/* Filtri su una sola riga: se non ci stanno (telefoni stretti, testo grande) scorrono di lato. */
+.filters { display: flex; flex-wrap: nowrap; gap: 6px; padding: 6px 6px 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.filters::-webkit-scrollbar { display: none; }
+.filters .filt { flex: none; }
 .filt { white-space: nowrap; }
 /* Aperto o chiuso adesso (dagli orari del gestore): colore e parola, mai solo il colore. */
 .closed { color: var(--pieno-text); font-weight: 600; }
 .open { color: var(--ok-text); }
 .filt {
-  position: relative; display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: 17px;
-  border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); font-size: calc(14rem / var(--b)); font-weight: 600;
+  position: relative; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); font-size: calc(13rem / var(--b)); font-weight: 600;
 }
 .filt::after { content: ""; position: absolute; inset: -5px 0; }
 .filt[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
