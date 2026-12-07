@@ -14,13 +14,6 @@
 "lng": 9.671378
 },
 {
-"id": "osm-w420514541",
-"nome": "FS Park Bergamo",
-"posti": 107,
-"lat": 45.691257,
-"lng": 9.67726
-},
-{
 "id": "osm-w420514536",
 "nome": "Garage del Centro",
 "posti": 0,
@@ -60,7 +53,7 @@
 "nome": "Parcheggio Ex Gasometro",
 "posti": 300,
 "lat": 45.688397,
-"lng": 9.672524
+"lng": 9.672574
 },
 {
 "id": "osm-w420511127",
@@ -122,7 +115,7 @@
 "id": "osm-w421990653",
 "nome": "Parcheggio Via Bronzetti",
 "posti": 0,
-"lat": 45.702393,
+"lat": 45.702394,
 "lng": 9.687521
 },
 {
