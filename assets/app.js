@@ -1,6 +1,6 @@
 /* ParkFinder – interfaccia dell'app (uso personale, non commerciale). La logica pura è in logic.js. */
 import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO as ZTL, TARIFFE_TO as TARIFFE, tariffeTo, paidNowTo as paidNow,
-  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=29';
+  TO_FESTIVI_PAGAMENTO, MI_RULES, areaActive, ZTL_BO, VARCHI_ZONA, varcoActive, STIMA_MIN, STIMA_CLASS, stimaFrom, parsePrice, bestSlot, slotLabel, parseOrario, apertoOra } from './logic.js?v=30';
 (() => {
   'use strict';
 
@@ -35,6 +35,9 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       src: 'Comune di Trento · parcheggi di attestamento · CC0 · solo capienza' },
     napoli: { nome: 'Napoli', center: [14.2681, 40.8518], viewbox: '14.13,40.92,14.36,40.79', live: null, data: 'data/napoli/parcheggi.json',
       src: 'Comune di Napoli (ANM) · CC BY · solo capienza' },
+    // Messina: nessun dato aperto; parcheggi ATM scritti a mano dalla pagina dell'azienda (tools/build_messina.py).
+    messina: { nome: 'Messina', center: [15.5540, 38.1938], viewbox: '15.48,38.28,15.66,38.13', live: null, data: 'data/messina/parcheggi.json',
+      src: 'Sito ATM Messina (pagina Parcheggi, 9/12/2026) · solo capienza' },
     roma: { nome: 'Roma', center: [12.4964, 41.9028], viewbox: '12.38,41.99,12.62,41.79', live: null, data: 'data/roma/parcheggi.json', src: SRC_OSM },
     genova: { nome: 'Genova', center: [8.9463, 44.4056], viewbox: '8.82,44.45,9.03,44.38', live: null, data: 'data/genova/parcheggi.json', src: SRC_OSM },
     venezia: { nome: 'Venezia', center: [12.3155, 45.4408], viewbox: '12.20,45.51,12.38,45.42', live: null, data: 'data/venezia/parcheggi.json', src: SRC_OSM },
@@ -659,7 +662,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
         .filter(Boolean).join(', ') + '. Da verificare sul posto.</p>';
     const g = x.gestore && PAY.gestori[x.gestore];
     html += '<p class="note">' + (x.url ? '<a href="' + x.url + '" target="_blank" rel="noopener">' + (g ? esc(g.fonte) : 'Dati aperti') + '</a>, verificato il '
-      : 'Nessuna fonte ufficiale trovata nella ricerca del ') + esc(PAY.verificato) + '. Fanno fede i cartelli alla cassa.</p>';
+      : 'Nessuna fonte ufficiale trovata nella ricerca del ') + esc((g && g.verificato) || PAY.verificato) + '. Fanno fede i cartelli alla cassa.</p>';
     return html;
   }
 
@@ -842,7 +845,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<li>' + pin('quasi', '6') + 'Quasi pieno</li>' +
       '<li>' + pin('pieno', '0') + 'Pieno</li>' +
       '<li>' + pin('vecchio', icon('clock', 16)) + 'Dato più vecchio di 15 minuti</li>' +
-      '<li>' + pin('nd', 'P') + 'Nessun dato in diretta: solo capienza (Milano, Napoli, Trento, parte di Bologna e le città prese da OpenStreetMap)</li>' +
+      '<li>' + pin('nd', 'P') + 'Nessun dato in diretta: solo capienza (Milano, Napoli, Trento, Messina, parte di Bologna e le città prese da OpenStreetMap)</li>' +
       '<li><span class="area" style="background:rgba(37,99,235,.12);border:2px solid var(--blu)"></span>Zona blu (Torino) o ambito della sosta (Milano)</li>' +
       '<li><span class="area" style="background:rgba(220,38,38,.08);border:2px dashed var(--ztl)"></span>ZTL, Area C e aree pedonali</li>' +
       '<li><span class="area" style="border:2px dotted var(--ztl)"></span>Area B (Milano): quasi tutta la città</li>' +
@@ -856,6 +859,7 @@ import { distance, fmtDist, posti, ago, holidayName, romeParts, fromRome, ZTL_TO
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Torino: zone blu e ZTL del Comune (2019), orari e tariffe GTT verificati il 4/12/2026. Rispetto alla mappa GTT di marzo 2026 mancano le vie a pagamento a nord di corso Regina Margherita (verso Aurora) e l\'ampliamento della ZTL Valentino; la sottozona Lingotto non compare più nella mappa GTT</dd></div>' +
       '<div><dt><span class="tag ver">Verificato</span></dt><dd>Varchi ZTL: Torino (5T) e Area C e B di Milano (Comune). Traffico in diretta a Torino: sensori 5T</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Roma, Genova, Venezia, Verona, Padova, Bergamo, Brescia, Bari, Palermo, Catania e Cagliari: i Comuni non pubblicano i parcheggi come dati aperti. Garage e grandi parcheggi vengono da OpenStreetMap, la mappa fatta dagli utenti: posizione e capienza da verificare, niente posti liberi in diretta, niente zone di sosta e ZTL</dd></div>' +
+      '<div><dt><span class="tag inf">Informativo</span></dt><dd>Messina: il Comune non pubblica dati aperti sui parcheggi. I parcheggi ATM vengono dalla pagina ufficiale dell\'azienda (letta il 9/12/2026) e vanno aggiornati a mano; i posti liberi dello smart parking ATM non sono pubblici. Niente zone di sosta e ZTL</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Bologna: ZTL (7–20 tutti i giorni), area T e zone pedonali dal Comune; strisce blu non disponibili come dati aperti</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Parcheggi gratuiti, disabili, ricariche, moto e camper: OpenStreetMap, inseriti da volontari</dd></div>' +
       '<div><dt><span class="tag inf">Informativo</span></dt><dd>Milano: ambiti della sosta, ZTL, Area B e Area C del Comune (2026), tariffe ATM verificate il 4/12/2026. Posti liberi in diretta non disponibili come dati aperti</dd></div>' +

@@ -1,0 +1,58 @@
+[
+{
+"id": "me-vettovaglie",
+"nome": "Campo delle Vettovaglie (interscambio)",
+"posti": 0,
+"lat": 38.18748,
+"lng": 15.56171
+},
+{
+"id": "me-sanraineri",
+"nome": "Cavalcavia San Raineri (\"Piastra\")",
+"posti": 173,
+"lat": 38.18352,
+"lng": 15.56121
+},
+{
+"id": "me-cavallotti",
+"nome": "Cavallotti",
+"posti": 400,
+"lat": 38.18698,
+"lng": 15.5596
+},
+{
+"id": "me-lafarina",
+"nome": "La Farina (\"Fosso\")",
+"posti": 180,
+"lat": 38.18345,
+"lng": 15.55728
+},
+{
+"id": "me-zaera",
+"nome": "Mercato Zaera",
+"posti": 47,
+"lat": 38.18118,
+"lng": 15.54772
+},
+{
+"id": "me-palacultura",
+"nome": "Palacultura",
+"posti": 40,
+"lat": 38.1975,
+"lng": 15.55376
+},
+{
+"id": "me-torrimorandi",
+"nome": "Torri Morandi",
+"posti": 300,
+"lat": 38.26969,
+"lng": 15.64505
+},
+{
+"id": "me-villadante",
+"nome": "Villa Dante",
+"posti": 216,
+"lat": 38.1756,
+"lng": 15.54623
+}
+]

@@ -56,6 +56,11 @@
     "Comune di Trento": {
       "fonte": "Open data Comune di Trento",
       "url": "https://dati.trentino.it/dataset/parcheggi-di-attestamento-e-di-scambio-open-data"
+    },
+    "ATM Messina": {
+      "fonte": "Pagina \"Parcheggi\" del sito ATM Messina",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "verificato": "9/12/2026"
     }
   },
   "parcheggi": {
@@ -3883,6 +3888,68 @@
         "gestore": "APCOA Parking",
         "url": "https://www.openstreetmap.org/way/154879717"
       }
+    },
+    "me-cavallotti": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
+      "note": "Multipiano coperto in via Magazzini Generali, accanto al capolinea ATM, vicino a porto e stazione. Non custodito. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-villadante": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
+      "note": "Interrato sotto la villa comunale, viale San Martino. Ingresso e uscita con sbarra automatica. Non custodito. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-lafarina": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
+      "note": "Via La Farina 56, angolo via Maddalena, vicino al viale San Martino e alla stazione. Non custodito. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-sanraineri": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dal lunedì al sabato dalle 8:30 alle 13:30 e dalle 15:00 alle 20:30; gratis negli altri orari, la domenica e nei festivi",
+      "note": "Via G. Sciva 33, vicino alla stazione centrale e ai bus per l'aeroporto di Catania. Posizione sulla mappa indicativa. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-torrimorandi": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dalle 8 alle 24; mezza giornata (8–16 o 16–24) € 3,00; giornata € 5,00",
+      "note": "Via Pozzo Giudeo, a Torre Faro. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-zaera": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "Dalle 7 alle 13:30 disco orario; dalle 15:30 alle 20:30 € 1,00 l'ora; gratis dalle 13:30 alle 15:30 e dalle 20:30 alle 7",
+      "note": "Coperto, dentro il mercato, via Cesare Battisti 374. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-palacultura": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
+      "note": "Sotto il Palacultura, via XXIV Maggio 110 angolo viale Boccetta. 40 posti su due piani: il piano -1 è solo per gli abbonati, il -2 è aperto a tutti. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6"
+    },
+    "me-vettovaglie": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 0,50 la mattina (8–14) o il pomeriggio (14–20), dal lunedì al sabato, insieme a un biglietto del bus da 2 corse o giornaliero",
+      "note": "Parcheggio di interscambio vicino alla stazione. ATM non indica quanti posti ha. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6"
     }
   },
   "strada": {
