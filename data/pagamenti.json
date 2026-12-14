@@ -705,8 +705,8 @@
       "metodi": [],
       "note": "Parcheggio pubblico del Comune (dati AMAT): gestore e modalità di pagamento non pubblicati, da verificare.",
       "osm": {
-        "gestore": "APCOA Parking",
         "nome": "Parking Mascagni",
+        "gestore": "APCOA Parking",
         "url": "https://www.openstreetmap.org/node/4741089456"
       }
     },
@@ -725,8 +725,8 @@
       "metodi": [],
       "note": "Parcheggio pubblico del Comune (dati AMAT): gestore e modalità di pagamento non pubblicati, da verificare.",
       "osm": {
-        "gestore": "Comune di Milano",
         "nome": "Autosilo San Barnaba",
+        "gestore": "Comune di Milano",
         "url": "https://www.openstreetmap.org/way/32780256"
       }
     },
@@ -755,12 +755,12 @@
       "metodi": [],
       "note": "Parcheggio pubblico del Comune (dati AMAT): gestore e modalità di pagamento non pubblicati, da verificare.",
       "osm": {
+        "nome": "Park Piazza Piemonte",
         "gestore": "Interparking",
         "metodi": [
           "carte di credito",
           "bancomat"
         ],
-        "nome": "Park Piazza Piemonte",
         "url": "https://www.openstreetmap.org/way/169829225"
       }
     },
@@ -964,8 +964,8 @@
       "note": "Parcheggio a raso, a pagamento (zona Bolognina Ovest). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
       "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
       "osm": {
-        "gestore": "Bologna & Fiera Parking",
         "nome": "Manifattura Tabacchi",
+        "gestore": "Bologna & Fiera Parking",
         "url": "https://www.openstreetmap.org/way/156670331"
       }
     },
@@ -1017,12 +1017,12 @@
       "note": "Parcheggio in struttura, a pagamento (zona Irnerio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
       "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
       "osm": {
+        "nome": "Parcheggio interrato Piazza VIII Agosto",
         "gestore": "APCOA PARKING Italia",
         "metodi": [
           "contanti",
           "Telepass"
         ],
-        "nome": "Parcheggio interrato Piazza VIII Agosto",
         "url": "https://www.openstreetmap.org/way/1134004657"
       }
     },
@@ -1050,8 +1050,8 @@
       "note": "Parcheggio a raso, sosta su righe blu (zona Irnerio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
       "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
       "osm": {
-        "gestore": "APCOA Parking",
         "nome": "Sferisterio",
+        "gestore": "APCOA Parking",
         "url": "https://www.openstreetmap.org/way/42861976"
       }
     },
@@ -1067,12 +1067,12 @@
       "note": "Parcheggio a raso, sosta su righe blu (zona Saffi). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
       "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
       "osm": {
+        "nome": "Parcheggio Prati di Caprara",
         "gestore": "TPer",
         "metodi": [
           "contanti",
           "carte di credito"
         ],
-        "nome": "Parcheggio Prati di Caprara",
         "url": "https://www.openstreetmap.org/way/239922687"
       }
     },
@@ -1124,8 +1124,8 @@
       "note": "Parcheggio in struttura, a pagamento (zona Cirenaica - Massarenti - Scandellara). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
       "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
       "osm": {
-        "gestore": "Saba",
         "nome": "Parcheggio Sant'Orsola-Malpighi",
+        "gestore": "Saba",
         "url": "https://www.openstreetmap.org/way/1185564975"
       }
     },
@@ -1141,8 +1141,8 @@
       "note": "Parcheggio in struttura, a pagamento (zona San Donato Vecchio). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
       "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
       "osm": {
-        "gestore": "Bologna & Fiera Parking",
         "nome": "Parcheggio Costituzione",
+        "gestore": "Bologna & Fiera Parking",
         "url": "https://www.openstreetmap.org/relation/16031320"
       }
     },
@@ -1152,8 +1152,8 @@
       "note": "Parcheggio a raso, a pagamento (zona Corticella - Dozza). Gestore e modalità di pagamento non indicati nei dati aperti: da verificare.",
       "url": "https://opendata.comune.bologna.it/explore/dataset/parcheggi/",
       "osm": {
-        "gestore": "Bologna & Fiera Parking",
         "nome": "Dozza",
+        "gestore": "Bologna & Fiera Parking",
         "url": "https://www.openstreetmap.org/way/64302269"
       }
     },
@@ -1366,8 +1366,8 @@
       "note": "Dati Open Data Hub dell'Alto Adige (fonte: Skidata). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/",
       "osm": {
-        "gestore": "RIBO Parking",
         "nome": "Funivia Renon - Rittner Seilbahn",
+        "gestore": "RIBO Parking",
         "url": "https://www.openstreetmap.org/node/499993801"
       }
     },
@@ -1727,8 +1727,8 @@
       "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/",
       "osm": {
-        "gestore": "Dantercëpies",
         "nome": "Dantercëpies",
+        "gestore": "Dantercëpies",
         "url": "https://www.openstreetmap.org/node/11673048672"
       }
     },
@@ -1774,11 +1774,11 @@
       "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/",
       "osm": {
+        "nome": "Parcheggio Setil - Parcheggio Setil",
         "gestore": "Park Urtijëi Srl",
         "metodi": [
           "contanti"
         ],
-        "nome": "Parcheggio Setil - Parcheggio Setil",
         "url": "https://www.openstreetmap.org/way/41908951"
       }
     },
@@ -1788,8 +1788,8 @@
       "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/",
       "osm": {
-        "gestore": "Col Raiser",
         "nome": "Col Raiser P1",
+        "gestore": "Col Raiser",
         "url": "https://www.openstreetmap.org/way/29748660"
       }
     },
@@ -1822,6 +1822,173 @@
       "metodi": [],
       "note": "Dati Open Data Hub dell'Alto Adige (fonte: Val Gardena). Gestore e modalità di pagamento non indicati: da verificare.",
       "url": "https://opendatahub.com/"
+    },
+    "osm-n5631920280": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/5631920280",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Parcheggio Sant'Andrea",
+        "gestore": "AVM Holding",
+        "url": "https://www.openstreetmap.org/node/5631920280"
+      },
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w597861335": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/597861335",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w694516955": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/694516955",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Parking APCOA",
+        "gestore": "EasyPark",
+        "url": "https://www.openstreetmap.org/way/694516955"
+      },
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w183259990": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/183259990",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w88289867": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/88289867",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Park Costa",
+        "gestore": "AVM S.p.A.",
+        "metodi": [
+          "contanti",
+          "monete",
+          "contactless",
+          "bancomat"
+        ],
+        "url": "https://www.openstreetmap.org/way/88289867"
+      },
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w202415523": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/202415523",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Porta Rossa",
+        "gestore": "AVM S.p.A.",
+        "url": "https://www.openstreetmap.org/way/202415523"
+      }
+    },
+    "osm-w23243985": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/23243985",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Tronchetto Parking",
+        "gestore": "Interparking Italia S.r.l.",
+        "metodi": [
+          "contanti",
+          "carte di credito",
+          "bancomat"
+        ],
+        "url": "https://www.openstreetmap.org/way/23243985"
+      },
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w138843184": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/138843184",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w138843473": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/138843473",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w43710122": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/43710122",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "P1",
+        "gestore": "MARCO POLO PARK",
+        "url": "https://www.openstreetmap.org/way/43710122"
+      }
+    },
+    "me-cavallotti": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
+      "note": "Multipiano coperto in via Magazzini Generali, accanto al capolinea ATM, vicino a porto e stazione. Non custodito. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-villadante": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
+      "note": "Interrato sotto la villa comunale, viale San Martino. Ingresso e uscita con sbarra automatica. Non custodito. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-lafarina": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
+      "note": "Via La Farina 56, angolo via Maddalena, vicino al viale San Martino e alla stazione. Non custodito. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-sanraineri": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dal lunedì al sabato dalle 8:30 alle 13:30 e dalle 15:00 alle 20:30; gratis negli altri orari, la domenica e nei festivi",
+      "note": "Via G. Sciva 33, vicino alla stazione centrale e ai bus per l'aeroporto di Catania. Posizione sulla mappa indicativa. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-torrimorandi": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dalle 8 alle 24; mezza giornata (8–16 o 16–24) € 3,00; giornata € 5,00",
+      "note": "Via Pozzo Giudeo, a Torre Faro. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-zaera": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "Dalle 7 alle 13:30 disco orario; dalle 15:30 alle 20:30 € 1,00 l'ora; gratis dalle 13:30 alle 15:30 e dalle 20:30 alle 7",
+      "note": "Coperto, dentro il mercato, via Cesare Battisti 374. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "me-palacultura": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
+      "note": "Sotto il Palacultura, via XXIV Maggio 110 angolo viale Boccetta. 40 posti su due piani: il piano -1 è solo per gli abbonati, il -2 è aperto a tutti. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6"
+    },
+    "me-vettovaglie": {
+      "gestore": "ATM Messina",
+      "metodi": [],
+      "tariffa": "€ 0,50 la mattina (8–14) o il pomeriggio (14–20), dal lunedì al sabato, insieme a un biglietto del bus da 2 corse o giornaliero",
+      "note": "Parcheggio di interscambio vicino alla stazione. ATM non indica quanti posti ha. Si paga anche con l'app ATM MovUp.",
+      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6"
     },
     "osm-n10308611066": {
       "gestore": null,
@@ -2707,6 +2874,614 @@
         "url": "https://www.openstreetmap.org/relation/9561371"
       }
     },
+    "osm-n302322931": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/302322931",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n310430015": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/310430015",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n880486972": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/880486972",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n2412647235": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/2412647235",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n5315594420": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/5315594420",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Garage Lampo",
+        "gestore": "Park Team S.a.s. di E. Rabagliati & C.",
+        "url": "https://www.openstreetmap.org/node/5315594420"
+      }
+    },
+    "osm-n6929604867": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/6929604867",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n11140855821": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/11140855821",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w91423645": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/91423645",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "gestore": "AncifaParking",
+        "url": "https://www.openstreetmap.org/way/91423645"
+      }
+    },
+    "osm-w235217760": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/235217760",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w173867853": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/173867853",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w732165243": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/732165243",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w109778884": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/109778884",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Piazzale Edoardo Malachina",
+        "gestore": "Genova parcheggi",
+        "url": "https://www.openstreetmap.org/way/109778884"
+      }
+    },
+    "osm-w176924137": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/176924137",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w43590808": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/43590808",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w19733933": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/19733933",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w732165239": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/732165239",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w232931381": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/232931381",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w85984973": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/85984973",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "FS Park Genova Brignole",
+        "gestore": "FS Park",
+        "url": "https://www.openstreetmap.org/way/85984973"
+      }
+    },
+    "osm-w625029375": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/625029375",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Parcheggio Canevari",
+        "gestore": "Saba Italia",
+        "url": "https://www.openstreetmap.org/way/625029375"
+      }
+    },
+    "osm-w143669560": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/143669560",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w1012036173": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/1012036173",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "gestore": "Parcheggio Mercato di Corso Sardegna",
+        "url": "https://www.openstreetmap.org/way/1012036173"
+      }
+    },
+    "osm-w1098338264": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/1098338264",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "San Martino park",
+        "gestore": "Saba Italia",
+        "url": "https://www.openstreetmap.org/way/1098338264"
+      },
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-r8046329": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/relation/8046329",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w955633877": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/955633877",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w24893636": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/24893636",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Tribunale",
+        "gestore": "AMT",
+        "url": "https://www.openstreetmap.org/way/24893636"
+      }
+    },
+    "osm-w24895019": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/24895019",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w138825310": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/138825310",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w680778176": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/680778176",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Arsenale",
+        "gestore": "Saba",
+        "url": "https://www.openstreetmap.org/way/680778176"
+      },
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w26144964": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/26144964",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w307319224": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/307319224",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Piazza Isolo",
+        "gestore": "Saba parcheggi",
+        "url": "https://www.openstreetmap.org/way/307319224"
+      }
+    },
+    "osm-w23936263": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/23936263",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Parcheggio Ospedale Borgo Trento",
+        "gestore": "Saba",
+        "url": "https://www.openstreetmap.org/way/23936263"
+      }
+    },
+    "osm-w60775047": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/60775047",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w760833729": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/760833729",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Parcheggio Piazza Rabin (Autovetture)",
+        "gestore": "Parcheggi Italia S.p.A.",
+        "metodi": [
+          "contanti",
+          "carte di credito",
+          "bancomat"
+        ],
+        "url": "https://www.openstreetmap.org/way/760833729"
+      }
+    },
+    "osm-w654572069": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/654572069",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Park Prandina",
+        "gestore": "APS Parcheggi",
+        "url": "https://www.openstreetmap.org/way/654572069"
+      }
+    },
+    "osm-w23446708": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/23446708",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w30275897": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/30275897",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w132001038": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/132001038",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w46970554": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/46970554",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Padova Centro",
+        "gestore": "Interparking",
+        "url": "https://www.openstreetmap.org/way/46970554"
+      },
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w54607752": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/54607752",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w182451378": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/182451378",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w723611090": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/723611090",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n4376889078": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/4376889078",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "metodi": [
+          "contanti",
+          "monete"
+        ],
+        "url": "https://www.openstreetmap.org/node/4376889078"
+      }
+    },
+    "osm-w197482681": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/197482681",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w69810599": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/69810599",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420514531": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514531",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420514536": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514536",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420514563": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514563",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w420511126": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420511126",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420511127": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420511127",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w420514532": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514532",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w437769833": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/437769833",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Parcheggio Piazza Libertà",
+        "gestore": "Best in Parking",
+        "url": "https://www.openstreetmap.org/way/437769833"
+      }
+    },
+    "osm-w168164249": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/168164249",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Parcheggio Città Alta",
+        "gestore": "Best in Parking",
+        "url": "https://www.openstreetmap.org/way/168164249"
+      },
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w420514534": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514534",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w437789704": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/437789704",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420514539": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514539",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "gestore": "Il gigante",
+        "url": "https://www.openstreetmap.org/way/420514539"
+      }
+    },
+    "osm-w420514560": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514560",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420514541": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514541",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "FS Park Bergamo",
+        "gestore": "FS Park",
+        "metodi": [
+          "monete",
+          "contactless",
+          "carte di credito",
+          "bancomat"
+        ],
+        "url": "https://www.openstreetmap.org/way/420514541"
+      }
+    },
+    "osm-w420514553": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514553",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420514562": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514562",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420514559": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514559",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w510405801": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/510405801",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420514561": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514561",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420514564": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514564",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w420514527": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/420514527",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w421990653": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/421990653",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n729200936": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/729200936",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n729201196": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/729201196",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n770168139": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/770168139",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n249244825": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/249244825",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w476901207": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/476901207",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Parcheggio Sant'Eufemia-Buffalora",
+        "gestore": "Brescia Mobilità",
+        "url": "https://www.openstreetmap.org/way/476901207"
+      },
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w58855082": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/58855082",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w58855086": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/58855086",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w415045009": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/415045009",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w668977490": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/668977490",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w46696302": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/46696302",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w59132343": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/59132343",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w58851531": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/58851531",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w58851545": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/58851545",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "nome": "Parcheggio Arnaldo",
+        "gestore": "Brescia Mobilità",
+        "url": "https://www.openstreetmap.org/way/58851545"
+      }
+    },
+    "osm-w58836459": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/58836459",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-r19583628": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/relation/19583628",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "orario": "Aperto 24 ore su 24"
+    },
     "osm-n1602421925": {
       "gestore": null,
       "metodi": [],
@@ -2936,774 +3711,6 @@
         "url": "https://www.openstreetmap.org/relation/21522319"
       }
     },
-    "osm-n11497212439": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/11497212439",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n12976907426": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/12976907426",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n10763995795": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/10763995795",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n10763995796": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/10763995796",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w78357800": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/78357800",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w1241780545": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/1241780545",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w164760401": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/164760401",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w409634125": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/409634125",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "gestore": "AMTS",
-        "url": "https://www.openstreetmap.org/way/409634125"
-      }
-    },
-    "osm-w403380518": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/403380518",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "gestore": "AMTS",
-        "url": "https://www.openstreetmap.org/way/403380518"
-      }
-    },
-    "osm-w186777001": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/186777001",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-r21123542": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/relation/21123542",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n302322931": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/302322931",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n310430015": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/310430015",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n880486972": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/880486972",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n2412647235": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/2412647235",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n5315594420": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/5315594420",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Garage Lampo",
-        "gestore": "Park Team S.a.s. di E. Rabagliati & C.",
-        "url": "https://www.openstreetmap.org/node/5315594420"
-      }
-    },
-    "osm-n6929604867": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/6929604867",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n11140855821": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/11140855821",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w91423645": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/91423645",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "gestore": "AncifaParking",
-        "url": "https://www.openstreetmap.org/way/91423645"
-      }
-    },
-    "osm-w235217760": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/235217760",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w173867853": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/173867853",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w732165243": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/732165243",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w109778884": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/109778884",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Piazzale Edoardo Malachina",
-        "gestore": "Genova parcheggi",
-        "url": "https://www.openstreetmap.org/way/109778884"
-      }
-    },
-    "osm-w176924137": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/176924137",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w43590808": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/43590808",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w19733933": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/19733933",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w732165239": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/732165239",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w232931381": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/232931381",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w85984973": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/85984973",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "FS Park Genova Brignole",
-        "gestore": "FS Park",
-        "url": "https://www.openstreetmap.org/way/85984973"
-      }
-    },
-    "osm-w625029375": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/625029375",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Parcheggio Canevari",
-        "gestore": "Saba Italia",
-        "url": "https://www.openstreetmap.org/way/625029375"
-      }
-    },
-    "osm-w143669560": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/143669560",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w1012036173": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/1012036173",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "gestore": "Parcheggio Mercato di Corso Sardegna",
-        "url": "https://www.openstreetmap.org/way/1012036173"
-      }
-    },
-    "osm-w1098338264": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/1098338264",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "San Martino park",
-        "gestore": "Saba Italia",
-        "url": "https://www.openstreetmap.org/way/1098338264"
-      },
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-r8046329": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/relation/8046329",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n5631920280": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/5631920280",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Parcheggio Sant'Andrea",
-        "gestore": "AVM Holding",
-        "url": "https://www.openstreetmap.org/node/5631920280"
-      },
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w597861335": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/597861335",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w694516955": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/694516955",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Parking APCOA",
-        "gestore": "EasyPark",
-        "url": "https://www.openstreetmap.org/way/694516955"
-      },
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w183259990": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/183259990",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w88289867": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/88289867",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Park Costa",
-        "gestore": "AVM S.p.A.",
-        "metodi": [
-          "contanti",
-          "monete",
-          "contactless",
-          "bancomat"
-        ],
-        "url": "https://www.openstreetmap.org/way/88289867"
-      },
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w202415523": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/202415523",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Porta Rossa",
-        "gestore": "AVM S.p.A.",
-        "url": "https://www.openstreetmap.org/way/202415523"
-      }
-    },
-    "osm-w23243985": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/23243985",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Tronchetto Parking",
-        "gestore": "Interparking Italia S.r.l.",
-        "metodi": [
-          "contanti",
-          "carte di credito",
-          "bancomat"
-        ],
-        "url": "https://www.openstreetmap.org/way/23243985"
-      },
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w138843184": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/138843184",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w138843473": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/138843473",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w43710122": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/43710122",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "P1",
-        "gestore": "MARCO POLO PARK",
-        "url": "https://www.openstreetmap.org/way/43710122"
-      }
-    },
-    "osm-w955633877": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/955633877",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w24893636": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/24893636",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Tribunale",
-        "gestore": "AMT",
-        "url": "https://www.openstreetmap.org/way/24893636"
-      }
-    },
-    "osm-w24895019": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/24895019",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w138825310": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/138825310",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w680778176": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/680778176",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Arsenale",
-        "gestore": "Saba",
-        "url": "https://www.openstreetmap.org/way/680778176"
-      }
-    },
-    "osm-w26144964": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/26144964",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w307319224": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/307319224",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Piazza Isolo",
-        "gestore": "Saba parcheggi",
-        "url": "https://www.openstreetmap.org/way/307319224"
-      }
-    },
-    "osm-w23936263": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/23936263",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Parcheggio Ospedale Borgo Trento",
-        "gestore": "Saba",
-        "url": "https://www.openstreetmap.org/way/23936263"
-      }
-    },
-    "osm-w60775047": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/60775047",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w760833729": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/760833729",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Parcheggio Piazza Rabin (Autovetture)",
-        "gestore": "Parcheggi Italia S.p.A.",
-        "metodi": [
-          "contanti",
-          "carte di credito",
-          "bancomat"
-        ],
-        "url": "https://www.openstreetmap.org/way/760833729"
-      }
-    },
-    "osm-w654572069": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/654572069",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Park Prandina",
-        "gestore": "APS Parcheggi",
-        "url": "https://www.openstreetmap.org/way/654572069"
-      }
-    },
-    "osm-w23446708": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/23446708",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w30275897": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/30275897",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w132001038": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/132001038",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w46970554": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/46970554",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Padova Centro",
-        "gestore": "Interparking",
-        "url": "https://www.openstreetmap.org/way/46970554"
-      },
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w54607752": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/54607752",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w182451378": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/182451378",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w723611090": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/723611090",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n4376889078": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/4376889078",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "metodi": [
-          "contanti",
-          "monete"
-        ],
-        "url": "https://www.openstreetmap.org/node/4376889078"
-      }
-    },
-    "osm-w197482681": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/197482681",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w69810599": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/69810599",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420514531": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514531",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420514536": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514536",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420514563": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514563",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420511126": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420511126",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420511127": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420511127",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w420514532": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514532",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w437769833": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/437769833",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Parcheggio Piazza Libertà",
-        "gestore": "Best in Parking",
-        "url": "https://www.openstreetmap.org/way/437769833"
-      }
-    },
-    "osm-w168164249": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/168164249",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Parcheggio Città Alta",
-        "gestore": "Best in Parking",
-        "url": "https://www.openstreetmap.org/way/168164249"
-      },
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w420514534": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514534",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w437789704": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/437789704",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420514539": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514539",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "gestore": "Il gigante",
-        "url": "https://www.openstreetmap.org/way/420514539"
-      }
-    },
-    "osm-w420514560": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514560",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420514553": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514553",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420514562": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514562",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420514559": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514559",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w510405801": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/510405801",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420514561": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514561",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420514564": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514564",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w420514527": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/420514527",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w421990653": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/421990653",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n729200936": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/729200936",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n729201196": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/729201196",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n770168139": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/770168139",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-n249244825": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/node/249244825",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w476901207": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/476901207",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Parcheggio Sant'Eufemia-Buffalora",
-        "gestore": "Brescia Mobilità",
-        "url": "https://www.openstreetmap.org/way/476901207"
-      },
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w58855082": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/58855082",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w58855086": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/58855086",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "osm-w415045009": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/415045009",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w668977490": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/668977490",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w46696302": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/46696302",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w59132343": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/59132343",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w58851531": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/58851531",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-w58851545": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/58851545",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "osm": {
-        "nome": "Parcheggio Arnaldo",
-        "gestore": "Brescia Mobilità",
-        "url": "https://www.openstreetmap.org/way/58851545"
-      }
-    },
-    "osm-w58836459": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/way/58836459",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
-    },
-    "osm-r19583628": {
-      "gestore": null,
-      "metodi": [],
-      "url": "https://www.openstreetmap.org/relation/19583628",
-      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
-      "orario": "Aperto 24 ore su 24"
-    },
     "osm-n2008186068": {
       "gestore": null,
       "metodi": [],
@@ -3826,6 +3833,81 @@
       "url": "https://www.openstreetmap.org/way/564111334",
       "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
     },
+    "osm-n11497212439": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/11497212439",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n12976907426": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/12976907426",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n10763995795": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/10763995795",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-n10763995796": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/node/10763995796",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w78357800": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/78357800",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "orario": "Aperto 24 ore su 24"
+    },
+    "osm-w1241780545": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/1241780545",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w164760401": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/164760401",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-w409634125": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/409634125",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "gestore": "AMTS",
+        "url": "https://www.openstreetmap.org/way/409634125"
+      }
+    },
+    "osm-w403380518": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/403380518",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto.",
+      "osm": {
+        "gestore": "AMTS",
+        "url": "https://www.openstreetmap.org/way/403380518"
+      }
+    },
+    "osm-w186777001": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/way/186777001",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
+    "osm-r21123542": {
+      "gestore": null,
+      "metodi": [],
+      "url": "https://www.openstreetmap.org/relation/21123542",
+      "note": "Parcheggio preso da OpenStreetMap, la mappa fatta dagli utenti: il Comune non pubblica questi dati. Posizione, capienza, orari e tariffe da verificare sul posto."
+    },
     "osm-w138427464": {
       "gestore": null,
       "metodi": [],
@@ -3888,68 +3970,6 @@
         "gestore": "APCOA Parking",
         "url": "https://www.openstreetmap.org/way/154879717"
       }
-    },
-    "me-cavallotti": {
-      "gestore": "ATM Messina",
-      "metodi": [],
-      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
-      "note": "Multipiano coperto in via Magazzini Generali, accanto al capolinea ATM, vicino a porto e stazione. Non custodito. Si paga anche con l'app ATM MovUp.",
-      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "me-villadante": {
-      "gestore": "ATM Messina",
-      "metodi": [],
-      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
-      "note": "Interrato sotto la villa comunale, viale San Martino. Ingresso e uscita con sbarra automatica. Non custodito. Si paga anche con l'app ATM MovUp.",
-      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "me-lafarina": {
-      "gestore": "ATM Messina",
-      "metodi": [],
-      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
-      "note": "Via La Farina 56, angolo via Maddalena, vicino al viale San Martino e alla stazione. Non custodito. Si paga anche con l'app ATM MovUp.",
-      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "me-sanraineri": {
-      "gestore": "ATM Messina",
-      "metodi": [],
-      "tariffa": "€ 1,00 l'ora dal lunedì al sabato dalle 8:30 alle 13:30 e dalle 15:00 alle 20:30; gratis negli altri orari, la domenica e nei festivi",
-      "note": "Via G. Sciva 33, vicino alla stazione centrale e ai bus per l'aeroporto di Catania. Posizione sulla mappa indicativa. Si paga anche con l'app ATM MovUp.",
-      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "me-torrimorandi": {
-      "gestore": "ATM Messina",
-      "metodi": [],
-      "tariffa": "€ 1,00 l'ora dalle 8 alle 24; mezza giornata (8–16 o 16–24) € 3,00; giornata € 5,00",
-      "note": "Via Pozzo Giudeo, a Torre Faro. Si paga anche con l'app ATM MovUp.",
-      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "me-zaera": {
-      "gestore": "ATM Messina",
-      "metodi": [],
-      "tariffa": "Dalle 7 alle 13:30 disco orario; dalle 15:30 alle 20:30 € 1,00 l'ora; gratis dalle 13:30 alle 15:30 e dalle 20:30 alle 7",
-      "note": "Coperto, dentro il mercato, via Cesare Battisti 374. Si paga anche con l'app ATM MovUp.",
-      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6",
-      "orario": "Aperto 24 ore su 24"
-    },
-    "me-palacultura": {
-      "gestore": "ATM Messina",
-      "metodi": [],
-      "tariffa": "€ 1,00 l'ora dalle 7 alle 21; notte (21–7) € 2,00; mezza giornata (7–15 o 13–21) € 5,00; giornata € 9,00; 3 giorni € 25,00; 7 giorni € 55,00",
-      "note": "Sotto il Palacultura, via XXIV Maggio 110 angolo viale Boccetta. 40 posti su due piani: il piano -1 è solo per gli abbonati, il -2 è aperto a tutti. Si paga anche con l'app ATM MovUp.",
-      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6"
-    },
-    "me-vettovaglie": {
-      "gestore": "ATM Messina",
-      "metodi": [],
-      "tariffa": "€ 0,50 la mattina (8–14) o il pomeriggio (14–20), dal lunedì al sabato, insieme a un biglietto del bus da 2 corse o giornaliero",
-      "note": "Parcheggio di interscambio vicino alla stazione. ATM non indica quanti posti ha. Si paga anche con l'app ATM MovUp.",
-      "url": "https://www.atmmessinaspa.it/parcheggi.php?pag=6"
     }
   },
   "strada": {

@@ -379,14 +379,14 @@
 },
 {
 "id": "osm-n14377969368",
-"nome": "Parcheggio interrato · ROMA PARKING",
+"nome": "Parcheggio interrato · ROMA PARKING · 1",
 "posti": 0,
 "lat": 41.908538,
 "lng": 12.49261
 },
 {
 "id": "osm-n14377969369",
-"nome": "Parcheggio interrato · ROMA PARKING",
+"nome": "Parcheggio interrato · ROMA PARKING · 2",
 "posti": 0,
 "lat": 41.908503,
 "lng": 12.493148
@@ -428,7 +428,7 @@
 },
 {
 "id": "osm-w99848118",
-"nome": "Parcheggio multipiano · 200 posti",
+"nome": "Parcheggio multipiano",
 "posti": 200,
 "lat": 41.884078,
 "lng": 12.510562

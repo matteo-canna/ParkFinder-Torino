@@ -45,8 +45,8 @@
 "id": "fi-2",
 "nome": "Pieraccini Meyer",
 "posti": 872,
-"lat": 43.807954,
-"lng": 11.250734
+"lat": 43.809954,
+"lng": 11.250477
 },
 {
 "id": "fi-9",
@@ -59,8 +59,8 @@
 "id": "fi-999",
 "nome": "San Lorenzo - Mercato Centrale",
 "posti": 175,
-"lat": 43.776504,
-"lng": 11.251666
+"lat": 43.776607,
+"lng": 11.252823
 },
 {
 "id": "fi-6",
@@ -87,7 +87,7 @@
 "id": "fi-1",
 "nome": "Stazione Santa Maria Novella",
 "posti": 880,
-"lat": 43.775593,
-"lng": 11.244902
+"lat": 43.775865,
+"lng": 11.249179
 }
 ]
